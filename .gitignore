@@ -4,4 +4,11 @@ mage_data/
 **/.ssh_tunnel/
 **/__pycache__/
 
+# File DuckDB sinh ra khi chạy ETL (Stage + Metadata, DDS, demo).
+# Chỉ giữ thư mục warehouse/ trên Git, không commit dữ liệu.
+warehouse/*
+!warehouse/.gitkeep
+*.duckdb
+*.duckdb.wal
+
 .vscode

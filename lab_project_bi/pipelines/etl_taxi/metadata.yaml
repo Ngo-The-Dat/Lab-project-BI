@@ -1,0 +1,144 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: grey
+  configuration: {}
+  downstream_blocks:
+  - lookup_to_stage
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: prepare
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks: []
+  uuid: prepare
+- all_upstream_blocks_executed: true
+  color: blue
+  configuration: {}
+  downstream_blocks:
+  - boundary_to_stage
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: lookup_to_stage
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - prepare
+  uuid: lookup_to_stage
+- all_upstream_blocks_executed: true
+  color: blue
+  configuration: {}
+  downstream_blocks:
+  - trip_to_stage
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: boundary_to_stage
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - lookup_to_stage
+  uuid: boundary_to_stage
+- all_upstream_blocks_executed: true
+  color: blue
+  configuration: {}
+  downstream_blocks:
+  - stage_to_dds_dim
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: trip_to_stage
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - boundary_to_stage
+  uuid: trip_to_stage
+- all_upstream_blocks_executed: true
+  color: purple
+  configuration: {}
+  downstream_blocks:
+  - stage_to_dds_fact
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: stage_to_dds_dim
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - trip_to_stage
+  uuid: stage_to_dds_dim
+- all_upstream_blocks_executed: true
+  color: purple
+  configuration: {}
+  downstream_blocks:
+  - finalize
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: stage_to_dds_fact
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - stage_to_dds_dim
+  uuid: stage_to_dds_fact
+- all_upstream_blocks_executed: true
+  color: grey
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: finalize
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - stage_to_dds_fact
+  uuid: finalize
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2026-11-30 12:00:00.000000+00:00'
+data_integration: null
+description: 'ETL NYC Yellow Taxi: prepare → lookup_to_stage → boundary_to_stage
+  → trip_to_stage → stage_to_dds_dim → stage_to_dds_fact → finalize (chuỗi tuần
+  tự, xem implementation-plan.md).'
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: etl_taxi
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags: []
+type: python
+uuid: etl_taxi
+variables_dir: /home/src/mage_data/lab_project_bi
+widgets: []

@@ -12,7 +12,10 @@ INSERT INTO etl.metadata (source_name)
 VALUES
     ('yellow_taxi_trips'),
     ('taxi_zone_lookup'),
-    ('taxi_zone_boundary')
+    ('taxi_zone_boundary'),
+    -- Nguồn của luồng stage_to_dds_fact: LSET/CET lọc các file có
+    -- etl.loaded_files.loaded_at nằm trong (lset, cet] để nạp sang DDS.
+    ('stage')
 ON CONFLICT (source_name) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS etl.loaded_files (

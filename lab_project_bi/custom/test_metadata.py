@@ -1,4 +1,5 @@
 import hashlib
+import os
 from pathlib import Path
 
 import duckdb
@@ -10,7 +11,8 @@ if "custom" not in globals():
 
 @custom
 def test_metadata_real(*args, **kwargs):
-    root = Path("/home/src")
+    # Test chạy trên DB :memory: nên không đụng tới warehouse/.
+    root = Path(os.environ.get("USER_CODE_PATH", "/home/src"))
     source = "yellow_taxi_trips"
     relative_path = (
         "Yellow Taxi Trip Record Data/2024/yellow_tripdata_2024-01.parquet"
@@ -46,10 +48,10 @@ def test_metadata_real(*args, **kwargs):
                 (SELECT count(*) FROM etl.event_log)
         """).fetchone()
 
-        assert counts == (3, 3, 4, 5, 0, 0), counts
+        assert counts == (4, 4, 5, 6, 0, 0), counts
         results.append((
             1, "Khởi tạo hai lần", "PASS",
-            "3 nguồn, 4 luồng, 5 quy tắc. Chưa có tệp đã nạp hoặc log."
+            "4 nguồn (gồm stage), 5 luồng, 6 quy tắc. Chưa có tệp đã nạp hoặc log."
         ))
 
         # Ca 2: Nạp toàn bộ Parquet thật và ghi metadata trong cùng giao dịch.

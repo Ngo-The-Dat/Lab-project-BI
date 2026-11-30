@@ -1,10 +1,15 @@
 from pathlib import Path
 import hashlib
+import os
 
 import duckdb
 
 if 'custom' not in globals():
     from mage_ai.data_preparation.decorators import custom
+
+ROOT = Path(os.environ.get("USER_CODE_PATH", "/home/src"))
+# Cùng DB demo với block init_metadata_demo (không dùng DB Stage thật).
+DEMO_DB = ROOT / "warehouse" / "metadata_demo.duckdb"
 
 
 @custom
@@ -12,10 +17,10 @@ def run_metadata_demo(*args, **kwargs):
     relative_path = (
         "Yellow Taxi Trip Record Data/2024/yellow_tripdata_2024-01.parquet"
     )
-    parquet = Path("/home/src/dataset") / relative_path
+    parquet = ROOT / "dataset" / relative_path
     checksum = hashlib.sha256(parquet.read_bytes()).hexdigest()
 
-    with duckdb.connect("/tmp/bi_metadata_screenshot.duckdb") as con:
+    with duckdb.connect(str(DEMO_DB)) as con:
         previous = con.execute("""
             SELECT file_sha256
             FROM etl.loaded_files

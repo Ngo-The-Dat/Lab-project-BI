@@ -1,48 +1,49 @@
 blocks:
 - all_upstream_blocks_executed: true
-  color: null
+  color: teal
   configuration: {}
   downstream_blocks:
-  - clean_taxi_data
+  - export_dds
   executor_config: null
   executor_type: local_python
   has_callback: false
   language: python
-  name: load_taxi_parquet
+  name: validate_etl
   retry_config: null
-  status: executed
+  status: not_executed
   timeout: null
-  type: data_loader
+  type: custom
   upstream_blocks: []
-  uuid: load_taxi_parquet
+  uuid: validate_etl
 - all_upstream_blocks_executed: true
-  color: null
+  color: grey
   configuration: {}
   downstream_blocks: []
   executor_config: null
   executor_type: local_python
   has_callback: false
   language: python
-  name: clean_taxi_data
+  name: export_dds
   retry_config: null
-  status: executed
+  status: not_executed
   timeout: null
-  type: transformer
+  type: custom
   upstream_blocks:
-  - load_taxi_parquet
-  uuid: clean_taxi_data
+  - validate_etl
+  uuid: export_dds
 cache_block_output_in_memory: false
 callbacks: []
 concurrency_config: {}
 conditionals: []
-created_at: '2026-11-08 14:58:16.905733+00:00'
+created_at: '2026-11-30 15:00:00.000000+00:00'
 data_integration: null
-description: null
+description: 'Chạy sau etl_taxi: đối soát Parquet → stage → Fact (validate_etl), PASS
+  thì xuất DDS ra warehouse/dds_export/ (Parquet, TopoJSON, README) cho nhóm dashboard.'
 executor_config: {}
 executor_count: 1
 executor_type: null
 extensions: {}
-name: spellbinding voice
+name: validate_export
 notification_config: {}
 remote_variables_dir: null
 retry_config: {}
@@ -52,6 +53,6 @@ settings:
 spark_config: {}
 tags: []
 type: python
-uuid: spellbinding_voice
+uuid: validate_export
 variables_dir: /home/src/mage_data/lab_project_bi
 widgets: []
