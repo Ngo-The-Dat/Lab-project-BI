@@ -11,13 +11,14 @@ Tài liệu chốt luồng ETL **Source → Stage → DDS** trước khi viết 
 | Script tạo CSDL (`sql/`) | ✅ Có `init_metadata`, `extend_metadata`, `create_stage`, `create_dds`, `seed_dds_dimensions` |
 | Pipeline Mage `init_warehouse` | ✅ Tạo 2 file DB; `test_warehouse` 9/9 PASS |
 | Metadata (`etl.*`) | ✅ Đủ dùng: 4 nguồn, 5 luồng, 6 rule; `test_metadata` PASS (SQL 6/6, Python 4/4) |
-| ETL nạp dữ liệu (`etl_taxi`) | ✅ Đã viết và rà soát logic; stage đủ 24 file đã đối chiếu với Report. Lượt chạy chính thức làm trên máy mạnh hơn (mục 10, bước 7) |
-| Đối soát, bàn giao DDS (`validate_export`) | ✅ Đã viết, thử trên warehouse tạm (mục 8, 9); chạy thật sau lượt chạy chính thức |
+| ETL nạp dữ liệu (`etl_taxi`) | ✅ Lượt chạy chính thức xong ngày 03/12/2026: lần 1 nạp đủ 24 file (82 phút), lần 2 không nạp file nào (idempotent). Kết quả ở mục 12 |
+| Đối soát, bàn giao DDS (`validate_export`) | ✅ Đối soát PASS toàn bộ; đã xuất `warehouse/dds_export/` cho nhóm dashboard (mục 12) |
 
 **Môi trường**
 - Docker + Mage 0.9.79 (`mageai/mageai:latest`, Python 3.10).
-- `duckdb==1.5.6`.
-- Máy có 13 GB RAM, nhưng thường chỉ trống khoảng 3 GB.
+- `duckdb==1.5.6`, `geopandas` 1.1.4, `shapely` 2.1.2, `pyarrow` 23.0.0.
+- Máy phát triển: 13 GB RAM, thường chỉ trống khoảng 3 GB.
+- Máy chạy chính thức: Windows 11, i5-12400F, 32 GB RAM; Docker Desktop (WSL2) được cấp 12 CPU, 15,5 GB RAM; `ETL_MEMORY_LIMIT=8GB`.
 
 **Vị trí dữ liệu**
 
@@ -336,7 +337,7 @@ Phạm vi của phần ETL dừng ở đây. Dashboard Power BI do thành viên 
 4. Viết `stage_to_dds_dim`, `stage_to_dds_fact`; test với 1–2 file, rồi chạy đủ; đo RAM và thời gian.
 5. Viết `finalize`, chạy toàn bộ pipeline 2 lần để kiểm tra idempotent. *(Đã viết và kiểm tra logic; chạy 2 lần sẽ làm ở lượt chạy chính thức trên máy mạnh hơn.)*
 6. Viết `validate_etl` và phần bàn giao (xuất Parquet, TopoJSON, ghi chú). *(Đã viết: pipeline `validate_export` gồm `validate_etl → export_dds`. Đã thử trên warehouse tạm với 1 file Parquet: chạy 2 lượt ETL để kiểm tra idempotent, đối soát PASS, xuất đủ tệp; làm hỏng Fact thì đối soát báo FAIL.)*
-7. **Lượt chạy chính thức** (máy mạnh hơn, `memory_limit` lớn): xóa 2 file DB, chạy pipeline `etl_taxi` cho dữ liệu và `event_log` sạch (bỏ log của các lần chạy thử), chạy `etl_taxi` lần 2 để kiểm tra idempotent (`finalize` phải báo 0 file), rồi chạy pipeline `validate_export`. Lệnh cụ thể xem `README.md`.
+7. **Lượt chạy chính thức** (máy mạnh hơn, `memory_limit` lớn) — *đã xong ngày 03/12/2026, kết quả ở mục 12*: xóa 2 file DB, chạy pipeline `etl_taxi` cho dữ liệu và `event_log` sạch (bỏ log của các lần chạy thử), chạy `etl_taxi` lần 2 để kiểm tra idempotent (`finalize` phải báo 0 file), rồi chạy pipeline `validate_export`. Lệnh cụ thể xem `README.md`.
    - Chuẩn bị: chép cả thư mục `dataset/` (~1,5 GB); build image Docker; khởi động bằng `ETL_MEMORY_LIMIT=8GB docker compose up -d --build`; nếu dùng Docker Desktop thì RAM cấp cho VM phải lớn hơn `ETL_MEMORY_LIMIT` vài GB.
    - Xóa cả `*.duckdb` **và** `*.duckdb.wal` trong `warehouse/` (WAL cũ có thể bị áp vào file mới), xóa `warehouse/tmp/`. Không cần chạy `init_warehouse` riêng: `prepare` tự tạo lại 2 file DB.
    - Chạy pipeline trọn vẹn (trigger hoặc `mage run lab_project_bi etl_taxi`), không chạy lẻ từng block trong editor (block lẻ dùng lại `run_id` cũ), không chạy hai pipeline cùng lúc.
@@ -352,3 +353,47 @@ Phạm vi của phần ETL dừng ở đây. Dashboard Power BI do thành viên 
 | R3 | `finalize` định ghi `success` cho cả lượt chạy, nhưng `event_log.flow_code` bắt buộc là luồng có thật | `finalize` chỉ trả về bảng tóm tắt |
 | R4 | SHA của shapefile chỉ tính trên `.shp`, bỏ sót thay đổi thuộc tính trong `.dbf` | Tính trên nội dung `.shp` + `.dbf` |
 | R5 | Một luồng `stage_to_dds` mang hai kiểu nạp khác nhau | Tách thành `stage_to_dds_dim` / `stage_to_dds_fact` (D7) |
+
+---
+
+## 12. Kết quả lượt chạy chính thức (03/12/2026)
+
+Chạy trên máy Windows (mục 0), bắt đầu từ `warehouse/` trống. Trước khi chạy đã thử DuckDB trên thư mục `warehouse/` gắn từ ổ Windows vào container: ghi, khóa file và tốc độ nạp đều ổn (3,48 triệu dòng vào bảng PK + 2 FK mất 7,6 s, so với 10,7 s trên ổ trong container).
+
+**`etl_taxi` lần 1** — `run_id` `20261203T145023Z-0e0ede41`, 82 phút, cả 5 luồng `success`:
+
+| Luồng | Kết quả | Thời gian |
+| :--- | :--- | ---: |
+| `lookup_to_stage` | 265 dòng | 0,0 s |
+| `boundary_to_stage` | 263 polygon | 0,4 s |
+| `trip_to_stage` | 24 file, 89.892.263 dòng | 58 s |
+| `stage_to_dds_dim` | 265 zone (`Dim_Location` 266 dòng, gồm dòng `-1`) | 0,1 s |
+| `stage_to_dds_fact` | 24 file, 89.892.258 dòng | 81 phút |
+
+- Cảnh báo theo rule: `TRIP_PERIOD` 59; `DUPLICATE_TRIP` 5 (4 file); `PASSENGER_UNKNOWN` 16.364.542; `TRIP_OUTLIER` 3.056.560; `NEGATIVE_AMOUNT` 3.587.478; không có `LOCATION_LOOKUP`. Khớp số liệu mục 2 và kết quả đối soát stage ở mục 8.
+- Với `memory_limit = 8GB` không hết bộ nhớ (tiến trình dùng khoảng 6,6 GB). Gần như toàn bộ thời gian là nạp Fact, đúng như dự đoán ở mục 7.
+- Dung lượng: `taxi_dds.duckdb` 21,1 GB, `taxi_stage.duckdb` 3,3 GB.
+
+**`etl_taxi` lần 2** — `run_id` `20261203T162953Z-1bb4ab62`, khoảng 10 s: lookup và boundary bỏ qua (SHA không đổi), `trip_to_stage` bỏ qua 24 file, `stage_to_dds_fact` nạp 0 file; số dòng mọi bảng không đổi → **idempotent**.
+
+**`validate_export`** — mọi mục **PASS**:
+
+| Kiểm tra | Kết quả |
+| :--- | :--- |
+| 24 file có trong stage và trong Fact; `lset = cet` của nguồn `stage` | PASS |
+| Từng file: Parquet trong kỳ = stage = `loaded_files`; stage khử trùng = Fact; tiền khớp | PASS (0 file lệch) |
+| `TRIP_PERIOD` 59; `DUPLICATE_TRIP` 5 | PASS |
+| `Trip_Fact_Key` không trùng; 0 khóa mồ côi trên 10 FK; `Dim_Location` 266 dòng | PASS |
+| Parquet / stage / Fact | 89.892.322 / 89.892.263 / 89.892.258 |
+| Fact dùng khóa `-1` | 0 |
+| Cờ trên Fact: outlier / tiền âm / Flex Fare | 3.056.557 / 3.587.478 / 15.703.126 |
+
+Cờ outlier trên Fact ít hơn stage 3 dòng vì 3 trong 5 dòng trùng bị khử có gắn cờ outlier.
+
+**Bàn giao** `warehouse/dds_export/`: 7 Parquet Dim, `Fact_TaxiTrip.parquet` (1,08 GB, không có `Source_File`), `taxi_zones.topojson` (263 zone, 0,35 MB), `README.md`.
+
+**Lưu ý khi chạy trên Windows**
+- PowerShell không nhận cú pháp `ETL_MEMORY_LIMIT=8GB docker compose ...`; dùng `$env:ETL_MEMORY_LIMIT='8GB'; docker compose up -d --build`.
+- Từ Git Bash, `docker exec -w /home/src ...` bị đổi đường dẫn thành đường dẫn Windows; thêm `MSYS_NO_PATHCONV=1` hoặc dùng `bash -c 'cd /home/src && ...'`.
+- Chạy nền bằng `docker exec -d ... > warehouse/<log> 2>&1` để đóng cửa sổ terminal không dừng tiến trình; tắt chế độ ngủ của máy trong lúc chạy.
+- Log của `mage run` chỉ in kết quả khi xong; theo dõi tiến độ qua kích thước `taxi_dds.duckdb`.
