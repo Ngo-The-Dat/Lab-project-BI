@@ -1,0 +1,6 @@
+# Cache dữ liệu và thiết lập cục bộ của Power BI Desktop (khuyến nghị cho Power BI Project)
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# File nộp .pbix (~183 MB) vượt giới hạn 100 MB/file của GitHub; nộp qua Moodle/Drive
+*.pbix

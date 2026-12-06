@@ -11,6 +11,7 @@ Thiết kế chi tiết xem [implementation-plan.md](implementation-plan.md).
 | `sql/` | Script tạo metadata (`etl`), Stage, DDS và seed các Dim |
 | `lab_project_bi/` | Project Mage: block trong `custom/`, hàm dùng chung trong `utils/etl.py` |
 | `warehouse/` | Sinh ra khi chạy: `taxi_stage.duckdb` (metadata + Stage), `taxi_dds.duckdb` (DDS), `dds_export/` (bàn giao) |
+| `dashboard/` | Dashboard Power BI (dạng PBIP), script dựng tầng OLAP và script sinh model/report. Xem [dashboard/README.md](dashboard/README.md) |
 
 ## Pipeline
 
@@ -180,3 +181,20 @@ Nếu pipeline dừng giữa chừng vì bất kỳ lý do nào, sửa nguyên n
 - **Số liệu lệch:** đối chiếu với `validate_etl`. Đối soát của ETL đã PASS, nên lệch thường do bộ lọc trong report hoặc quan hệ inactive.
 
 Có vấn đề về dữ liệu thì báo người phụ trách ETL, kèm tên bảng và điều kiện lọc.
+
+## Dashboard Power BI
+
+Dashboard nằm trong `dashboard/`. Hướng dẫn đầy đủ ở [dashboard/README.md](dashboard/README.md), thiết kế ở [dashboard/THIET_KE_DASHBOARD.md](dashboard/THIET_KE_DASHBOARD.md).
+
+Build lại từ đầu (chạy ở thư mục gốc repo, cần Python 3.11 + `duckdb`, Power BI Desktop):
+
+```bash
+python dashboard/olap/rebuild_dds.py                                          # DDS -> warehouse/dds_local (~10 phút)
+python dashboard/olap/build_olap.py --dds warehouse/dds_local --out warehouse/olap   # 4 cuboid (~1-2 phút)
+python dashboard/tools/gen_model.py --data-folder warehouse/olap              # semantic model (TMDL)
+python dashboard/tools/gen_report.py                                          # report (PBIR)
+```
+
+Sau đó mở `dashboard/NYC_Yellow_Taxi_Dashboard.pbip` bằng Power BI Desktop, bấm Refresh, rồi File → Save as → *Power BI file (\*.pbix)* để có file nộp. Nếu đã có `warehouse/dds_export/` từ pipeline `validate_export` thì bỏ bước đầu và dùng `--dds warehouse/dds_export`.
+
+File `.pbix` (~183 MB) không được commit vì vượt giới hạn 100 MB/file của GitHub.

@@ -1,0 +1,43 @@
+/// Field parameter: đổi chỉ số trên biểu đồ xu hướng theo giờ.
+table 'Chọn chỉ số'
+
+	column 'Chọn chỉ số'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Chọn chỉ số thứ tự'
+
+		relatedColumnDetails
+			groupByColumn: 'Chọn chỉ số trường'
+
+	column 'Chọn chỉ số trường'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Chọn chỉ số thứ tự'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Chọn chỉ số thứ tự'
+		dataType: int64
+		isHidden
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Chọn chỉ số' = calculated
+		mode: import
+		source =
+				{
+				    ( "Tỷ trọng trong ngày", NAMEOF ( '_Chỉ số'[% chuyến trong ngày] ), 0 ),
+				    ( "Lượt đón", NAMEOF ( '_Chỉ số'[Lượt đón] ), 1 ),
+				    ( "Doanh thu", NAMEOF ( '_Chỉ số'[Doanh thu] ), 2 ),
+				    ( "DT mỗi chuyến", NAMEOF ( '_Chỉ số'[DT mỗi chuyến] ), 3 ),
+				    ( "Tốc độ TB", NAMEOF ( '_Chỉ số'[Tốc độ TB] ), 4 )
+				}
+
+	annotation PBI_Id = 499dbc5dad7f57a3a04b832c126151e1

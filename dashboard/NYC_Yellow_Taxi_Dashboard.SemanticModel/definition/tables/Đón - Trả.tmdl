@@ -1,0 +1,40 @@
+/// Field parameter: heatmap trang Thời gian hiển thị lượt đón hoặc lượt trả bình quân/ngày.
+table 'Đón / Trả'
+
+	column 'Đón / Trả'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Đón / Trả thứ tự'
+
+		relatedColumnDetails
+			groupByColumn: 'Đón / Trả trường'
+
+	column 'Đón / Trả trường'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Đón / Trả thứ tự'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Đón / Trả thứ tự'
+		dataType: int64
+		isHidden
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Đón / Trả' = calculated
+		mode: import
+		source =
+				{
+				    ( "Lượt đón", NAMEOF ( '_Chỉ số'[Chuyến bình quân/ngày] ), 0 ),
+				    ( "Lượt trả", NAMEOF ( '_Chỉ số'[Lượt trả bình quân/ngày] ), 1 )
+				}
+
+	annotation PBI_Id = 12f272e385d955e8af5a55e77b857208

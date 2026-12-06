@@ -1,0 +1,58 @@
+/// Chiều giờ 0–23 (giờ đón / giờ trả tuỳ cuboid).
+table Dim_Time
+
+	column Time_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Time_Key
+
+	column Hour_24
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Hour_24
+
+	column Time_Of_Day_Bucket
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Time_Of_Day_Bucket
+		sortByColumn: Time_Of_Day_Sort
+
+	column Time_Of_Day_Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Time_Of_Day_Sort
+
+	column 'Buổi'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Buổi
+		sortByColumn: Time_Of_Day_Sort
+
+	column 'Giờ'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Giờ
+		sortByColumn: Hour_24
+
+	hierarchy 'Phân cấp khung giờ'
+
+		level 'Buổi'
+			column: 'Buổi'
+
+		level 'Giờ'
+			column: 'Giờ'
+
+	partition Dim_Time = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Time.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Time_Key", Int64.Type}, {"Hour_24", Int64.Type}, {"Time_Of_Day_Bucket", type text}, {"Time_Of_Day_Sort", Int64.Type}, {"Buổi", type text}, {"Giờ", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

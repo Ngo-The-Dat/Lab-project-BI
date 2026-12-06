@@ -1,0 +1,30 @@
+table Dim_RateCode
+
+	column RateCode_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RateCode_Key
+
+	column RatecodeID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RatecodeID
+
+	column 'Loại giá'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RateCode_Name
+		sortByColumn: RateCode_Key
+
+	partition Dim_RateCode = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_RateCode.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"RateCode_Key", Int64.Type}, {"RatecodeID", Int64.Type}, {"RateCode_Name", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

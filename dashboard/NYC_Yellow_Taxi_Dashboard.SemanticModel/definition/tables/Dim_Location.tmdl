@@ -1,0 +1,83 @@
+/// Chiều khu vực (zone đón hoặc zone trả tuỳ cuboid). Area_km2 tính từ ranh giới EPSG:2263.
+table Dim_Location
+
+	column Location_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Location_Key
+
+	column LocationID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: LocationID
+
+	column Zone_Name
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Zone_Name
+
+	column 'Quận'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Borough_Name
+
+	column 'Vùng dịch vụ'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Service_Zone
+
+	column Co_Ranh_Gioi
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: Co_Ranh_Gioi
+
+	column Area_km2
+		dataType: double
+		isHidden
+		formatString: #,0.000
+		summarizeBy: sum
+		sourceColumn: Area_km2
+
+	column 'Tên zone'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tên zone
+
+	column 'Mã bản đồ'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Mã bản đồ
+
+	hierarchy 'Phân cấp khu vực'
+
+		level 'Quận'
+			column: 'Quận'
+
+		level 'Tên zone'
+			column: 'Tên zone'
+
+	hierarchy 'Phân cấp vùng dịch vụ'
+
+		level 'Vùng dịch vụ'
+			column: 'Vùng dịch vụ'
+
+		level 'Quận'
+			column: 'Quận'
+
+		level 'Tên zone'
+			column: 'Tên zone'
+
+	partition Dim_Location = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Location.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Location_Key", Int64.Type}, {"LocationID", Int64.Type}, {"Zone_Name", type text}, {"Borough_Name", type text}, {"Service_Zone", type text}, {"Co_Ranh_Gioi", type logical}, {"Area_km2", type number}, {"Tên zone", type text}, {"Mã bản đồ", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,159 @@
+/// Cuboid: ngày đón × zone đón × hãng × thanh toán × loại giá × hồ sơ chuyến × cờ chất lượng.
+table Agg_Ngay
+
+	column Pickup_Date_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Pickup_Date_Key
+
+	column PU_Location_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: PU_Location_Key
+
+	column Vendor_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Vendor_Key
+
+	column Payment_Type_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Payment_Type_Key
+
+	column RateCode_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: RateCode_Key
+
+	column Trip_Profile_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Trip_Profile_Key
+
+	column is_outlier_trip
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_outlier_trip
+
+	column is_negative_amount
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: is_negative_amount
+
+	column trip_count
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: trip_count
+
+	column passenger_count
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: passenger_count
+
+	column trip_duration_sec
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: trip_duration_sec
+
+	column trip_distance
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: trip_distance
+
+	column fare_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: fare_amount
+
+	column extra
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: extra
+
+	column mta_tax
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: mta_tax
+
+	column tip_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: tip_amount
+
+	column tolls_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: tolls_amount
+
+	column improvement_surcharge
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: improvement_surcharge
+
+	column congestion_surcharge
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: congestion_surcharge
+
+	column airport_fee
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: airport_fee
+
+	column cbd_congestion_fee
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: cbd_congestion_fee
+
+	column total_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+	partition Agg_Ngay = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Agg_Ngay.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Pickup_Date_Key", Int64.Type}, {"PU_Location_Key", Int64.Type}, {"Vendor_Key", Int64.Type}, {"Payment_Type_Key", Int64.Type}, {"RateCode_Key", Int64.Type}, {"Trip_Profile_Key", Int64.Type}, {"is_outlier_trip", type logical}, {"is_negative_amount", type logical}, {"trip_count", Int64.Type}, {"passenger_count", Int64.Type}, {"trip_duration_sec", Int64.Type}, {"trip_distance", Currency.Type}, {"fare_amount", Currency.Type}, {"extra", Currency.Type}, {"mta_tax", Currency.Type}, {"tip_amount", Currency.Type}, {"tolls_amount", Currency.Type}, {"improvement_surcharge", Currency.Type}, {"congestion_surcharge", Currency.Type}, {"airport_fee", Currency.Type}, {"cbd_congestion_fee", Currency.Type}, {"total_amount", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

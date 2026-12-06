@@ -1,0 +1,42 @@
+table Dim_PaymentType
+
+	column Payment_Type_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Payment_Type_Key
+
+	column payment_type
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: payment_type
+
+	column 'Hình thức thanh toán'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Payment_Type_Name
+		sortByColumn: Payment_Type_Key
+
+	column 'Nhóm thanh toán'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Nhóm thanh toán
+		sortByColumn: Nhom_TT_Sort
+
+	column Nhom_TT_Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Nhom_TT_Sort
+
+	partition Dim_PaymentType = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_PaymentType.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Payment_Type_Key", Int64.Type}, {"payment_type", Int64.Type}, {"Payment_Type_Name", type text}, {"Nhóm thanh toán", type text}, {"Nhom_TT_Sort", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

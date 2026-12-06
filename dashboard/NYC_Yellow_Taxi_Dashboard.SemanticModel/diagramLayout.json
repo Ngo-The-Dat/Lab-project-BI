@@ -1,0 +1,269 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1959.9658490190463,
+            "y": 454.332053975205
+          },
+          "nodeIndex": "_Chỉ số",
+          "nodeLineageTag": "7297fc48-63cc-49a1-be13-b9a4b3368e1f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 215.04435573760989,
+            "y": 299.718717383058
+          },
+          "nodeIndex": "Agg_Don_Gio",
+          "nodeLineageTag": "639718cb-adb3-4ee1-9dfe-03b70a4c6e81",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1360.98527149752,
+            "y": 262.95561538155778
+          },
+          "nodeIndex": "Agg_Ngay",
+          "nodeLineageTag": "134a3cbd-df37-4991-bde4-f67de10dccb9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500.77205398035437,
+            "y": 223.44086066578086
+          },
+          "nodeIndex": "Agg_Tra_Gio",
+          "nodeLineageTag": "e78e7f9a-8f9c-4e39-9326-7252c0b17bed",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 500.00683034923236,
+            "y": 616.98331080476191
+          },
+          "nodeIndex": "Agg_Tuyen",
+          "nodeLineageTag": "851cfd8e-a0c8-4b08-9a63-fa8b81930237",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2243.9658490190463,
+            "y": 540.332053975205
+          },
+          "nodeIndex": "Cầu doanh thu",
+          "nodeLineageTag": "4eea6c5b-8824-4a52-b1f1-b3dbc115b12d",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2527.9658490190463,
+            "y": 528.332053975205
+          },
+          "nodeIndex": "Chọn chỉ số",
+          "nodeLineageTag": "3dfb6815-ef58-4b30-ab3d-19e7bc46c1a1",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1073.9142214051426,
+            "y": 74.631814614509722
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "d164ca8f-935f-4711-a85c-f8662b130956",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 787.01446349658568,
+            "y": 327.3647892383101
+          },
+          "nodeIndex": "Dim_Location",
+          "nodeLineageTag": "04301e9c-62be-414b-9b3c-4e715916f4e7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1518.5109468331846,
+            "y": 620.835920222605
+          },
+          "nodeIndex": "Dim_PaymentType",
+          "nodeLineageTag": "70a60b7d-1ff4-4da0-a24e-669b1a8c3d4a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1725.9658490190463,
+            "y": 416.41507295177439
+          },
+          "nodeIndex": "Dim_RateCode",
+          "nodeLineageTag": "724c9271-a84a-4ae2-bb67-38694c93cf48",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Time",
+          "nodeLineageTag": "4a0ecbd4-fdc9-4ec1-9ac8-1b9a3038f0df",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1648.073379216117,
+            "y": 164.20134092259559
+          },
+          "nodeIndex": "Dim_TripProfile",
+          "nodeLineageTag": "dc2adc56-ed17-41d2-9d2e-74b4cb001222",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 212.95622571052616,
+            "y": 862.66410795041
+          },
+          "nodeIndex": "Dim_Tuyen",
+          "nodeLineageTag": "44106914-9c03-4fcf-9dcc-68d258780142",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 842.026806749899,
+            "y": 680.51726038690026
+          },
+          "nodeIndex": "Dim_Vendor",
+          "nodeLineageTag": "7bb5b715-c243-430d-8b9b-e331590ab446",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2811.9658490190463,
+            "y": 540.332053975205
+          },
+          "nodeIndex": "Kỳ gốc",
+          "nodeLineageTag": "99540652-5502-4c5e-a34f-09adbd6cb1d6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3095.9658490190463,
+            "y": 540.332053975205
+          },
+          "nodeIndex": "Kỳ so sánh",
+          "nodeLineageTag": "763f93fe-1ae4-40b9-b4d1-d4900505c544",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3379.9658490190463,
+            "y": 528.332053975205
+          },
+          "nodeIndex": "Phân tích theo",
+          "nodeLineageTag": "95151856-d297-4c77-ab10-6c1fda546542",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3663.9658490190463,
+            "y": 528.332053975205
+          },
+          "nodeIndex": "Thành phần phí",
+          "nodeLineageTag": "d5e6acb2-e05c-4571-8e1b-e549a30028cb",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,163 @@
+/// Chiều ngày (đóng vai ngày đón / ngày trả tuỳ cuboid). Đã bỏ dòng -1 để đánh dấu Date table.
+table Dim_Date
+	dataCategory: Time
+
+	column Date_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Date_Key
+
+	column 'Ngày'
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		summarizeBy: none
+		sourceColumn: Full_Date
+
+	column Day_Of_Month
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Day_Of_Month
+
+	column Day_Of_Week_Num
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Day_Of_Week_Num
+
+	column Day_Of_Week_Name
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Day_Of_Week_Name
+		sortByColumn: Day_Of_Week_Num
+
+	column Is_Weekend
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Is_Weekend
+
+	column Month_Num
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Month_Num
+
+	column Month_Name
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Month_Name
+		sortByColumn: Month_Num
+
+	column Quarter_Num
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Quarter_Num
+
+	column Quarter_Name
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Quarter_Name
+		sortByColumn: Quarter_Num
+
+	column 'Năm'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column 'Tháng'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Tháng
+		sortByColumn: Month_Num
+
+	column 'Quý'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Quý
+		sortByColumn: Quarter_Num
+
+	column 'Thứ'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Thứ
+		sortByColumn: Day_Of_Week_Num
+
+	column 'Loại ngày'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Loại ngày
+		sortByColumn: Loai_Ngay_Sort
+
+	column Loai_Ngay_Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Loai_Ngay_Sort
+
+	column 'Năm-Tháng'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Năm-Tháng
+		sortByColumn: YearMonth
+
+	column YearMonth
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Month_Start_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Month_Start_Key
+
+	column 'Đầu tháng' = DATE ( 'Dim_Date'[Năm], 'Dim_Date'[Month_Num], 1 )
+		dataType: dateTime
+		isHidden
+		formatString: MM/yyyy
+		summarizeBy: none
+
+	hierarchy 'Phân cấp lịch'
+
+		level 'Năm'
+			column: 'Năm'
+
+		level 'Quý'
+			column: 'Quý'
+
+		level 'Tháng'
+			column: 'Tháng'
+
+		level 'Ngày'
+			column: 'Ngày'
+
+	hierarchy 'Phân cấp tuần'
+
+		level 'Năm'
+			column: 'Năm'
+
+		level 'Loại ngày'
+			column: 'Loại ngày'
+
+		level 'Thứ'
+			column: 'Thứ'
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Date.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Date_Key", Int64.Type}, {"Full_Date", type date}, {"Day_Of_Month", Int64.Type}, {"Day_Of_Week_Num", Int64.Type}, {"Day_Of_Week_Name", type text}, {"Is_Weekend", type text}, {"Month_Num", Int64.Type}, {"Month_Name", type text}, {"Quarter_Num", Int64.Type}, {"Quarter_Name", type text}, {"Year", Int64.Type}, {"Tháng", type text}, {"Quý", type text}, {"Thứ", type text}, {"Loại ngày", type text}, {"Loai_Ngay_Sort", Int64.Type}, {"Năm-Tháng", type text}, {"YearMonth", Int64.Type}, {"Month_Start_Key", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

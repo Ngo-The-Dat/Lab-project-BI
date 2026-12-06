@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "NYC_Yellow_Taxi_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "08454223-007e-5c1b-bd36-feae1ad4c7ef"
+  }
+}

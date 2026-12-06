@@ -1,0 +1,41 @@
+table Dim_Vendor
+
+	column Vendor_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Vendor_Key
+
+	column VendorID
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: VendorID
+
+	column 'Tên hãng'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Vendor_Name
+
+	column 'Hãng'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Hãng
+		sortByColumn: Hang_Sort
+
+	column Hang_Sort
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Hang_Sort
+
+	partition Dim_Vendor = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Vendor.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Vendor_Key", Int64.Type}, {"VendorID", Int64.Type}, {"Vendor_Name", type text}, {"Hãng", type text}, {"Hang_Sort", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

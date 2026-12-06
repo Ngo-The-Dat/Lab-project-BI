@@ -1,0 +1,45 @@
+/// Cuboid: ngày trả × giờ trả × zone trả.
+table Agg_Tra_Gio
+
+	column Dropoff_Date_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Dropoff_Date_Key
+
+	column Dropoff_Time_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Dropoff_Time_Key
+
+	column DO_Location_Key
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: DO_Location_Key
+
+	column trip_count
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: trip_count
+
+	column passenger_count
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: sum
+		sourceColumn: passenger_count
+
+	partition Agg_Tra_Gio = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Agg_Tra_Gio.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Dropoff_Date_Key", Int64.Type}, {"Dropoff_Time_Key", Int64.Type}, {"DO_Location_Key", Int64.Type}, {"trip_count", Int64.Type}, {"passenger_count", Int64.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,864 @@
+/// Bảng chứa measure (calculated measure, tương ứng MDX WITH MEMBER).
+table '_Chỉ số'
+
+	/// TRUE khi truy vấn cần mức chi tiết dưới tháng (Agg_Tuyen không trả lời được).
+	measure '_Lọc mức ngày' =
+			ISFILTERED ( 'Dim_Date'[Ngày] ) || ISFILTERED ( 'Dim_Date'[Day_Of_Month] )
+			    || ISFILTERED ( 'Dim_Date'[Thứ] ) || ISFILTERED ( 'Dim_Date'[Day_Of_Week_Num] )
+			    || ISFILTERED ( 'Dim_Date'[Day_Of_Week_Name] ) || ISFILTERED ( 'Dim_Date'[Loại ngày] )
+			    || ISFILTERED ( 'Dim_Date'[Is_Weekend] ) || ISFILTERED ( 'Dim_Date'[Loai_Ngay_Sort] )
+			    || ISFILTERED ( 'Dim_Date'[Date_Key] )
+		displayFolder: 0. Định tuyến cuboid
+		isHidden
+
+	/// Cuboid nhỏ nhất chứa đủ các chiều đang lọc: 1 = Agg_Ngay, 2 = Agg_Don_Gio, 3 = Agg_Tuyen, 0 = không có (trả BLANK).
+	measure '_Nguồn' =
+			VAR tuyen = ISFILTERED ( 'Dim_Tuyen' )
+			VAR gio = ISFILTERED ( 'Dim_Time' )
+			VAR hoSo = ISFILTERED ( 'Dim_PaymentType' ) || ISFILTERED ( 'Dim_RateCode' ) || ISFILTERED ( 'Dim_TripProfile' )
+			VAR ngay = [_Lọc mức ngày]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        tuyen, IF ( gio || hoSo || ngay, 0, 3 ),
+			        gio, IF ( hoSo, 0, 2 ),
+			        1
+			    )
+		formatString: 0
+		displayFolder: 0. Định tuyến cuboid
+		isHidden
+
+	/// SUM(trip_count), lấy từ cuboid phù hợp. Additive.
+	measure 'Số chuyến' =
+			SWITCH (
+			    [_Nguồn],
+			    1, SUM ( Agg_Ngay[trip_count] ),
+			    2, SUM ( Agg_Don_Gio[trip_count] ),
+			    3, SUM ( Agg_Tuyen[trip_count] )
+			)
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+
+	/// Số chuyến tính theo zone/giờ/ngày đón.
+	measure 'Lượt đón' =
+			[Số chuyến]
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+
+	/// Số chuyến tính theo zone/giờ/ngày trả (cuboid Agg_Tra_Gio).
+	measure 'Lượt trả' =
+			IF (
+			    ISFILTERED ( 'Dim_Vendor' ) || ISFILTERED ( 'Dim_PaymentType' ) || ISFILTERED ( 'Dim_RateCode' )
+			        || ISFILTERED ( 'Dim_TripProfile' ) || ISFILTERED ( 'Dim_Tuyen' ),
+			    BLANK (),
+			    SUM ( Agg_Tra_Gio[trip_count] )
+			)
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+
+	/// SUM(passenger_count). Chuyến Flex Fare không ghi số khách.
+	measure 'Số khách' =
+			SWITCH (
+			    [_Nguồn],
+			    1, SUM ( Agg_Ngay[passenger_count] ),
+			    2, SUM ( Agg_Don_Gio[passenger_count] )
+			)
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+
+	/// Số ngày trong ngữ cảnh lọc (dùng để chuẩn hóa theo ngày).
+	measure '_Số ngày' =
+			CALCULATE ( COUNTROWS ( 'Dim_Date' ), KEEPFILTERS ( 'Dim_Date'[Năm] <= 2025 ) )
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+		isHidden
+
+	/// Số chuyến chia số ngày: so sánh công bằng giữa ngày thường (5 ngày) và cuối tuần (2 ngày).
+	measure 'Chuyến bình quân/ngày' =
+			DIVIDE ( [Số chuyến], [_Số ngày] )
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+
+	measure 'Lượt trả bình quân/ngày' =
+			DIVIDE ( [Lượt trả], [_Số ngày] )
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+
+	measure 'Khách mỗi chuyến' =
+			DIVIDE ( [Số khách], [Số chuyến] )
+		formatString: 0.00
+		displayFolder: 1. Khối lượng
+
+	/// Tỷ trọng của từng giờ trong tổng lượt đón: so hình dạng xu hướng giữa các quận.
+	measure '% chuyến trong ngày' =
+			DIVIDE ( [Lượt đón], CALCULATE ( [Lượt đón], ALLSELECTED ( 'Dim_Time' ) ) )
+		formatString: 0.0%
+		displayFolder: 1. Khối lượng
+
+	/// Tỷ trọng hình thức thanh toán trong số chuyến.
+	measure '% số chuyến' =
+			DIVIDE ( [Số chuyến], CALCULATE ( [Số chuyến], ALLSELECTED ( 'Dim_PaymentType' ) ) )
+		formatString: 0.0%
+		displayFolder: 1. Khối lượng
+
+	/// Tỷ trọng của ô (nhóm khách × dải quãng đường) trong từng loại giá.
+	measure '% trong loại giá' =
+			DIVIDE ( [Số chuyến], CALCULATE ( [Số chuyến], ALLSELECTED ( 'Dim_TripProfile' ) ) )
+		formatString: 0.0%
+		displayFolder: 1. Khối lượng
+
+	/// SUM(total_amount), tính theo nơi đón; gồm cả chuyến tiền âm (Report Q1, Q2, Q5).
+	measure 'Doanh thu' =
+			SWITCH (
+			    [_Nguồn],
+			    1, SUM ( Agg_Ngay[total_amount] ),
+			    2, SUM ( Agg_Don_Gio[total_amount] ),
+			    3, SUM ( Agg_Tuyen[total_amount] )
+			)
+		formatString: $#,0
+		displayFolder: 2. Doanh thu
+
+	/// Doanh thu chia 1 triệu: dùng cho ma trận nhiều cột.
+	measure 'Doanh thu (triệu USD)' =
+			DIVIDE ( [Doanh thu], 1000000 )
+		formatString: #,0.0
+		displayFolder: 2. Doanh thu
+
+	/// Chuyến không outlier và không âm tiền.
+	measure '_Chuyến hợp lệ' =
+			SWITCH (
+			    [_Nguồn],
+			    1, CALCULATE ( SUM ( Agg_Ngay[trip_count] ), Agg_Ngay[is_outlier_trip] = FALSE (), Agg_Ngay[is_negative_amount] = FALSE () ),
+			    2, SUM ( Agg_Don_Gio[trip_count_hl] ),
+			    3, SUM ( Agg_Tuyen[trip_count_hl] )
+			)
+		formatString: #,0
+		displayFolder: 2. Doanh thu
+		isHidden
+
+	/// Đổi sang số thực: phép chia trên kiểu Currency bị làm tròn 4 chữ số, làm lệch cầu doanh thu.
+	measure '_Doanh thu hợp lệ' =
+			VAR v =
+			    SWITCH (
+			        [_Nguồn],
+			        1, CALCULATE ( SUM ( Agg_Ngay[total_amount] ), Agg_Ngay[is_outlier_trip] = FALSE (), Agg_Ngay[is_negative_amount] = FALSE () ),
+			        2, SUM ( Agg_Don_Gio[total_amount_hl] ),
+			        3, SUM ( Agg_Tuyen[total_amount_hl] )
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( v ), CONVERT ( v, DOUBLE ) )
+		formatString: $#,0
+		displayFolder: 2. Doanh thu
+		isHidden
+
+	/// SUM(total_amount)/SUM(trip_count) trên chuyến hợp lệ. Non-additive: tính khi truy vấn (Report 4.3.2).
+	measure 'DT mỗi chuyến' =
+			DIVIDE ( [_Doanh thu hợp lệ], [_Chuyến hợp lệ] )
+		formatString: $#,0.00
+		displayFolder: 2. Doanh thu
+
+	/// SUM(tip)/SUM(fare), chỉ chuyến trả thẻ (tip tiền mặt không được ghi) và không outlier.
+	measure '% tip (thẻ)' =
+			IF (
+			    [_Nguồn] = 1,
+			    CALCULATE (
+			        DIVIDE ( SUM ( Agg_Ngay[tip_amount] ), SUM ( Agg_Ngay[fare_amount] ) ),
+			        KEEPFILTERS ( 'Dim_PaymentType'[payment_type] = 1 ),
+			        Agg_Ngay[is_outlier_trip] = FALSE ()
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: 2. Doanh thu
+
+	/// Cỡ mẫu của % tip.
+	measure 'Số chuyến thẻ' =
+			IF (
+			    [_Nguồn] = 1,
+			    CALCULATE ( SUM ( Agg_Ngay[trip_count] ), KEEPFILTERS ( 'Dim_PaymentType'[payment_type] = 1 ),
+			        Agg_Ngay[is_outlier_trip] = FALSE () )
+			)
+		formatString: #,0
+		displayFolder: 2. Doanh thu
+
+	measure '_Chuyến không outlier' =
+			SWITCH (
+			    [_Nguồn],
+			    1, CALCULATE ( SUM ( Agg_Ngay[trip_count] ), Agg_Ngay[is_outlier_trip] = FALSE () ),
+			    2, SUM ( Agg_Don_Gio[trip_count_no] ),
+			    3, SUM ( Agg_Tuyen[trip_count_no] )
+			)
+		formatString: #,0
+		displayFolder: 3. Vận hành
+		isHidden
+
+	measure '_Quãng đường không outlier' =
+			SWITCH (
+			    [_Nguồn],
+			    1, CALCULATE ( SUM ( Agg_Ngay[trip_distance] ), Agg_Ngay[is_outlier_trip] = FALSE () ),
+			    2, SUM ( Agg_Don_Gio[trip_distance_no] ),
+			    3, SUM ( Agg_Tuyen[trip_distance_no] )
+			)
+		formatString: #,0
+		displayFolder: 3. Vận hành
+		isHidden
+
+	measure '_Thời gian không outlier' =
+			SWITCH (
+			    [_Nguồn],
+			    1, CALCULATE ( SUM ( Agg_Ngay[trip_duration_sec] ), Agg_Ngay[is_outlier_trip] = FALSE () ),
+			    2, SUM ( Agg_Don_Gio[trip_duration_no] ),
+			    3, SUM ( Agg_Tuyen[trip_duration_no] )
+			)
+		formatString: #,0
+		displayFolder: 3. Vận hành
+		isHidden
+
+	/// SUM(trip_distance)/(SUM(trip_duration_sec)/3600), loại outlier (Report 4.3.2).
+	measure 'Tốc độ TB' =
+			DIVIDE ( [_Quãng đường không outlier], DIVIDE ( [_Thời gian không outlier], 3600 ) )
+		formatString: 0.0 "mph"
+		displayFolder: 3. Vận hành
+
+	measure 'Quãng đường TB' =
+			DIVIDE ( [_Quãng đường không outlier], [_Chuyến không outlier] )
+		formatString: 0.00 "dặm"
+		displayFolder: 3. Vận hành
+
+	measure 'Thời gian TB' =
+			DIVIDE ( [_Thời gian không outlier], [_Chuyến không outlier] ) / 60
+		formatString: 0.0 "phút"
+		displayFolder: 3. Vận hành
+
+	/// Lượt đón mỗi ngày trên 1 km² (chuẩn hóa theo diện tích, tránh choropleth số tuyệt đối).
+	measure 'Mật độ đón' =
+			DIVIDE ( DIVIDE ( [Lượt đón], [_Số ngày] ), SUM ( 'Dim_Location'[Area_km2] ) )
+		formatString: #,0.0
+		displayFolder: 4. Không gian
+
+	measure 'Mật độ trả' =
+			DIVIDE ( DIVIDE ( [Lượt trả], [_Số ngày] ), SUM ( 'Dim_Location'[Area_km2] ) )
+		formatString: #,0.0
+		displayFolder: 4. Không gian
+
+	/// Lớp phân vị 1–5 (quintile) của mật độ đón giữa các zone đang hiển thị.
+	measure 'Lớp mật độ đón' =
+			VAR cur = [Mật độ đón]
+			VAR zones =
+			    FILTER (
+			        ADDCOLUMNS ( ALLSELECTED ( 'Dim_Location'[Mã bản đồ] ), "@d", [Mật độ đón] ),
+			        NOT ISBLANK ( [@d] )
+			    )
+			VAR n = COUNTROWS ( zones )
+			VAR below = COUNTROWS ( FILTER ( zones, [@d] < cur ) )
+			RETURN
+			    IF ( ISBLANK ( cur ) || n = 0, BLANK (), MIN ( 5, INT ( DIVIDE ( below, n ) * 5 ) + 1 ) )
+		formatString: 0
+		displayFolder: 4. Không gian
+
+	measure 'Lớp mật độ trả' =
+			VAR cur = [Mật độ trả]
+			VAR zones =
+			    FILTER (
+			        ADDCOLUMNS ( ALLSELECTED ( 'Dim_Location'[Mã bản đồ] ), "@d", [Mật độ trả] ),
+			        NOT ISBLANK ( [@d] )
+			    )
+			VAR n = COUNTROWS ( zones )
+			VAR below = COUNTROWS ( FILTER ( zones, [@d] < cur ) )
+			RETURN
+			    IF ( ISBLANK ( cur ) || n = 0, BLANK (), MIN ( 5, INT ( DIVIDE ( below, n ) * 5 ) + 1 ) )
+		formatString: 0
+		displayFolder: 4. Không gian
+
+	/// 1,00 = bằng doanh thu tháng (T1–T12) trung bình của chính quận trong các năm đang chọn (tô nền ma trận).
+	measure 'Chỉ số DT so với TB tháng của quận' =
+			VAR tbThang =
+			    CALCULATE ( AVERAGEX ( VALUES ( 'Dim_Date'[Tháng] ), [Doanh thu] ), ALLSELECTED ( 'Dim_Date' ) )
+			RETURN
+			    DIVIDE ( [Doanh thu], tbThang )
+		formatString: 0.00
+		displayFolder: 4. Không gian
+
+	/// DATEADD lùi 1 tháng (chỉ khi đang xem đúng 1 tháng).
+	measure 'Doanh thu tháng trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm-Tháng] ), CALCULATE ( [Doanh thu], DATEADD ( 'Dim_Date'[Ngày], -1, MONTH ) ) )
+		formatString: $#,0
+		displayFolder: 5. So sánh kỳ
+
+	/// SAMEPERIODLASTYEAR (chỉ khi đang xem trong 1 năm).
+	measure 'Doanh thu cùng kỳ năm trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm] ), CALCULATE ( [Doanh thu], SAMEPERIODLASTYEAR ( 'Dim_Date'[Ngày] ) ) )
+		formatString: $#,0
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% Doanh thu MoM' =
+			VAR p = [Doanh thu tháng trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [Doanh thu] ), DIVIDE ( [Doanh thu] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% Doanh thu YoY' =
+			VAR p = [Doanh thu cùng kỳ năm trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [Doanh thu] ), DIVIDE ( [Doanh thu] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	/// DATEADD lùi 1 tháng (chỉ khi đang xem đúng 1 tháng).
+	measure 'Số chuyến tháng trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm-Tháng] ), CALCULATE ( [Số chuyến], DATEADD ( 'Dim_Date'[Ngày], -1, MONTH ) ) )
+		formatString: #,0
+		displayFolder: 5. So sánh kỳ
+
+	/// SAMEPERIODLASTYEAR (chỉ khi đang xem trong 1 năm).
+	measure 'Số chuyến cùng kỳ năm trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm] ), CALCULATE ( [Số chuyến], SAMEPERIODLASTYEAR ( 'Dim_Date'[Ngày] ) ) )
+		formatString: #,0
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% Số chuyến MoM' =
+			VAR p = [Số chuyến tháng trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [Số chuyến] ), DIVIDE ( [Số chuyến] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% Số chuyến YoY' =
+			VAR p = [Số chuyến cùng kỳ năm trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [Số chuyến] ), DIVIDE ( [Số chuyến] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	/// DATEADD lùi 1 tháng (chỉ khi đang xem đúng 1 tháng).
+	measure 'Số khách tháng trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm-Tháng] ), CALCULATE ( [Số khách], DATEADD ( 'Dim_Date'[Ngày], -1, MONTH ) ) )
+		formatString: #,0
+		displayFolder: 5. So sánh kỳ
+
+	/// SAMEPERIODLASTYEAR (chỉ khi đang xem trong 1 năm).
+	measure 'Số khách cùng kỳ năm trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm] ), CALCULATE ( [Số khách], SAMEPERIODLASTYEAR ( 'Dim_Date'[Ngày] ) ) )
+		formatString: #,0
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% Số khách MoM' =
+			VAR p = [Số khách tháng trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [Số khách] ), DIVIDE ( [Số khách] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% Số khách YoY' =
+			VAR p = [Số khách cùng kỳ năm trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [Số khách] ), DIVIDE ( [Số khách] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	/// DATEADD lùi 1 tháng (chỉ khi đang xem đúng 1 tháng).
+	measure 'DT mỗi chuyến tháng trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm-Tháng] ), CALCULATE ( [DT mỗi chuyến], DATEADD ( 'Dim_Date'[Ngày], -1, MONTH ) ) )
+		formatString: $#,0.00
+		displayFolder: 5. So sánh kỳ
+
+	/// SAMEPERIODLASTYEAR (chỉ khi đang xem trong 1 năm).
+	measure 'DT mỗi chuyến cùng kỳ năm trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm] ), CALCULATE ( [DT mỗi chuyến], SAMEPERIODLASTYEAR ( 'Dim_Date'[Ngày] ) ) )
+		formatString: $#,0.00
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% DT mỗi chuyến MoM' =
+			VAR p = [DT mỗi chuyến tháng trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [DT mỗi chuyến] ), DIVIDE ( [DT mỗi chuyến] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Δ% DT mỗi chuyến YoY' =
+			VAR p = [DT mỗi chuyến cùng kỳ năm trước]
+			RETURN IF ( NOT ISBLANK ( p ) && NOT ISBLANK ( [DT mỗi chuyến] ), DIVIDE ( [DT mỗi chuyến] - p, p ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Chênh lệch DT MoM' =
+			VAR p = [Doanh thu tháng trước] RETURN IF ( NOT ISBLANK ( p ), [Doanh thu] - p )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 5. So sánh kỳ
+
+	measure 'Chênh lệch DT YoY' =
+			VAR p = [Doanh thu cùng kỳ năm trước] RETURN IF ( NOT ISBLANK ( p ), [Doanh thu] - p )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 5. So sánh kỳ
+
+	measure '% tip tháng trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm-Tháng] ), CALCULATE ( [% tip (thẻ)], DATEADD ( 'Dim_Date'[Ngày], -1, MONTH ) ) )
+		formatString: 0.0%
+		displayFolder: 5. So sánh kỳ
+
+	measure '% tip cùng kỳ năm trước' =
+			IF ( HASONEVALUE ( 'Dim_Date'[Năm] ), CALCULATE ( [% tip (thẻ)], SAMEPERIODLASTYEAR ( 'Dim_Date'[Ngày] ) ) )
+		formatString: 0.0%
+		displayFolder: 5. So sánh kỳ
+
+	/// Subtitle của thẻ KPI: ▲/▼ kèm số, không chỉ dựa vào màu.
+	measure 'KPI Số chuyến' =
+			VAR dm = IF ( NOT ISBLANK ( [Δ% Số chuyến MoM] ) && NOT ISBLANK ( [Số chuyến] ), [Δ% Số chuyến MoM] )
+			VAR dy = IF ( NOT ISBLANK ( [Δ% Số chuyến YoY] ) && NOT ISBLANK ( [Số chuyến] ), [Δ% Số chuyến YoY] )
+			VAR tm = IF ( ISBLANK ( dm ), BLANK (), IF ( dm >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dm ), "0.0%" ) & " so với tháng trước" )
+			VAR ty = IF ( ISBLANK ( dy ), BLANK (), IF ( dy >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dy ), "0.0%" ) & " so với cùng kỳ" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( tm ) && NOT ISBLANK ( ty ), tm & "  ·  " & ty,
+			        NOT ISBLANK ( tm ), tm,
+			        NOT ISBLANK ( ty ), ty,
+			        "Chọn 1 năm hoặc 1 tháng để so sánh"
+			    )
+		displayFolder: 6. Thẻ KPI
+
+	measure 'Màu KPI Số chuyến' =
+			VAR d = COALESCE ( IF ( NOT ISBLANK ( [Δ% Số chuyến YoY] ), [Δ% Số chuyến YoY] ), IF ( NOT ISBLANK ( [Δ% Số chuyến MoM] ), [Δ% Số chuyến MoM] ) )
+			RETURN IF ( ISBLANK ( d ), "#595959", IF ( d >= 0, "#2166AC", "#B2182B" ) )
+		displayFolder: 7. Màu
+		isHidden
+
+	/// Subtitle của thẻ KPI: ▲/▼ kèm số, không chỉ dựa vào màu.
+	measure 'KPI Số khách' =
+			VAR dm = IF ( NOT ISBLANK ( [Δ% Số khách MoM] ) && NOT ISBLANK ( [Số khách] ), [Δ% Số khách MoM] )
+			VAR dy = IF ( NOT ISBLANK ( [Δ% Số khách YoY] ) && NOT ISBLANK ( [Số khách] ), [Δ% Số khách YoY] )
+			VAR tm = IF ( ISBLANK ( dm ), BLANK (), IF ( dm >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dm ), "0.0%" ) & " so với tháng trước" )
+			VAR ty = IF ( ISBLANK ( dy ), BLANK (), IF ( dy >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dy ), "0.0%" ) & " so với cùng kỳ" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( tm ) && NOT ISBLANK ( ty ), tm & "  ·  " & ty,
+			        NOT ISBLANK ( tm ), tm,
+			        NOT ISBLANK ( ty ), ty,
+			        "Chọn 1 năm hoặc 1 tháng để so sánh"
+			    )
+		displayFolder: 6. Thẻ KPI
+
+	measure 'Màu KPI Số khách' =
+			VAR d = COALESCE ( IF ( NOT ISBLANK ( [Δ% Số khách YoY] ), [Δ% Số khách YoY] ), IF ( NOT ISBLANK ( [Δ% Số khách MoM] ), [Δ% Số khách MoM] ) )
+			RETURN IF ( ISBLANK ( d ), "#595959", IF ( d >= 0, "#2166AC", "#B2182B" ) )
+		displayFolder: 7. Màu
+		isHidden
+
+	/// Subtitle của thẻ KPI: ▲/▼ kèm số, không chỉ dựa vào màu.
+	measure 'KPI Doanh thu' =
+			VAR dm = IF ( NOT ISBLANK ( [Δ% Doanh thu MoM] ) && NOT ISBLANK ( [Doanh thu] ), [Δ% Doanh thu MoM] )
+			VAR dy = IF ( NOT ISBLANK ( [Δ% Doanh thu YoY] ) && NOT ISBLANK ( [Doanh thu] ), [Δ% Doanh thu YoY] )
+			VAR tm = IF ( ISBLANK ( dm ), BLANK (), IF ( dm >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dm ), "0.0%" ) & " so với tháng trước" )
+			VAR ty = IF ( ISBLANK ( dy ), BLANK (), IF ( dy >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dy ), "0.0%" ) & " so với cùng kỳ" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( tm ) && NOT ISBLANK ( ty ), tm & "  ·  " & ty,
+			        NOT ISBLANK ( tm ), tm,
+			        NOT ISBLANK ( ty ), ty,
+			        "Chọn 1 năm hoặc 1 tháng để so sánh"
+			    )
+		displayFolder: 6. Thẻ KPI
+
+	measure 'Màu KPI Doanh thu' =
+			VAR d = COALESCE ( IF ( NOT ISBLANK ( [Δ% Doanh thu YoY] ), [Δ% Doanh thu YoY] ), IF ( NOT ISBLANK ( [Δ% Doanh thu MoM] ), [Δ% Doanh thu MoM] ) )
+			RETURN IF ( ISBLANK ( d ), "#595959", IF ( d >= 0, "#2166AC", "#B2182B" ) )
+		displayFolder: 7. Màu
+		isHidden
+
+	/// Subtitle của thẻ KPI: ▲/▼ kèm số, không chỉ dựa vào màu.
+	measure 'KPI DT mỗi chuyến' =
+			VAR dm = IF ( NOT ISBLANK ( [Δ% DT mỗi chuyến MoM] ) && NOT ISBLANK ( [DT mỗi chuyến] ), [Δ% DT mỗi chuyến MoM] )
+			VAR dy = IF ( NOT ISBLANK ( [Δ% DT mỗi chuyến YoY] ) && NOT ISBLANK ( [DT mỗi chuyến] ), [Δ% DT mỗi chuyến YoY] )
+			VAR tm = IF ( ISBLANK ( dm ), BLANK (), IF ( dm >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dm ), "0.0%" ) & " so với tháng trước" )
+			VAR ty = IF ( ISBLANK ( dy ), BLANK (), IF ( dy >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dy ), "0.0%" ) & " so với cùng kỳ" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( tm ) && NOT ISBLANK ( ty ), tm & "  ·  " & ty,
+			        NOT ISBLANK ( tm ), tm,
+			        NOT ISBLANK ( ty ), ty,
+			        "Chọn 1 năm hoặc 1 tháng để so sánh"
+			    )
+		displayFolder: 6. Thẻ KPI
+
+	measure 'Màu KPI DT mỗi chuyến' =
+			VAR d = COALESCE ( IF ( NOT ISBLANK ( [Δ% DT mỗi chuyến YoY] ), [Δ% DT mỗi chuyến YoY] ), IF ( NOT ISBLANK ( [Δ% DT mỗi chuyến MoM] ), [Δ% DT mỗi chuyến MoM] ) )
+			RETURN IF ( ISBLANK ( d ), "#595959", IF ( d >= 0, "#2166AC", "#B2182B" ) )
+		displayFolder: 7. Màu
+		isHidden
+
+	/// Subtitle của thẻ KPI: ▲/▼ kèm số, không chỉ dựa vào màu.
+	measure 'KPI % tip' =
+			VAR dm = IF ( NOT ISBLANK ( [% tip tháng trước] ) && NOT ISBLANK ( [% tip (thẻ)] ), [% tip (thẻ)] - [% tip tháng trước] )
+			VAR dy = IF ( NOT ISBLANK ( [% tip cùng kỳ năm trước] ) && NOT ISBLANK ( [% tip (thẻ)] ), [% tip (thẻ)] - [% tip cùng kỳ năm trước] )
+			VAR tm = IF ( ISBLANK ( dm ), BLANK (), IF ( dm >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dm ) * 100, "0.0" ) & " điểm %" & " so với tháng trước" )
+			VAR ty = IF ( ISBLANK ( dy ), BLANK (), IF ( dy >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( dy ) * 100, "0.0" ) & " điểm %" & " so với cùng kỳ" )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( tm ) && NOT ISBLANK ( ty ), tm & "  ·  " & ty,
+			        NOT ISBLANK ( tm ), tm,
+			        NOT ISBLANK ( ty ), ty,
+			        "Chọn 1 năm hoặc 1 tháng để so sánh"
+			    )
+		displayFolder: 6. Thẻ KPI
+
+	measure 'Màu KPI % tip' =
+			VAR d = COALESCE ( IF ( NOT ISBLANK ( [% tip cùng kỳ năm trước] ), [% tip (thẻ)] - [% tip cùng kỳ năm trước] ), IF ( NOT ISBLANK ( [% tip tháng trước] ), [% tip (thẻ)] - [% tip tháng trước] ) )
+			RETURN IF ( ISBLANK ( d ), "#595959", IF ( d >= 0, "#2166AC", "#B2182B" ) )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure '_YM gốc' =
+			SELECTEDVALUE ( 'Kỳ gốc'[YearMonth gốc], 202405 )
+		formatString: 0
+		displayFolder: 8. Hai kỳ
+		isHidden
+
+	measure '_YM so sánh' =
+			SELECTEDVALUE ( 'Kỳ so sánh'[YearMonth so sánh], 202406 )
+		formatString: 0
+		displayFolder: 8. Hai kỳ
+		isHidden
+
+	measure 'Tên kỳ gốc' =
+			FORMAT ( [_YM gốc], "0000-00" )
+		displayFolder: 8. Hai kỳ
+
+	measure 'Tên kỳ so sánh' =
+			FORMAT ( [_YM so sánh], "0000-00" )
+		displayFolder: 8. Hai kỳ
+
+	measure 'DT kỳ gốc' =
+			VAR ym0 = [_YM gốc]
+			RETURN CALCULATE ( [Doanh thu], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+		formatString: $#,0
+		displayFolder: 8. Hai kỳ
+
+	measure 'DT kỳ so sánh' =
+			VAR ym1 = [_YM so sánh]
+			RETURN CALCULATE ( [Doanh thu], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+		formatString: $#,0
+		displayFolder: 8. Hai kỳ
+
+	measure 'Chuyến kỳ gốc' =
+			VAR ym0 = [_YM gốc]
+			RETURN CALCULATE ( [Số chuyến], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+		formatString: #,0
+		displayFolder: 8. Hai kỳ
+
+	measure 'Chuyến kỳ so sánh' =
+			VAR ym1 = [_YM so sánh]
+			RETURN CALCULATE ( [Số chuyến], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+		formatString: #,0
+		displayFolder: 8. Hai kỳ
+
+	measure 'DT mỗi chuyến kỳ gốc' =
+			VAR ym0 = [_YM gốc]
+			RETURN CALCULATE ( [DT mỗi chuyến], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+		formatString: $#,0.00
+		displayFolder: 8. Hai kỳ
+
+	measure 'DT mỗi chuyến kỳ so sánh' =
+			VAR ym1 = [_YM so sánh]
+			RETURN CALCULATE ( [DT mỗi chuyến], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+		formatString: $#,0.00
+		displayFolder: 8. Hai kỳ
+
+	/// Doanh thu kỳ so sánh trừ kỳ gốc.
+	measure 'Δ DT hai kỳ' =
+			[DT kỳ so sánh] - [DT kỳ gốc]
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 8. Hai kỳ
+
+	measure 'Δ% DT hai kỳ' =
+			DIVIDE ( [Δ DT hai kỳ], [DT kỳ gốc] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8. Hai kỳ
+
+	measure 'Δ% chuyến hai kỳ' =
+			DIVIDE ( [Chuyến kỳ so sánh] - [Chuyến kỳ gốc], [Chuyến kỳ gốc] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8. Hai kỳ
+
+	measure 'Δ% DT mỗi chuyến hai kỳ' =
+			DIVIDE ( [DT mỗi chuyến kỳ so sánh] - [DT mỗi chuyến kỳ gốc], [DT mỗi chuyến kỳ gốc] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 8. Hai kỳ
+
+	/// (N1 − N0) × DT mỗi chuyến kỳ gốc, trên chuyến hợp lệ.
+	measure 'Hiệu ứng số chuyến' =
+			VAR ym0 = [_YM gốc]
+			VAR ym1 = [_YM so sánh]
+			VAR n0 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+			VAR n1 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+			VAR r0 = DIVIDE ( CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ), n0 )
+			RETURN ( n1 - n0 ) * r0
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 9. Cầu doanh thu
+
+	/// N1 × Σ (tỷ trọng kỳ so sánh − tỷ trọng kỳ gốc) × DT mỗi chuyến kỳ gốc; nhóm = dải quãng đường × loại giá. Lưu ý: tên biến DAX không phân biệt hoa thường.
+	measure 'Hiệu ứng cơ cấu chuyến' =
+			VAR ym0 = [_YM gốc]
+			VAR ym1 = [_YM so sánh]
+			VAR tong0 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+			VAR tong1 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+			RETURN
+			    tong1
+			        * SUMX (
+			            CROSSJOIN ( VALUES ( 'Dim_TripProfile'[Distance_Band_Code] ), VALUES ( 'Dim_RateCode'[RateCode_Key] ) ),
+			            VAR n0 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+			            VAR n1 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+			            VAR r0 = DIVIDE ( CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ), n0 )
+			            RETURN ( DIVIDE ( n1, tong1 ) - DIVIDE ( n0, tong0 ) ) * r0
+			        )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 9. Cầu doanh thu
+
+	/// N1 × Σ tỷ trọng kỳ so sánh × (DT mỗi chuyến kỳ so sánh − kỳ gốc) trong từng nhóm.
+	measure 'Hiệu ứng giá mỗi chuyến' =
+			VAR ym0 = [_YM gốc]
+			VAR ym1 = [_YM so sánh]
+			VAR tong1 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+			RETURN
+			    tong1
+			        * SUMX (
+			            CROSSJOIN ( VALUES ( 'Dim_TripProfile'[Distance_Band_Code] ), VALUES ( 'Dim_RateCode'[RateCode_Key] ) ),
+			            VAR n0 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+			            VAR n1 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+			            VAR r0 = DIVIDE ( CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ), n0 )
+			            VAR r1 = DIVIDE ( CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 ), n1 )
+			            RETURN DIVIDE ( n1, tong1 ) * ( r1 - r0 )
+			        )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 9. Cầu doanh thu
+
+	/// Phần chênh lệch do chuyến tiền âm hoặc outlier.
+	measure 'Hiệu ứng chuyến bất thường' =
+			VAR ym0 = [_YM gốc]
+			VAR ym1 = [_YM so sánh]
+			RETURN
+			    ( CALCULATE ( [Doanh thu], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 ) - CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 ) )
+			        - ( CALCULATE ( [Doanh thu], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ) - CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ) )
+		formatString: +$#,0;-$#,0;$0
+		displayFolder: 9. Cầu doanh thu
+
+	/// Giá trị từng bước của waterfall; tổng = doanh thu kỳ so sánh.
+	measure 'Cầu doanh thu' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Cầu doanh thu'[Thứ tự bước] ),
+			    1, [DT kỳ gốc],
+			    2, [Hiệu ứng số chuyến],
+			    3, [Hiệu ứng cơ cấu chuyến],
+			    4, [Hiệu ứng giá mỗi chuyến],
+			    5, [Hiệu ứng chuyến bất thường]
+			)
+		formatString: $#,0
+		displayFolder: 9. Cầu doanh thu
+
+	measure '_Thành phần' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Thành phần phí'[Mã thành phần] ),
+			    "fare_amount", SUM ( Agg_Ngay[fare_amount] ),
+			    "extra", SUM ( Agg_Ngay[extra] ),
+			    "mta_tax", SUM ( Agg_Ngay[mta_tax] ),
+			    "tip_amount", SUM ( Agg_Ngay[tip_amount] ),
+			    "tolls_amount", SUM ( Agg_Ngay[tolls_amount] ),
+			    "improvement_surcharge", SUM ( Agg_Ngay[improvement_surcharge] ),
+			    "congestion_surcharge", SUM ( Agg_Ngay[congestion_surcharge] ),
+			    "airport_fee", SUM ( Agg_Ngay[airport_fee] ),
+			    "cbd_congestion_fee", SUM ( Agg_Ngay[cbd_congestion_fee] )
+			)
+		formatString: $#,0
+		displayFolder: 9. Cầu doanh thu
+		isHidden
+
+	/// Waterfall theo khoản phí: kỳ gốc + Δ từng khoản + chênh lệch khác = kỳ so sánh.
+	measure 'Cầu theo thành phần phí' =
+			VAR ym0 = [_YM gốc]
+			VAR ym1 = [_YM so sánh]
+			VAR code = SELECTEDVALUE ( 'Thành phần phí'[Mã thành phần] )
+			VAR comp1 = CALCULATE ( [_Thành phần], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+			VAR comp0 = CALCULATE ( [_Thành phần], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+			VAR sumDelta =
+			    SUMX (
+			        FILTER ( ALL ( 'Thành phần phí' ), NOT 'Thành phần phí'[Mã thành phần] IN { "base", "other" } ),
+			        CALCULATE ( [_Thành phần], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 ) - CALCULATE ( [_Thành phần], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+			    )
+			RETURN
+			    SWITCH (
+			        code,
+			        "base", [DT kỳ gốc],
+			        "other", [Δ DT hai kỳ] - sumDelta,
+			        comp1 - comp0
+			    )
+		formatString: $#,0
+		displayFolder: 9. Cầu doanh thu
+
+	/// Tiền của một khoản phí, chỉ tính chuyến hợp lệ (như DT mỗi chuyến).
+	measure '_Thành phần hợp lệ' =
+			CALCULATE (
+			    [_Thành phần],
+			    Agg_Ngay[is_outlier_trip] = FALSE (),
+			    Agg_Ngay[is_negative_amount] = FALSE ()
+			)
+		formatString: $#,0
+		displayFolder: 9. Cầu doanh thu
+		isHidden
+
+	/// Thay đổi USD mỗi chuyến (chuyến hợp lệ) của từng khoản phí; "Chênh lệch khác" là phần total_amount không khớp tổng các khoản (Flex Fare, Vendor 1). Tổng các dòng = Δ DT mỗi chuyến (Nâng cao 3).
+	measure 'Δ mỗi chuyến theo thành phần' =
+			VAR ym0 = [_YM gốc]
+			VAR ym1 = [_YM so sánh]
+			VAR code = SELECTEDVALUE ( 'Thành phần phí'[Mã thành phần] )
+			VAR n0 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 )
+			VAR n1 = CALCULATE ( [_Chuyến hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 )
+			VAR deltaTrip =
+			    DIVIDE ( CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 ), n1 ) - DIVIDE ( CALCULATE ( [_Doanh thu hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ), n0 )
+			VAR sumComp =
+			    SUMX (
+			        FILTER ( ALL ( 'Thành phần phí' ), NOT 'Thành phần phí'[Mã thành phần] IN { "base", "other" } ),
+			        DIVIDE ( CALCULATE ( [_Thành phần hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 ), n1 ) - DIVIDE ( CALCULATE ( [_Thành phần hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ), n0 )
+			    )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        code = "base", BLANK (),
+			        code = "other", deltaTrip - sumComp,
+			        DIVIDE ( CALCULATE ( [_Thành phần hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym1 ), n1 ) - DIVIDE ( CALCULATE ( [_Thành phần hợp lệ], REMOVEFILTERS ( 'Dim_Date' ), 'Dim_Date'[YearMonth] = ym0 ), n0 )
+			    )
+		formatString: +$#,0.00;-$#,0.00;$0.00
+		displayFolder: 9. Cầu doanh thu
+
+	/// Tiêu đề động nêu insight (title nêu kết luận).
+	measure 'Kết luận hai kỳ' =
+			VAR d = [Δ DT hai kỳ]
+			VAR v = [Hiệu ứng số chuyến]
+			VAR p = [Hiệu ứng giá mỗi chuyến] + [Hiệu ứng cơ cấu chuyến]
+			RETURN
+			    "Doanh thu " & [Tên kỳ so sánh] & IF ( d >= 0, " tăng ", " giảm " )
+			        & FORMAT ( ABS ( [Δ% DT hai kỳ] ), "0.0%" ) & " so với " & [Tên kỳ gốc]
+			        & " (" & FORMAT ( d, "+$#,0;-$#,0" ) & "). Phần lớn do "
+			        & IF ( ABS ( v ) >= ABS ( p ), "số chuyến thay đổi", "giá trị mỗi chuyến thay đổi" ) & "."
+		displayFolder: 8. Hai kỳ
+
+	/// Okabe–Ito, cố định cho mọi trang.
+	measure 'Màu quận' =
+			SWITCH (
+			    SELECTEDVALUE ( 'Dim_Location'[Quận] ),
+			    "Manhattan", "#0072B2",
+			    "Brooklyn", "#E69F00",
+			    "Queens", "#009E73",
+			    "Bronx", "#CC79A7",
+			    "Staten Island", "#56B4E9",
+			    "EWR", "#D55E00",
+			    "#999999"
+			)
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ hai kỳ' =
+			IF ( [Δ DT hai kỳ] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ mỗi chuyến' =
+			IF ( [Δ mỗi chuyến theo thành phần] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ% DT MoM' =
+			IF ( [Δ% Doanh thu MoM] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ% DT YoY' =
+			IF ( [Δ% Doanh thu YoY] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ% chuyến MoM' =
+			IF ( [Δ% Số chuyến MoM] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ% chuyến YoY' =
+			IF ( [Δ% Số chuyến YoY] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ% chuyến hai kỳ' =
+			IF ( [Δ% chuyến hai kỳ] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu Δ% DT mỗi chuyến hai kỳ' =
+			IF ( [Δ% DT mỗi chuyến hai kỳ] >= 0, "#2166AC", "#B2182B" )
+		displayFolder: 7. Màu
+		isHidden
+
+	/// Cảnh báo ngoại lệ: doanh thu giảm quá 10% so với tháng trước hoặc cùng kỳ.
+	measure 'Cảnh báo tăng trưởng' =
+			VAR m = [Δ% Doanh thu MoM]
+			VAR y = [Δ% Doanh thu YoY]
+			RETURN
+			    IF ( ( NOT ISBLANK ( m ) && m < -0.1 ) || ( NOT ISBLANK ( y ) && y < -0.1 ), "⚠ giảm hơn 10%" )
+		displayFolder: 5. So sánh kỳ
+
+	/// Nhóm có dưới 1.000 chuyến thẻ tô xám: tỷ lệ không ổn định.
+	measure 'Màu theo cỡ mẫu' =
+			IF ( [Số chuyến thẻ] < 1000, "#BBBBBB", "#1F3B57" )
+		displayFolder: 7. Màu
+		isHidden
+
+	measure 'Màu tốc độ theo cỡ mẫu' =
+			IF ( [_Chuyến không outlier] < 1000, "#BBBBBB", "#1F3B57" )
+		displayFolder: 7. Màu
+		isHidden
+
+	/// Ghi bộ lọc đang áp dụng (subtitle).
+	measure 'Bối cảnh lọc' =
+			VAR y = IF ( HASONEVALUE ( 'Dim_Date'[Năm] ), FORMAT ( VALUES ( 'Dim_Date'[Năm] ), "0" ), "2024–2025" )
+			VAR m = IF ( HASONEVALUE ( 'Dim_Date'[Tháng] ), " · " & VALUES ( 'Dim_Date'[Tháng] ), "" )
+			VAR b = IF ( ISFILTERED ( 'Dim_Location'[Quận] ),
+			    " · " & CONCATENATEX ( VALUES ( 'Dim_Location'[Quận] ), 'Dim_Location'[Quận], ", " ), " · Toàn thành phố" )
+			VAR v = IF ( ISFILTERED ( 'Dim_Vendor'[Hãng] ),
+			    " · " & CONCATENATEX ( VALUES ( 'Dim_Vendor'[Hãng] ), 'Dim_Vendor'[Hãng], ", " ), "" )
+			RETURN y & m & b & v
+		displayFolder: 6. Thẻ KPI
+
+	measure 'Tiêu đề zone' =
+			"Zone " & SELECTEDVALUE ( 'Dim_Location'[Tên zone], "(nhiều zone)" ) & " · "
+			    & SELECTEDVALUE ( 'Dim_Location'[Quận], "" ) & " · " & SELECTEDVALUE ( 'Dim_Location'[Vùng dịch vụ], "" )
+		displayFolder: 6. Thẻ KPI
+
+	measure 'Tiêu đề ngày' =
+			VAR d = SELECTEDVALUE ( 'Dim_Date'[Ngày] )
+			RETURN IF ( ISBLANK ( d ), "Chọn một ngày", "Ngày " & FORMAT ( d, "dd/MM/yyyy" ) & " · " & SELECTEDVALUE ( 'Dim_Date'[Thứ] ) )
+		displayFolder: 6. Thẻ KPI
+
+	/// Trung bình lượt đón các ngày cùng thứ trong năm (đối chiếu trang Chi tiết ngày).
+	measure 'Lượt đón TB cùng thứ' =
+			VAR d = SELECTEDVALUE ( 'Dim_Date'[Ngày] )
+			VAR dow = WEEKDAY ( d, 2 )
+			VAR y = YEAR ( d )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( d ),
+			        CALCULATE (
+			            AVERAGEX ( VALUES ( 'Dim_Date'[Ngày] ), [Lượt đón] ),
+			            REMOVEFILTERS ( 'Dim_Date' ),
+			            'Dim_Date'[Day_Of_Week_Num] = dow,
+			            'Dim_Date'[Năm] = y
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 1. Khối lượng
+
+	column 'Ẩn'
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ẩn
+
+	partition '_Chỉ số' = m
+		mode: import
+		source =
+				#table(type table [#"Ẩn" = text], {})
+
+	annotation PBI_ResultType = Table

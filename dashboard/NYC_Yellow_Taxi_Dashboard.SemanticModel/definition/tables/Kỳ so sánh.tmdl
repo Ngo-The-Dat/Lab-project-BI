@@ -1,0 +1,21 @@
+/// Bảng rời: chọn tháng so sánh (mặc định 2024-06).
+table 'Kỳ so sánh'
+
+	column 'Kỳ so sánh'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Kỳ so sánh
+		sortByColumn: 'YearMonth so sánh'
+
+	column 'YearMonth so sánh'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: YearMonth so sánh
+
+	partition 'Kỳ so sánh' = m
+		mode: import
+		source =
+				#table(type table [#"Kỳ so sánh" = text, #"YearMonth so sánh" = Int64.Type], {{"2024-01", 202401}, {"2024-02", 202402}, {"2024-03", 202403}, {"2024-04", 202404}, {"2024-05", 202405}, {"2024-06", 202406}, {"2024-07", 202407}, {"2024-08", 202408}, {"2024-09", 202409}, {"2024-10", 202410}, {"2024-11", 202411}, {"2024-12", 202412}, {"2025-01", 202501}, {"2025-02", 202502}, {"2025-03", 202503}, {"2025-04", 202504}, {"2025-05", 202505}, {"2025-06", 202506}, {"2025-07", 202507}, {"2025-08", 202508}, {"2025-09", 202509}, {"2025-10", 202510}, {"2025-11", 202511}, {"2025-12", 202512}})
+
+	annotation PBI_ResultType = Table

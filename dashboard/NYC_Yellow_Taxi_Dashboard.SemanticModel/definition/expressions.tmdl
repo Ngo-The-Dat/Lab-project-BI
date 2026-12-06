@@ -1,0 +1,3 @@
+expression DataFolder = "D:\DuLieu\Desktop\BI\Lab Project\Lab-project-BI\warehouse\olap\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+

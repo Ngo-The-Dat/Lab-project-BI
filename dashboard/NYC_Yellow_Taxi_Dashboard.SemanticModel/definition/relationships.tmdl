@@ -1,0 +1,67 @@
+relationship 854e6507-2020-5f43-9a0a-b8a9dbe22a40
+	fromColumn: Agg_Ngay.Pickup_Date_Key
+	toColumn: Dim_Date.Date_Key
+
+relationship 22b3eb5f-9e6c-5024-a6db-d637ba17220e
+	fromColumn: Agg_Ngay.PU_Location_Key
+	toColumn: Dim_Location.Location_Key
+
+relationship 86c459d8-979a-53e7-9b72-6db229e7a96c
+	fromColumn: Agg_Ngay.Vendor_Key
+	toColumn: Dim_Vendor.Vendor_Key
+
+relationship 372941b2-40bc-5b0f-900a-14888a16f2b2
+	fromColumn: Agg_Ngay.Payment_Type_Key
+	toColumn: Dim_PaymentType.Payment_Type_Key
+
+relationship 5e826684-0c15-5dad-ac84-9208901f66c8
+	fromColumn: Agg_Ngay.RateCode_Key
+	toColumn: Dim_RateCode.RateCode_Key
+
+relationship 4e0b46ce-f878-5f19-987e-5d603df646d9
+	fromColumn: Agg_Ngay.Trip_Profile_Key
+	toColumn: Dim_TripProfile.Trip_Profile_Key
+
+relationship 4178a744-3bb9-5af0-b868-1319309a7207
+	fromColumn: Agg_Don_Gio.Pickup_Date_Key
+	toColumn: Dim_Date.Date_Key
+
+relationship b5aede89-c01d-58dc-a2a8-3af3dd804ed5
+	fromColumn: Agg_Don_Gio.Pickup_Time_Key
+	toColumn: Dim_Time.Time_Key
+
+relationship 7f03e157-3b9a-5652-b594-9aa7cb737f59
+	fromColumn: Agg_Don_Gio.PU_Location_Key
+	toColumn: Dim_Location.Location_Key
+
+relationship 3d6f84a5-ed60-5d6f-8067-53080674c09b
+	fromColumn: Agg_Don_Gio.Vendor_Key
+	toColumn: Dim_Vendor.Vendor_Key
+
+relationship 7856c94c-232a-5cee-b9b2-18e3237197ea
+	fromColumn: Agg_Tra_Gio.Dropoff_Date_Key
+	toColumn: Dim_Date.Date_Key
+
+relationship e0c4ac11-079d-5682-9af0-f8536430a404
+	fromColumn: Agg_Tra_Gio.Dropoff_Time_Key
+	toColumn: Dim_Time.Time_Key
+
+relationship 2e6bfbb2-249e-5e5c-af57-88d94bedda89
+	fromColumn: Agg_Tra_Gio.DO_Location_Key
+	toColumn: Dim_Location.Location_Key
+
+relationship 060c924f-d384-580c-a65a-fd3b93987f4e
+	fromColumn: Agg_Tuyen.Pickup_Month_Key
+	toColumn: Dim_Date.Date_Key
+
+relationship befa17e8-252a-5eb8-851c-db52a154f37f
+	fromColumn: Agg_Tuyen.PU_Location_Key
+	toColumn: Dim_Location.Location_Key
+
+relationship 970e533a-5971-58da-a27f-0c49912e37e0
+	fromColumn: Agg_Tuyen.Route_Key
+	toColumn: Dim_Tuyen.Route_Key
+
+relationship e06fe2f7-d9a4-501f-a9f9-88c9ea47ed4f
+	fromColumn: Agg_Tuyen.Vendor_Key
+	toColumn: Dim_Vendor.Vendor_Key

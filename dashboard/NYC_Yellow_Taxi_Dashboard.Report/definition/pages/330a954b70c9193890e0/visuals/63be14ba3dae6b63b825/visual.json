@@ -1,0 +1,168 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "63be14ba3dae6b63b825",
+  "position": {
+    "x": 16,
+    "y": 284,
+    "z": 14000,
+    "height": 424,
+    "width": 616,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "decompositionTreeVisual",
+    "query": {
+      "queryState": {
+        "Analyze": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Chỉ số"
+                    }
+                  },
+                  "Property": "Δ DT hai kỳ"
+                }
+              },
+              "queryRef": "_Chỉ số.Δ DT hai kỳ",
+              "nativeQueryRef": "Δ DT hai kỳ"
+            }
+          ]
+        },
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Location"
+                    }
+                  },
+                  "Property": "Quận"
+                }
+              },
+              "queryRef": "Dim_Location.Quận",
+              "nativeQueryRef": "Quận"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Vendor"
+                    }
+                  },
+                  "Property": "Hãng"
+                }
+              },
+              "queryRef": "Dim_Vendor.Hãng",
+              "nativeQueryRef": "Hãng"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_PaymentType"
+                    }
+                  },
+                  "Property": "Nhóm thanh toán"
+                }
+              },
+              "queryRef": "Dim_PaymentType.Nhóm thanh toán",
+              "nativeQueryRef": "Nhóm thanh toán"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_RateCode"
+                    }
+                  },
+                  "Property": "Loại giá"
+                }
+              },
+              "queryRef": "Dim_RateCode.Loại giá",
+              "nativeQueryRef": "Loại giá"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_TripProfile"
+                    }
+                  },
+                  "Property": "Dải quãng đường"
+                }
+              },
+              "queryRef": "Dim_TripProfile.Dải quãng đường",
+              "nativeQueryRef": "Dải quãng đường"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chênh lệch doanh thu nằm ở đâu?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bấm + để tách theo quận, hãng, thanh toán, loại giá, dải quãng đường'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chênh lệch doanh thu nằm ở đâu? Bấm + để tách theo quận, hãng, thanh toán, loại giá, dải quãng đường'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}
