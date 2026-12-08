@@ -25,14 +25,14 @@
                           "Entity": "Dim_Date"
                         }
                       },
-                      "Hierarchy": "Phân cấp tuần"
+                      "Hierarchy": "Week"
                     }
                   },
-                  "Level": "Năm"
+                  "Level": "Year"
                 }
               },
-              "queryRef": "Dim_Date.Phân cấp tuần.Năm",
-              "nativeQueryRef": "Phân cấp tuần Năm",
+              "queryRef": "Dim_Date.Week.Year",
+              "nativeQueryRef": "Week Year",
               "active": true
             },
             {
@@ -45,14 +45,14 @@
                           "Entity": "Dim_Date"
                         }
                       },
-                      "Hierarchy": "Phân cấp tuần"
+                      "Hierarchy": "Week"
                     }
                   },
-                  "Level": "Loại ngày"
+                  "Level": "Is_Weekend"
                 }
               },
-              "queryRef": "Dim_Date.Phân cấp tuần.Loại ngày",
-              "nativeQueryRef": "Phân cấp tuần Loại ngày",
+              "queryRef": "Dim_Date.Week.Is_Weekend",
+              "nativeQueryRef": "Week Is_Weekend",
               "active": true
             },
             {
@@ -65,14 +65,15 @@
                           "Entity": "Dim_Date"
                         }
                       },
-                      "Hierarchy": "Phân cấp tuần"
+                      "Hierarchy": "Week"
                     }
                   },
-                  "Level": "Thứ"
+                  "Level": "Day_Of_Week_Name"
                 }
               },
-              "queryRef": "Dim_Date.Phân cấp tuần.Thứ",
-              "nativeQueryRef": "Phân cấp tuần Thứ"
+              "queryRef": "Dim_Date.Week.Day_Of_Week_Name",
+              "nativeQueryRef": "Week Day_Of_Week_Name",
+              "active": false
             }
           ]
         },
@@ -83,28 +84,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Chuyến bình quân/ngày"
+                  "Property": "Avg Pickups per Day"
                 }
               },
-              "queryRef": "_Chỉ số.Chuyến bình quân/ngày",
-              "nativeQueryRef": "Chuyến bình quân/ngày"
+              "queryRef": "_Measures.Avg Pickups per Day",
+              "nativeQueryRef": "Avg Pickups per Day"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt trả bình quân/ngày"
+                  "Property": "Avg Dropoffs per Day"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt trả bình quân/ngày",
-              "nativeQueryRef": "Lượt trả bình quân/ngày"
+              "queryRef": "_Measures.Avg Dropoffs per Day",
+              "nativeQueryRef": "Avg Dropoffs per Day"
             }
           ]
         }
@@ -201,7 +202,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Chuyến bình quân/ngày"
+            "metadata": "_Measures.Avg Pickups per Day"
           }
         },
         {
@@ -219,7 +220,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt trả bình quân/ngày"
+            "metadata": "_Measures.Avg Dropoffs per Day"
           }
         }
       ]
@@ -238,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bình quân mỗi ngày: ngày thường và cuối tuần'"
+                  "Value": "'Daily average: weekdays vs weekends'"
                 }
               }
             }
@@ -258,7 +259,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Drill Năm → Loại ngày → Thứ · chia số ngày để so công bằng'"
+                  "Value": "'Drill Year → Is_Weekend → Day_Of_Week_Name · divided by days for a fair comparison'"
                 }
               }
             }
@@ -271,7 +272,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bình quân mỗi ngày: ngày thường và cuối tuần Drill Năm → Loại ngày → Thứ · chia số ngày để so công bằng'"
+                  "Value": "'Daily average: weekdays vs weekends Drill Year → Is_Weekend → Day_Of_Week_Name · divided by days for a fair comparison'"
                 }
               }
             }

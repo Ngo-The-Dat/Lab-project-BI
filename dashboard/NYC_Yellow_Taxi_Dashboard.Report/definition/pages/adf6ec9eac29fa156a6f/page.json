@@ -1,14 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "adf6ec9eac29fa156a6f",
-  "displayName": "Chi tiết ngày",
+  "displayName": "Day Detail",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
   "filterConfig": {
     "filters": [
       {
-        "name": "7cb97387085cb4a46689",
+        "name": "87132deee7beda1942e9",
         "field": {
           "Column": {
             "Expression": {
@@ -16,7 +16,7 @@
                 "Entity": "Dim_Date"
               }
             },
-            "Property": "Ngày"
+            "Property": "Full_Date"
           }
         },
         "type": "Categorical",
@@ -29,8 +29,8 @@
     "type": "Drillthrough",
     "parameters": [
       {
-        "name": "e04ba3198976cbc58f1b",
-        "boundFilter": "7cb97387085cb4a46689",
+        "name": "e64a221b1fda43a1499c",
+        "boundFilter": "87132deee7beda1942e9",
         "fieldExpr": {
           "Column": {
             "Expression": {
@@ -38,7 +38,7 @@
                 "Entity": "Dim_Date"
               }
             },
-            "Property": "Ngày"
+            "Property": "Full_Date"
           }
         }
       }

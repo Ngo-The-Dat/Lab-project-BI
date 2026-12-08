@@ -23,12 +23,12 @@
                       "Entity": "Dim_Vendor"
                     }
                   },
-                  "Property": "Hãng"
+                  "Property": "Vendor_Group"
                 }
               },
-              "queryRef": "Dim_Vendor.Hãng",
-              "nativeQueryRef": "Hãng",
-              "displayName": "Hãng",
+              "queryRef": "Dim_Vendor.Vendor_Group",
+              "nativeQueryRef": "Vendor_Group",
+              "displayName": "Vendor_Group",
               "active": true
             }
           ]
@@ -158,7 +158,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Hãng'"
+                  "Value": "'Filter Vendor_Group'"
                 }
               }
             }

@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "% tip (thẻ)"
+                  "Property": "Tip % (card)"
                 }
               },
-              "queryRef": "_Chỉ số.% tip (thẻ)",
-              "nativeQueryRef": "% tip (thẻ)"
+              "queryRef": "_Measures.Tip % (card)",
+              "nativeQueryRef": "Tip % (card)"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% tip (thẻ)'"
+                  "Value": "'Tip % (card)'"
                 }
               }
             }
@@ -119,7 +119,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'% tip (thẻ)'"
+                  "Value": "'Tip % (card)'"
                 }
               }
             }

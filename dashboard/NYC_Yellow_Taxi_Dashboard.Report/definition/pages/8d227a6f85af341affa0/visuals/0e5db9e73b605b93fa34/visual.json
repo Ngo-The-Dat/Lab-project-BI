@@ -67,7 +67,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'← Quay lại'"
+                  "Value": "'← Back'"
                 }
               }
             },
@@ -164,13 +164,6 @@
                   "Value": "1D"
                 }
               }
-            },
-            "roundEdge": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
-                }
-              }
             }
           },
           "selector": {
@@ -212,7 +205,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'← Quay lại'"
+                  "Value": "'← Back'"
                 }
               }
             }

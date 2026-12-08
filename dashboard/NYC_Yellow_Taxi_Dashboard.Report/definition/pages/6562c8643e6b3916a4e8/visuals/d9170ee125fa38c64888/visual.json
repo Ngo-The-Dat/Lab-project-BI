@@ -23,12 +23,12 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Tháng"
+                  "Property": "Month_Name"
                 }
               },
-              "queryRef": "Dim_Date.Tháng",
-              "nativeQueryRef": "Tháng",
-              "displayName": "Tháng",
+              "queryRef": "Dim_Date.Month_Name",
+              "nativeQueryRef": "Month_Name",
+              "displayName": "Month_Name",
               "active": true
             }
           ]
@@ -158,7 +158,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Tháng'"
+                  "Value": "'Filter Month_Name'"
                 }
               }
             }

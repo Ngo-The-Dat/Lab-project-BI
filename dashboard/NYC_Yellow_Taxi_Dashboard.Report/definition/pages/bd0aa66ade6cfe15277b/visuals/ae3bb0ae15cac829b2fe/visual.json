@@ -13,24 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Date"
-                    }
-                  },
-                  "Property": "Thứ"
-                }
-              },
-              "queryRef": "Dim_Date.Thứ",
-              "nativeQueryRef": "Thứ"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -41,11 +23,31 @@
                       "Entity": "Dim_Time"
                     }
                   },
-                  "Property": "Giờ"
+                  "Property": "Hour_24"
                 }
               },
-              "queryRef": "Dim_Time.Giờ",
-              "nativeQueryRef": "Giờ"
+              "queryRef": "Dim_Time.Hour_24",
+              "nativeQueryRef": "Hour_24",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Date"
+                    }
+                  },
+                  "Property": "Day_Of_Week_Name"
+                }
+              },
+              "queryRef": "Dim_Date.Day_Of_Week_Name",
+              "nativeQueryRef": "Day_Of_Week_Name",
+              "active": true
             }
           ]
         },
@@ -56,14 +58,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Đón / Trả"
+                      "Entity": "Pickup or Dropoff"
                     }
                   },
-                  "Property": "Đón / Trả"
+                  "Property": "Pickup or Dropoff"
                 }
               },
-              "queryRef": "Đón / Trả.Đón / Trả",
-              "nativeQueryRef": "Đón / Trả"
+              "queryRef": "Pickup or Dropoff.Pickup or Dropoff",
+              "nativeQueryRef": "Pickup or Dropoff"
             }
           ],
           "fieldParameters": [
@@ -72,10 +74,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Đón / Trả"
+                      "Entity": "Pickup or Dropoff"
                     }
                   },
-                  "Property": "Đón / Trả"
+                  "Property": "Pickup or Dropoff"
                 }
               },
               "index": 0,
@@ -109,10 +111,10 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "_Chỉ số"
+                              "Entity": "_Measures"
                             }
                           },
-                          "Property": "Chuyến bình quân/ngày"
+                          "Property": "Avg Pickups per Day"
                         }
                       },
                       "FillRule": {
@@ -161,7 +163,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Chuyến bình quân/ngày"
+            "metadata": "_Measures.Avg Pickups per Day"
           }
         },
         {
@@ -175,10 +177,10 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "_Chỉ số"
+                              "Entity": "_Measures"
                             }
                           },
-                          "Property": "Lượt trả bình quân/ngày"
+                          "Property": "Avg Dropoffs per Day"
                         }
                       },
                       "FillRule": {
@@ -227,7 +229,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Lượt trả bình quân/ngày"
+            "metadata": "_Measures.Avg Dropoffs per Day"
           }
         }
       ],
@@ -341,7 +343,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón / lượt trả bình quân mỗi ngày theo thứ × giờ'"
+                  "Value": "'Average pickups / dropoffs per day by weekday × hour'"
                 }
               }
             }
@@ -361,7 +363,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chọn Lượt đón hoặc Lượt trả ở ô bên phải · màu càng đậm càng đông'"
+                  "Value": "'Choose Pickups or Dropoffs on the right · darker = busier'"
                 }
               }
             }
@@ -374,7 +376,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón / lượt trả bình quân mỗi ngày theo thứ × giờ Chọn Lượt đón hoặc Lượt trả ở ô bên phải · màu càng đậm càng đông'"
+                  "Value": "'Average pickups / dropoffs per day by weekday × hour Choose Pickups or Dropoffs on the right · darker = busier'"
                 }
               }
             }

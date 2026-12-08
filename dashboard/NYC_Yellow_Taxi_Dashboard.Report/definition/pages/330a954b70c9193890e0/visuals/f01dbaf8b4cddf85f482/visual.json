@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "DT kỳ so sánh"
+                  "Property": "Compare Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.DT kỳ so sánh",
-              "nativeQueryRef": "DT kỳ so sánh"
+              "queryRef": "_Measures.Compare Revenue",
+              "nativeQueryRef": "Compare Revenue"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu kỳ so sánh'"
+                  "Value": "'Compare-period revenue'"
                 }
               }
             }
@@ -115,10 +115,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Tên kỳ so sánh"
+                  "Property": "Compare Period Label"
                 }
               }
             }
@@ -131,7 +131,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu kỳ so sánh'"
+                  "Value": "'Compare-period revenue'"
                 }
               }
             }

@@ -23,11 +23,12 @@
                       "Entity": "Dim_Time"
                     }
                   },
-                  "Property": "Giờ"
+                  "Property": "Hour_24"
                 }
               },
-              "queryRef": "Dim_Time.Giờ",
-              "nativeQueryRef": "Giờ"
+              "queryRef": "Dim_Time.Hour_24",
+              "nativeQueryRef": "Hour_24",
+              "active": true
             }
           ]
         },
@@ -38,28 +39,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt đón"
+                  "Property": "Pickups"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt đón",
-              "nativeQueryRef": "Lượt đón"
+              "queryRef": "_Measures.Pickups",
+              "nativeQueryRef": "Pickups"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt trả"
+                  "Property": "Dropoffs"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt trả",
-              "nativeQueryRef": "Lượt trả"
+              "queryRef": "_Measures.Dropoffs",
+              "nativeQueryRef": "Dropoffs"
             }
           ]
         }
@@ -156,7 +157,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt đón"
+            "metadata": "_Measures.Pickups"
           }
         },
         {
@@ -174,7 +175,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt trả"
+            "metadata": "_Measures.Dropoffs"
           }
         }
       ]
@@ -193,7 +194,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hồ sơ theo giờ trong ngày'"
+                  "Value": "'Hourly profile'"
                 }
               }
             }
@@ -213,7 +214,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Giờ cao điểm đón và trả của zone'"
+                  "Value": "'Peak pickup and dropoff hours of the zone'"
                 }
               }
             }
@@ -226,7 +227,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hồ sơ theo giờ trong ngày Giờ cao điểm đón và trả của zone'"
+                  "Value": "'Hourly profile Peak pickup and dropoff hours of the zone'"
                 }
               }
             }

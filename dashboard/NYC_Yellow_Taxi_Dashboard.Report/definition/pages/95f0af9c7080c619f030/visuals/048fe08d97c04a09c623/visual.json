@@ -13,6 +13,25 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Date"
+                    }
+                  },
+                  "Property": "Month_Name"
+                }
+              },
+              "queryRef": "Dim_Date.Month_Name",
+              "nativeQueryRef": "Month_Name",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -25,14 +44,14 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Quận"
+                  "Level": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Quận",
-              "nativeQueryRef": "Phân cấp khu vực Quận",
+              "queryRef": "Dim_Location.Geography.Borough_Name",
+              "nativeQueryRef": "Geography Borough_Name",
               "active": true
             },
             {
@@ -45,32 +64,15 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Tên zone"
+                  "Level": "Zone_Label"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Tên zone",
-              "nativeQueryRef": "Phân cấp khu vực Tên zone"
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Date"
-                    }
-                  },
-                  "Property": "Tháng"
-                }
-              },
-              "queryRef": "Dim_Date.Tháng",
-              "nativeQueryRef": "Tháng"
+              "queryRef": "Dim_Location.Geography.Zone_Label",
+              "nativeQueryRef": "Geography Zone_Label",
+              "active": false
             }
           ]
         },
@@ -81,14 +83,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu (triệu USD)"
+                  "Property": "Revenue (USD M)"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu (triệu USD)",
-              "nativeQueryRef": "Doanh thu (triệu USD)"
+              "queryRef": "_Measures.Revenue (USD M)",
+              "nativeQueryRef": "Revenue (USD M)"
             }
           ]
         }
@@ -118,10 +120,10 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "_Chỉ số"
+                              "Entity": "_Measures"
                             }
                           },
-                          "Property": "Chỉ số DT so với TB tháng của quận"
+                          "Property": "Revenue Index vs Borough Avg"
                         }
                       },
                       "FillRule": {
@@ -185,7 +187,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Doanh thu (triệu USD)"
+            "metadata": "_Measures.Revenue (USD M)"
           }
         }
       ],
@@ -240,7 +242,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Doanh thu (triệu USD)"
+            "metadata": "_Measures.Revenue (USD M)"
           }
         }
       ],
@@ -272,7 +274,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo quận × 12 tháng (triệu USD)'"
+                  "Value": "'Revenue by borough × 12 months (USD M)'"
                 }
               }
             }
@@ -292,7 +294,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cộng các năm đang chọn · nền xanh = cao hơn tháng trung bình của chính quận, đỏ = thấp hơn · bấm + để xem zone'"
+                  "Value": "'Sum of selected years · blue background = above the borough''s average month, red = below · click + to see zones'"
                 }
               }
             }
@@ -305,7 +307,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo quận × 12 tháng (triệu USD) Cộng các năm đang chọn · nền xanh = cao hơn tháng trung bình của chính quận, đỏ = thấp hơn · bấm + để xem zone'"
+                  "Value": "'Revenue by borough × 12 months (USD M) Sum of selected years · blue background = above the borough''s average month, red = below · click + to see zones'"
                 }
               }
             }

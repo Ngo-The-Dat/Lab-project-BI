@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Kỳ gốc"
+                      "Entity": "Base_Period"
                     }
                   },
-                  "Property": "Kỳ gốc"
+                  "Property": "Base_Period"
                 }
               },
-              "queryRef": "Kỳ gốc.Kỳ gốc",
-              "nativeQueryRef": "Kỳ gốc",
-              "displayName": "Kỳ gốc",
+              "queryRef": "Base_Period.Base_Period",
+              "nativeQueryRef": "Base_Period",
+              "displayName": "Base_Period",
               "active": true
             }
           ]
@@ -133,7 +133,7 @@
                 "From": [
                   {
                     "Name": "x",
-                    "Entity": "Kỳ gốc",
+                    "Entity": "Base_Period",
                     "Type": 0
                   }
                 ],
@@ -149,7 +149,7 @@
                                   "Source": "x"
                                 }
                               },
-                              "Property": "Kỳ gốc"
+                              "Property": "Base_Period"
                             }
                           }
                         ],
@@ -205,7 +205,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Kỳ gốc'"
+                  "Value": "'Filter Base_Period'"
                 }
               }
             }

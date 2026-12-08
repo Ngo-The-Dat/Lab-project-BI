@@ -13,6 +13,25 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_PaymentType"
+                    }
+                  },
+                  "Property": "Payment_Group"
+                }
+              },
+              "queryRef": "Dim_PaymentType.Payment_Group",
+              "nativeQueryRef": "Payment_Group",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -25,14 +44,14 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Quận"
+                  "Level": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Quận",
-              "nativeQueryRef": "Phân cấp khu vực Quận",
+              "queryRef": "Dim_Location.Geography.Borough_Name",
+              "nativeQueryRef": "Geography Borough_Name",
               "active": true
             },
             {
@@ -45,33 +64,15 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Tên zone"
+                  "Level": "Zone_Label"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Tên zone",
-              "nativeQueryRef": "Phân cấp khu vực Tên zone",
+              "queryRef": "Dim_Location.Geography.Zone_Label",
+              "nativeQueryRef": "Geography Zone_Label",
               "active": false
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_PaymentType"
-                    }
-                  },
-                  "Property": "Nhóm thanh toán"
-                }
-              },
-              "queryRef": "Dim_PaymentType.Nhóm thanh toán",
-              "nativeQueryRef": "Nhóm thanh toán"
             }
           ]
         },
@@ -82,14 +83,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số chuyến"
+                  "Property": "Trip Count"
                 }
               },
-              "queryRef": "_Chỉ số.Số chuyến",
-              "nativeQueryRef": "Số chuyến"
+              "queryRef": "_Measures.Trip Count",
+              "nativeQueryRef": "Trip Count"
             }
           ]
         }
@@ -101,16 +102,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Số chuyến"
+                "Property": "Trip Count"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "expansionStates": [
@@ -121,14 +121,14 @@
         "levels": [
           {
             "queryRefs": [
-              "Dim_Location.Phân cấp khu vực.Quận"
+              "Dim_Location.Geography.Borough_Name"
             ],
             "isCollapsed": true,
             "isPinned": true
           },
           {
             "queryRefs": [
-              "Dim_Location.Phân cấp khu vực.Tên zone"
+              "Dim_Location.Geography.Zone_Label"
             ],
             "isCollapsed": true
           }
@@ -149,10 +149,10 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "_Chỉ số"
+                              "Entity": "_Measures"
                             }
                           },
-                          "Property": "% số chuyến"
+                          "Property": "% of Trips"
                         }
                       },
                       "FillRule": {
@@ -194,7 +194,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Số chuyến"
+            "metadata": "_Measures.Trip Count"
           }
         }
       ],
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến theo hình thức thanh toán và quận đón'"
+                  "Value": "'Trips by payment type and pickup borough'"
                 }
               }
             }
@@ -287,7 +287,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bấm + ở quận để xem zone · bấm một quận để lọc xu hướng theo tháng'"
+                  "Value": "'Click + on a borough to see zones · click a borough to filter the monthly trend'"
                 }
               }
             }
@@ -300,7 +300,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến theo hình thức thanh toán và quận đón Bấm + ở quận để xem zone · bấm một quận để lọc xu hướng theo tháng'"
+                  "Value": "'Trips by payment type and pickup borough Click + on a borough to see zones · click a borough to filter the monthly trend'"
                 }
               }
             }

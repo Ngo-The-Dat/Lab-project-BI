@@ -23,11 +23,12 @@
                       "Entity": "Dim_Location"
                     }
                   },
-                  "Property": "Quận"
+                  "Property": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Quận",
-              "nativeQueryRef": "Quận"
+              "queryRef": "Dim_Location.Borough_Name",
+              "nativeQueryRef": "Borough_Name",
+              "active": true
             }
           ]
         },
@@ -38,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }
@@ -57,16 +58,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Doanh thu"
+                "Property": "Total Revenue"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -174,10 +174,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu quận"
+                      "Property": "Color Borough"
                     }
                   }
                 }
@@ -210,7 +210,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu trong ngày theo quận đón'"
+                  "Value": "'Revenue that day by pickup borough'"
                 }
               }
             }
@@ -236,7 +236,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu trong ngày theo quận đón'"
+                  "Value": "'Revenue that day by pickup borough'"
                 }
               }
             }

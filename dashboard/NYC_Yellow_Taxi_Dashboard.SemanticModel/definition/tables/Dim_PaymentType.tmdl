@@ -1,42 +1,51 @@
 table Dim_PaymentType
+	lineageTag: 43bed26b-afb5-4ac1-944e-ce9088dc2ead
 
 	column Payment_Type_Key
 		dataType: int64
 		isHidden
+		lineageTag: 305cde70-90ee-46f0-a1c6-a09c6151dd5f
 		summarizeBy: none
 		sourceColumn: Payment_Type_Key
 
 	column payment_type
 		dataType: int64
 		isHidden
+		lineageTag: 2f3524e5-7c7c-4859-ab2d-0746564ca078
 		summarizeBy: none
 		sourceColumn: payment_type
 
-	column 'Hình thức thanh toán'
+	/// DDS label translated to English by payment_type code in build_olap.py.
+	column Payment_Type_Name
 		dataType: string
+		lineageTag: 5087f341-87a7-4ebb-983d-8daf80a29f3f
 		summarizeBy: none
 		sourceColumn: Payment_Type_Name
 		sortByColumn: Payment_Type_Key
 
-	column 'Nhóm thanh toán'
+	/// Credit card, Cash, Flex Fare, Other (codes 3-6), Unknown (dashboard helper).
+	column Payment_Group
 		dataType: string
+		lineageTag: 30e8fcff-a661-4732-86b6-52313010bc09
 		summarizeBy: none
-		sourceColumn: Nhóm thanh toán
-		sortByColumn: Nhom_TT_Sort
+		sourceColumn: Payment_Group
+		sortByColumn: Payment_Group_Sort
 
-	column Nhom_TT_Sort
+	column Payment_Group_Sort
 		dataType: int64
 		isHidden
+		lineageTag: 8d1adc1e-2c55-4e5b-9181-9322862ce595
 		summarizeBy: none
-		sourceColumn: Nhom_TT_Sort
+		sourceColumn: Payment_Group_Sort
 
 	partition Dim_PaymentType = m
 		mode: import
 		source =
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_PaymentType.parquet")),
-				    Typed = Table.TransformColumnTypes(Source, {{"Payment_Type_Key", Int64.Type}, {"payment_type", Int64.Type}, {"Payment_Type_Name", type text}, {"Nhóm thanh toán", type text}, {"Nhom_TT_Sort", Int64.Type}})
+				    Typed = Table.TransformColumnTypes(Source, {{"Payment_Type_Key", Int64.Type}, {"payment_type", Int64.Type}, {"Payment_Type_Name", type text}, {"Payment_Group", type text}, {"Payment_Group_Sort", Int64.Type}})
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

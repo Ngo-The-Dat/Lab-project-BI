@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số khách"
+                  "Property": "Passenger Count"
                 }
               },
-              "queryRef": "_Chỉ số.Số khách",
-              "nativeQueryRef": "Số khách"
+              "queryRef": "_Measures.Passenger Count",
+              "nativeQueryRef": "Passenger Count"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số khách'"
+                  "Value": "'Passenger Count'"
                 }
               }
             }
@@ -115,10 +115,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI Số khách"
+                  "Property": "KPI Passenger Count"
                 }
               }
             },
@@ -129,10 +129,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu KPI Số khách"
+                      "Property": "Color KPI Passenger Count"
                     }
                   }
                 }
@@ -147,7 +147,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số khách'"
+                  "Value": "'Passenger Count'"
                 }
               }
             }

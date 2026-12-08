@@ -20,84 +20,85 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Phân tích theo"
+                      "Entity": "Dim_Location"
                     }
                   },
-                  "Property": "Phân tích theo"
+                  "Property": "Borough_Name"
                 }
               },
-              "queryRef": "Phân tích theo.Phân tích theo",
-              "nativeQueryRef": "Phân tích theo"
+              "queryRef": "Dim_Location.Borough_Name",
+              "nativeQueryRef": "Borough_Name",
+              "displayName": "Borough_Name"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số chuyến"
+                  "Property": "Trip Count"
                 }
               },
-              "queryRef": "_Chỉ số.Số chuyến",
-              "nativeQueryRef": "Số chuyến"
+              "queryRef": "_Measures.Trip Count",
+              "nativeQueryRef": "Trip Count"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "DT mỗi chuyến"
+                  "Property": "Revenue per Trip"
                 }
               },
-              "queryRef": "_Chỉ số.DT mỗi chuyến",
-              "nativeQueryRef": "DT mỗi chuyến"
+              "queryRef": "_Measures.Revenue per Trip",
+              "nativeQueryRef": "Revenue per Trip"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Quãng đường TB"
+                  "Property": "Avg Distance (mi)"
                 }
               },
-              "queryRef": "_Chỉ số.Quãng đường TB",
-              "nativeQueryRef": "Quãng đường TB"
+              "queryRef": "_Measures.Avg Distance (mi)",
+              "nativeQueryRef": "Avg Distance (mi)"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Tốc độ TB"
+                  "Property": "Avg Speed (mph)"
                 }
               },
-              "queryRef": "_Chỉ số.Tốc độ TB",
-              "nativeQueryRef": "Tốc độ TB"
+              "queryRef": "_Measures.Avg Speed (mph)",
+              "nativeQueryRef": "Avg Speed (mph)"
             }
           ],
           "fieldParameters": [
@@ -106,10 +107,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Phân tích theo"
+                      "Entity": "Analyze By"
                     }
                   },
-                  "Property": "Phân tích theo"
+                  "Property": "Analyze By"
                 }
               },
               "index": 0,
@@ -125,16 +126,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Doanh thu"
+                "Property": "Total Revenue"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -186,7 +186,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bảng hiệu suất'"
+                  "Value": "'Performance table'"
                 }
               }
             }
@@ -206,7 +206,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Đổi chiều phân tích ở ô bên phải (pivot)'"
+                  "Value": "'Change the analysis dimension on the right (pivot)'"
                 }
               }
             }
@@ -219,7 +219,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bảng hiệu suất Đổi chiều phân tích ở ô bên phải (pivot)'"
+                  "Value": "'Performance table Change the analysis dimension on the right (pivot)'"
                 }
               }
             }

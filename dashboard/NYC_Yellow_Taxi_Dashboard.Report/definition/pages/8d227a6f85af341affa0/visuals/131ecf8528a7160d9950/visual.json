@@ -20,32 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Tuyen"
+                      "Entity": "Dim_Route"
                     }
                   },
-                  "Property": "Zone trả"
+                  "Property": "DO_Zone"
                 }
               },
-              "queryRef": "Dim_Tuyen.Zone trả",
-              "nativeQueryRef": "Zone trả"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Chỉ số"
-                    }
-                  },
-                  "Property": "Số chuyến"
-                }
-              },
-              "queryRef": "_Chỉ số.Số chuyến",
-              "nativeQueryRef": "Số chuyến"
+              "queryRef": "Dim_Route.DO_Zone",
+              "nativeQueryRef": "DO_Zone",
+              "active": true
             }
           ]
         },
@@ -56,28 +39,46 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Quãng đường TB"
+                  "Property": "Avg Distance (mi)"
                 }
               },
-              "queryRef": "_Chỉ số.Quãng đường TB",
-              "nativeQueryRef": "Quãng đường TB"
+              "queryRef": "_Measures.Avg Distance (mi)",
+              "nativeQueryRef": "Avg Distance (mi)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Trip Count"
+                }
+              },
+              "queryRef": "_Measures.Trip Count",
+              "nativeQueryRef": "Trip Count"
             }
           ]
         }
@@ -89,16 +90,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Số chuyến"
+                "Property": "Trip Count"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -235,7 +235,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 điểm đến phổ biến của khách đón tại zone này'"
+                  "Value": "'Top 10 destinations of trips picked up in this zone'"
                 }
               }
             }
@@ -255,7 +255,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tổng hợp theo tháng (cuboid tuyến)'"
+                  "Value": "'Monthly totals (route cuboid)'"
                 }
               }
             }
@@ -268,7 +268,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'10 điểm đến phổ biến của khách đón tại zone này Tổng hợp theo tháng (cuboid tuyến)'"
+                  "Value": "'Top 10 destinations of trips picked up in this zone Monthly totals (route cuboid)'"
                 }
               }
             }
@@ -286,10 +286,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Dim_Tuyen"
+                "Entity": "Dim_Route"
               }
             },
-            "Property": "Zone trả"
+            "Property": "DO_Zone"
           }
         },
         "type": "TopN",
@@ -305,12 +305,12 @@
                     "From": [
                       {
                         "Name": "x",
-                        "Entity": "Dim_Tuyen",
+                        "Entity": "Dim_Route",
                         "Type": 0
                       },
                       {
                         "Name": "m",
-                        "Entity": "_Chỉ số",
+                        "Entity": "_Measures",
                         "Type": 0
                       }
                     ],
@@ -322,7 +322,7 @@
                               "Source": "x"
                             }
                           },
-                          "Property": "Zone trả"
+                          "Property": "DO_Zone"
                         },
                         "Name": "field"
                       }
@@ -337,7 +337,7 @@
                                 "Source": "m"
                               }
                             },
-                            "Property": "Số chuyến"
+                            "Property": "Trip Count"
                           }
                         }
                       }
@@ -350,7 +350,7 @@
             },
             {
               "Name": "x",
-              "Entity": "Dim_Tuyen",
+              "Entity": "Dim_Route",
               "Type": 0
             }
           ],
@@ -366,7 +366,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Zone trả"
+                        "Property": "DO_Zone"
                       }
                     }
                   ],

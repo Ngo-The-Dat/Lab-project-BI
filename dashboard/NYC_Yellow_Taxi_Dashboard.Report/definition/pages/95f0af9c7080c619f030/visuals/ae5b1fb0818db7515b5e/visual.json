@@ -23,11 +23,11 @@
                       "Entity": "Dim_Location"
                     }
                   },
-                  "Property": "Mã bản đồ"
+                  "Property": "Map_ID"
                 }
               },
-              "queryRef": "Dim_Location.Mã bản đồ",
-              "nativeQueryRef": "Mã bản đồ"
+              "queryRef": "Dim_Location.Map_ID",
+              "nativeQueryRef": "Map_ID"
             }
           ]
         },
@@ -38,14 +38,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lớp mật độ trả"
+                  "Property": "Dropoff Density Class"
                 }
               },
-              "queryRef": "_Chỉ số.Lớp mật độ trả",
-              "nativeQueryRef": "Lớp mật độ trả"
+              "queryRef": "_Measures.Dropoff Density Class",
+              "nativeQueryRef": "Dropoff Density Class"
             }
           ]
         },
@@ -56,28 +56,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Mật độ trả"
+                  "Property": "Dropoff Density"
                 }
               },
-              "queryRef": "_Chỉ số.Mật độ trả",
-              "nativeQueryRef": "Mật độ trả"
+              "queryRef": "_Measures.Dropoff Density",
+              "nativeQueryRef": "Dropoff Density"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt trả"
+                  "Property": "Dropoffs"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt trả",
-              "nativeQueryRef": "Lượt trả"
+              "queryRef": "_Measures.Dropoffs",
+              "nativeQueryRef": "Dropoffs"
             }
           ]
         }
@@ -247,7 +247,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mật độ trả khách'"
+                  "Value": "'Dropoff density'"
                 }
               }
             }
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chuyến/km²/ngày, 5 lớp phân vị: càng đậm càng dày'"
+                  "Value": "'Trips/km²/day, 5 quantile classes: darker = denser'"
                 }
               }
             }
@@ -280,7 +280,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mật độ trả khách Chuyến/km²/ngày, 5 lớp phân vị: càng đậm càng dày'"
+                  "Value": "'Dropoff density Trips/km²/day, 5 quantile classes: darker = denser'"
                 }
               }
             }

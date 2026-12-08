@@ -25,14 +25,14 @@
                           "Entity": "Dim_Date"
                         }
                       },
-                      "Hierarchy": "Phân cấp lịch"
+                      "Hierarchy": "Calendar"
                     }
                   },
-                  "Level": "Năm"
+                  "Level": "Year"
                 }
               },
-              "queryRef": "Dim_Date.Phân cấp lịch.Năm",
-              "nativeQueryRef": "Phân cấp lịch Năm",
+              "queryRef": "Dim_Date.Calendar.Year",
+              "nativeQueryRef": "Calendar Year",
               "active": true
             },
             {
@@ -45,14 +45,14 @@
                           "Entity": "Dim_Date"
                         }
                       },
-                      "Hierarchy": "Phân cấp lịch"
+                      "Hierarchy": "Calendar"
                     }
                   },
-                  "Level": "Quý"
+                  "Level": "Quarter_Name"
                 }
               },
-              "queryRef": "Dim_Date.Phân cấp lịch.Quý",
-              "nativeQueryRef": "Phân cấp lịch Quý",
+              "queryRef": "Dim_Date.Calendar.Quarter_Name",
+              "nativeQueryRef": "Calendar Quarter_Name",
               "active": true
             },
             {
@@ -65,14 +65,14 @@
                           "Entity": "Dim_Date"
                         }
                       },
-                      "Hierarchy": "Phân cấp lịch"
+                      "Hierarchy": "Calendar"
                     }
                   },
-                  "Level": "Tháng"
+                  "Level": "Month_Name"
                 }
               },
-              "queryRef": "Dim_Date.Phân cấp lịch.Tháng",
-              "nativeQueryRef": "Phân cấp lịch Tháng",
+              "queryRef": "Dim_Date.Calendar.Month_Name",
+              "nativeQueryRef": "Calendar Month_Name",
               "active": true
             },
             {
@@ -85,14 +85,15 @@
                           "Entity": "Dim_Date"
                         }
                       },
-                      "Hierarchy": "Phân cấp lịch"
+                      "Hierarchy": "Calendar"
                     }
                   },
-                  "Level": "Ngày"
+                  "Level": "Full_Date"
                 }
               },
-              "queryRef": "Dim_Date.Phân cấp lịch.Ngày",
-              "nativeQueryRef": "Phân cấp lịch Ngày"
+              "queryRef": "Dim_Date.Calendar.Full_Date",
+              "nativeQueryRef": "Calendar Full_Date",
+              "active": false
             }
           ]
         },
@@ -103,28 +104,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số chuyến"
+                  "Property": "Trip Count"
                 }
               },
-              "queryRef": "_Chỉ số.Số chuyến",
-              "nativeQueryRef": "Số chuyến"
+              "queryRef": "_Measures.Trip Count",
+              "nativeQueryRef": "Trip Count"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số khách"
+                  "Property": "Passenger Count"
                 }
               },
-              "queryRef": "_Chỉ số.Số khách",
-              "nativeQueryRef": "Số khách"
+              "queryRef": "_Measures.Passenger Count",
+              "nativeQueryRef": "Passenger Count"
             }
           ]
         }
@@ -221,7 +222,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Số chuyến"
+            "metadata": "_Measures.Trip Count"
           }
         },
         {
@@ -239,7 +240,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Số khách"
+            "metadata": "_Measures.Passenger Count"
           }
         }
       ],
@@ -266,7 +267,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Số khách"
+            "metadata": "_Measures.Passenger Count"
           }
         }
       ]
@@ -285,7 +286,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến và số khách theo thời gian'"
+                  "Value": "'Trips and passengers over time'"
                 }
               }
             }
@@ -305,7 +306,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Drill Năm → Quý → Tháng → Ngày · chuột phải một ngày → Chi tiết ngày'"
+                  "Value": "'Drill Year → Quarter → Month → Date · right-click a date → Day Detail'"
                 }
               }
             }
@@ -318,7 +319,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến và số khách theo thời gian Drill Năm → Quý → Tháng → Ngày · chuột phải một ngày → Chi tiết ngày'"
+                  "Value": "'Trips and passengers over time Drill Year → Quarter → Month → Date · right-click a date → Day Detail'"
                 }
               }
             }

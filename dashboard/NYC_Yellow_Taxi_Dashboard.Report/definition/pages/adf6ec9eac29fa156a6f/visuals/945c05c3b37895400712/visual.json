@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu (USD)'"
+                  "Value": "'Revenue (USD)'"
                 }
               }
             }
@@ -119,7 +119,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu (USD)'"
+                  "Value": "'Revenue (USD)'"
                 }
               }
             }

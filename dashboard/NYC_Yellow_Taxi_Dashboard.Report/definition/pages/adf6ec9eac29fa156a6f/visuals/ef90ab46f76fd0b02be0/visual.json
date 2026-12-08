@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Tiêu đề ngày"
+                  "Property": "Day Title"
                 }
               },
-              "queryRef": "_Chỉ số.Tiêu đề ngày",
-              "nativeQueryRef": "Tiêu đề ngày"
+              "queryRef": "_Measures.Day Title",
+              "nativeQueryRef": "Day Title"
             }
           ]
         }
@@ -105,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ngày đang xem chi tiết'"
+                  "Value": "'Drillthrough Day'"
                 }
               }
             }

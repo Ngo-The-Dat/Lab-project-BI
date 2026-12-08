@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "DT mỗi chuyến"
+                  "Property": "Revenue per Trip"
                 }
               },
-              "queryRef": "_Chỉ số.DT mỗi chuyến",
-              "nativeQueryRef": "DT mỗi chuyến"
+              "queryRef": "_Measures.Revenue per Trip",
+              "nativeQueryRef": "Revenue per Trip"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu mỗi chuyến'"
+                  "Value": "'Revenue per Trip'"
                 }
               }
             }
@@ -119,7 +119,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu mỗi chuyến'"
+                  "Value": "'Revenue per Trip'"
                 }
               }
             }

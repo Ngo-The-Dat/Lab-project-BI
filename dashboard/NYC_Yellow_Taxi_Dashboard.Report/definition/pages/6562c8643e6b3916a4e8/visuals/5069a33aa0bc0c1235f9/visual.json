@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "DT mỗi chuyến"
+                  "Property": "Revenue per Trip"
                 }
               },
-              "queryRef": "_Chỉ số.DT mỗi chuyến",
-              "nativeQueryRef": "DT mỗi chuyến"
+              "queryRef": "_Measures.Revenue per Trip",
+              "nativeQueryRef": "Revenue per Trip"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu mỗi chuyến (hợp lệ)'"
+                  "Value": "'Revenue per Trip (valid)'"
                 }
               }
             }
@@ -115,10 +115,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI DT mỗi chuyến"
+                  "Property": "KPI Revenue per Trip"
                 }
               }
             },
@@ -129,10 +129,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu KPI DT mỗi chuyến"
+                      "Property": "Color KPI Revenue per Trip"
                     }
                   }
                 }
@@ -147,7 +147,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu mỗi chuyến (hợp lệ)'"
+                  "Value": "'Revenue per Trip (valid)'"
                 }
               }
             }

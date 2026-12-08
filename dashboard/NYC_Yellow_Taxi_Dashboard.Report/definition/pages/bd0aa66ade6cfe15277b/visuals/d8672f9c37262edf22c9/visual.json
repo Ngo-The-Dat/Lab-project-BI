@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Đón / Trả"
+                      "Entity": "Pickup or Dropoff"
                     }
                   },
-                  "Property": "Đón / Trả"
+                  "Property": "Pickup or Dropoff"
                 }
               },
-              "queryRef": "Đón / Trả.Đón / Trả",
-              "nativeQueryRef": "Đón / Trả",
-              "displayName": "Đón / Trả",
+              "queryRef": "Pickup or Dropoff.Pickup or Dropoff",
+              "nativeQueryRef": "Pickup or Dropoff",
+              "displayName": "Pickup or Dropoff",
               "active": true
             }
           ]
@@ -133,7 +133,7 @@
                 "From": [
                   {
                     "Name": "x",
-                    "Entity": "Đón / Trả",
+                    "Entity": "Pickup or Dropoff",
                     "Type": 0
                   }
                 ],
@@ -149,7 +149,7 @@
                                   "Source": "x"
                                 }
                               },
-                              "Property": "Đón / Trả trường"
+                              "Property": "Pickup or Dropoff Fields"
                             }
                           }
                         ],
@@ -157,7 +157,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''_Chỉ số''[Chuyến bình quân/ngày]'"
+                                "Value": "'''_Measures''[Avg Pickups per Day]'"
                               }
                             }
                           ]
@@ -212,7 +212,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Đón / Trả'"
+                  "Value": "'Filter Pickup or Dropoff'"
                 }
               }
             }

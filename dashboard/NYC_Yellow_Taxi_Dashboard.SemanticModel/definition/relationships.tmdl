@@ -1,67 +1,68 @@
-relationship 854e6507-2020-5f43-9a0a-b8a9dbe22a40
-	fromColumn: Agg_Ngay.Pickup_Date_Key
+relationship cfbb29cd-e3d6-5dae-8ab5-818673af4212
+	fromColumn: Agg_Daily.Pickup_Date_Key
 	toColumn: Dim_Date.Date_Key
 
-relationship 22b3eb5f-9e6c-5024-a6db-d637ba17220e
-	fromColumn: Agg_Ngay.PU_Location_Key
+relationship abe52172-f382-5296-8cf4-ff91291891e8
+	fromColumn: Agg_Daily.PU_Location_Key
 	toColumn: Dim_Location.Location_Key
 
-relationship 86c459d8-979a-53e7-9b72-6db229e7a96c
-	fromColumn: Agg_Ngay.Vendor_Key
+relationship bf5b6836-c904-5c3e-9620-4a9cfedbec3c
+	fromColumn: Agg_Daily.Vendor_Key
 	toColumn: Dim_Vendor.Vendor_Key
 
-relationship 372941b2-40bc-5b0f-900a-14888a16f2b2
-	fromColumn: Agg_Ngay.Payment_Type_Key
+relationship 32d6e58c-6335-509e-901d-6dc374c8166f
+	fromColumn: Agg_Daily.Payment_Type_Key
 	toColumn: Dim_PaymentType.Payment_Type_Key
 
-relationship 5e826684-0c15-5dad-ac84-9208901f66c8
-	fromColumn: Agg_Ngay.RateCode_Key
+relationship 6a662459-b509-5365-94cc-12bd1b2759a1
+	fromColumn: Agg_Daily.RateCode_Key
 	toColumn: Dim_RateCode.RateCode_Key
 
-relationship 4e0b46ce-f878-5f19-987e-5d603df646d9
-	fromColumn: Agg_Ngay.Trip_Profile_Key
+relationship a36d09ae-6cf2-535d-b29a-1da6b0700eab
+	fromColumn: Agg_Daily.Trip_Profile_Key
 	toColumn: Dim_TripProfile.Trip_Profile_Key
 
-relationship 4178a744-3bb9-5af0-b868-1319309a7207
-	fromColumn: Agg_Don_Gio.Pickup_Date_Key
+relationship 9156a709-36f7-5e0d-9381-c61d2853fa77
+	fromColumn: Agg_Pickup_Hour.Pickup_Date_Key
 	toColumn: Dim_Date.Date_Key
 
-relationship b5aede89-c01d-58dc-a2a8-3af3dd804ed5
-	fromColumn: Agg_Don_Gio.Pickup_Time_Key
+relationship 48f5d212-91cb-5ff9-b40c-bc9269dbe2ec
+	fromColumn: Agg_Pickup_Hour.Pickup_Time_Key
 	toColumn: Dim_Time.Time_Key
 
-relationship 7f03e157-3b9a-5652-b594-9aa7cb737f59
-	fromColumn: Agg_Don_Gio.PU_Location_Key
+relationship b1ea99c6-7b19-5eae-b915-c679606ce526
+	fromColumn: Agg_Pickup_Hour.PU_Location_Key
 	toColumn: Dim_Location.Location_Key
 
-relationship 3d6f84a5-ed60-5d6f-8067-53080674c09b
-	fromColumn: Agg_Don_Gio.Vendor_Key
+relationship 7b542842-91dd-5c25-a33c-982e365b3aed
+	fromColumn: Agg_Pickup_Hour.Vendor_Key
 	toColumn: Dim_Vendor.Vendor_Key
 
-relationship 7856c94c-232a-5cee-b9b2-18e3237197ea
-	fromColumn: Agg_Tra_Gio.Dropoff_Date_Key
+relationship 5a0e40aa-9178-5a57-8f66-abf6ae7aa027
+	fromColumn: Agg_Dropoff_Hour.Dropoff_Date_Key
 	toColumn: Dim_Date.Date_Key
 
-relationship e0c4ac11-079d-5682-9af0-f8536430a404
-	fromColumn: Agg_Tra_Gio.Dropoff_Time_Key
+relationship cc7096d9-0858-5bf8-b2a0-2cb4d083cd37
+	fromColumn: Agg_Dropoff_Hour.Dropoff_Time_Key
 	toColumn: Dim_Time.Time_Key
 
-relationship 2e6bfbb2-249e-5e5c-af57-88d94bedda89
-	fromColumn: Agg_Tra_Gio.DO_Location_Key
+relationship 25afe0ab-7952-5677-ad87-06428ee0ec1b
+	fromColumn: Agg_Dropoff_Hour.DO_Location_Key
 	toColumn: Dim_Location.Location_Key
 
-relationship 060c924f-d384-580c-a65a-fd3b93987f4e
-	fromColumn: Agg_Tuyen.Pickup_Month_Key
+relationship 91ac833d-f035-5f14-a840-0636e2e85e0b
+	fromColumn: Agg_Route_Month.Pickup_Month_Key
 	toColumn: Dim_Date.Date_Key
 
-relationship befa17e8-252a-5eb8-851c-db52a154f37f
-	fromColumn: Agg_Tuyen.PU_Location_Key
+relationship b1790de6-ad45-5878-ba9a-1e634e7a0865
+	fromColumn: Agg_Route_Month.PU_Location_Key
 	toColumn: Dim_Location.Location_Key
 
-relationship 970e533a-5971-58da-a27f-0c49912e37e0
-	fromColumn: Agg_Tuyen.Route_Key
-	toColumn: Dim_Tuyen.Route_Key
+relationship 1fda8258-67dc-5846-9fa9-cca882c20242
+	fromColumn: Agg_Route_Month.Route_Key
+	toColumn: Dim_Route.Route_Key
 
-relationship e06fe2f7-d9a4-501f-a9f9-88c9ea47ed4f
-	fromColumn: Agg_Tuyen.Vendor_Key
+relationship 95a71c57-a5c2-54a2-8227-8c325b96fb07
+	fromColumn: Agg_Route_Month.Vendor_Key
 	toColumn: Dim_Vendor.Vendor_Key
+

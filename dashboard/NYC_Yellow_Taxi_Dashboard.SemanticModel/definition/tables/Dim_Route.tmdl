@@ -1,0 +1,73 @@
+/// Route dimension (pickup zone -> dropoff zone), derived from cuboid Agg_Route_Month.
+table Dim_Route
+	lineageTag: c8740629-d571-4f5a-819f-d1e9d01cbbe2
+
+	column Route_Key
+		dataType: int64
+		isHidden
+		lineageTag: 2dd06855-fe8c-482b-bb28-c1abfc5aa454
+		summarizeBy: none
+		sourceColumn: Route_Key
+
+	column PU_Location_Key
+		dataType: int64
+		isHidden
+		lineageTag: 038293f2-4109-4aa4-bbd8-d659396d3fb1
+		summarizeBy: none
+		sourceColumn: PU_Location_Key
+
+	column DO_Location_Key
+		dataType: int64
+		isHidden
+		lineageTag: 1c2a1d05-0281-4162-8aca-c92536ec7819
+		summarizeBy: none
+		sourceColumn: DO_Location_Key
+
+	column Route
+		dataType: string
+		lineageTag: 38eb70ee-3268-421f-9625-a3cc7ad2eaba
+		summarizeBy: none
+		sourceColumn: Route
+
+	column PU_Zone
+		dataType: string
+		lineageTag: d96c12bb-58c4-4442-85db-e38b236c145e
+		summarizeBy: none
+		sourceColumn: PU_Zone
+
+	column DO_Zone
+		dataType: string
+		lineageTag: 37bad2d4-5ef7-40f9-a9c3-52a54c3da0c1
+		summarizeBy: none
+		sourceColumn: DO_Zone
+
+	column PU_Borough
+		dataType: string
+		lineageTag: 7bc69c9c-f24a-48be-b2ad-72af106af4b6
+		summarizeBy: none
+		sourceColumn: PU_Borough
+
+	column DO_Borough
+		dataType: string
+		lineageTag: 69eac060-d9d5-457e-98dc-0068b0935327
+		summarizeBy: none
+		sourceColumn: DO_Borough
+
+	/// Same zone / Same borough / Cross-borough.
+	column Route_Type
+		dataType: string
+		lineageTag: 96236870-f514-428d-8e16-2af9239dcb00
+		summarizeBy: none
+		sourceColumn: Route_Type
+
+	partition Dim_Route = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Route.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Route_Key", Int64.Type}, {"PU_Location_Key", Int64.Type}, {"DO_Location_Key", Int64.Type}, {"Route", type text}, {"PU_Zone", type text}, {"DO_Zone", type text}, {"PU_Borough", type text}, {"DO_Borough", type text}, {"Route_Type", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

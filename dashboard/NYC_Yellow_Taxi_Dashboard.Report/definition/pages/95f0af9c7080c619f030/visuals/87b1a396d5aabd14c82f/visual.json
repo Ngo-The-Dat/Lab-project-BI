@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Time.Hour_24",
               "nativeQueryRef": "Hour_24",
-              "displayName": "Giờ"
+              "active": true,
+              "displayName": "Hour_24"
             }
           ]
         },
@@ -42,11 +43,11 @@
                       "Entity": "Dim_Location"
                     }
                   },
-                  "Property": "Quận"
+                  "Property": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Quận",
-              "nativeQueryRef": "Quận"
+              "queryRef": "Dim_Location.Borough_Name",
+              "nativeQueryRef": "Borough_Name"
             }
           ]
         },
@@ -54,17 +55,18 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Chọn chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Chọn chỉ số"
+                  "Property": "% of Day's Trips"
                 }
               },
-              "queryRef": "Chọn chỉ số.Chọn chỉ số",
-              "nativeQueryRef": "Chọn chỉ số"
+              "queryRef": "_Measures.% of Day's Trips",
+              "nativeQueryRef": "Share of Day",
+              "displayName": "Share of Day"
             }
           ],
           "fieldParameters": [
@@ -73,10 +75,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Chọn chỉ số"
+                      "Entity": "Select Metric"
                     }
                   },
-                  "Property": "Chọn chỉ số"
+                  "Property": "Select Metric"
                 }
               },
               "index": 0,
@@ -84,6 +86,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "% of Day's Trips"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -196,7 +216,7 @@
                             "Entity": "Dim_Location"
                           }
                         },
-                        "Property": "Quận"
+                        "Property": "Borough_Name"
                       }
                     },
                     "Right": {
@@ -237,7 +257,7 @@
                             "Entity": "Dim_Location"
                           }
                         },
-                        "Property": "Quận"
+                        "Property": "Borough_Name"
                       }
                     },
                     "Right": {
@@ -278,7 +298,7 @@
                             "Entity": "Dim_Location"
                           }
                         },
-                        "Property": "Quận"
+                        "Property": "Borough_Name"
                       }
                     },
                     "Right": {
@@ -319,7 +339,7 @@
                             "Entity": "Dim_Location"
                           }
                         },
-                        "Property": "Quận"
+                        "Property": "Borough_Name"
                       }
                     },
                     "Right": {
@@ -360,7 +380,7 @@
                             "Entity": "Dim_Location"
                           }
                         },
-                        "Property": "Quận"
+                        "Property": "Borough_Name"
                       }
                     },
                     "Right": {
@@ -401,7 +421,7 @@
                             "Entity": "Dim_Location"
                           }
                         },
-                        "Property": "Quận"
+                        "Property": "Borough_Name"
                       }
                     },
                     "Right": {
@@ -442,7 +462,7 @@
                             "Entity": "Dim_Location"
                           }
                         },
-                        "Property": "Quận"
+                        "Property": "Borough_Name"
                       }
                     },
                     "Right": {
@@ -485,7 +505,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xu hướng theo giờ trong ngày, mỗi quận một đường'"
+                  "Value": "'Hourly trend, one line per borough'"
                 }
               }
             }
@@ -505,7 +525,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Đổi chỉ số ở ô bên trên · tỷ trọng giúp so hình dạng giữa các quận'"
+                  "Value": "'Change the metric above · share compares shapes across boroughs'"
                 }
               }
             }
@@ -518,7 +538,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xu hướng theo giờ trong ngày, mỗi quận một đường Đổi chỉ số ở ô bên trên · tỷ trọng giúp so hình dạng giữa các quận'"
+                  "Value": "'Hourly trend, one line per borough Change the metric above · share compares shapes across boroughs'"
                 }
               }
             }

@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Thành phần phí"
+                      "Entity": "Fee Components"
                     }
                   },
-                  "Property": "Thành phần"
+                  "Property": "Fee_Component"
                 }
               },
-              "queryRef": "Thành phần phí.Thành phần",
-              "nativeQueryRef": "Thành phần"
+              "queryRef": "Fee Components.Fee_Component",
+              "nativeQueryRef": "Fee_Component",
+              "active": true
             }
           ]
         },
@@ -38,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ mỗi chuyến theo thành phần"
+                  "Property": "Δ per Trip by Component"
                 }
               },
-              "queryRef": "_Chỉ số.Δ mỗi chuyến theo thành phần",
-              "nativeQueryRef": "Δ mỗi chuyến theo thành phần"
+              "queryRef": "_Measures.Δ per Trip by Component",
+              "nativeQueryRef": "Δ per Trip by Component"
             }
           ]
         }
@@ -57,16 +58,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Δ mỗi chuyến theo thành phần"
+                "Property": "Δ per Trip by Component"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -181,10 +181,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ mỗi chuyến"
+                      "Property": "Color Δ per Trip"
                     }
                   }
                 }
@@ -217,7 +217,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu mỗi chuyến thay đổi ở khoản phí nào?'"
+                  "Value": "'Which fees changed revenue per trip?'"
                 }
               }
             }
@@ -237,7 +237,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch USD/chuyến (chuyến hợp lệ) giữa kỳ so sánh và kỳ gốc · xanh = tăng, đỏ = giảm · các dòng cộng lại = Δ doanh thu mỗi chuyến'"
+                  "Value": "'USD per valid trip, compare vs base period · blue = up, red = down · rows add up to Δ revenue per trip'"
                 }
               }
             }
@@ -250,7 +250,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu mỗi chuyến thay đổi ở khoản phí nào? Chênh lệch USD/chuyến (chuyến hợp lệ) giữa kỳ so sánh và kỳ gốc · xanh = tăng, đỏ = giảm · các dòng cộng lại = Δ doanh thu mỗi chuyến'"
+                  "Value": "'Which fees changed revenue per trip? USD per valid trip, compare vs base period · blue = up, red = down · rows add up to Δ revenue per trip'"
                 }
               }
             }
@@ -268,10 +268,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Thành phần phí"
+                "Entity": "Fee Components"
               }
             },
-            "Property": "Thành phần"
+            "Property": "Fee_Component"
           }
         },
         "type": "Categorical",
@@ -280,7 +280,7 @@
           "From": [
             {
               "Name": "x",
-              "Entity": "Thành phần phí",
+              "Entity": "Fee Components",
               "Type": 0
             }
           ],
@@ -296,7 +296,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Thành phần"
+                        "Property": "Fee_Component"
                       }
                     }
                   ],
@@ -304,70 +304,70 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Cước (fare)'"
+                          "Value": "'Fare'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phụ phí giờ cao điểm/đêm'"
+                          "Value": "'Rush-hour/overnight surcharge'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Thuế MTA'"
+                          "Value": "'MTA tax'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Tiền tip'"
+                          "Value": "'Tip'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phí cầu đường'"
+                          "Value": "'Tolls'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phụ phí cải thiện'"
+                          "Value": "'Improvement surcharge'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phụ phí tắc nghẽn NY'"
+                          "Value": "'NY congestion surcharge'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phí sân bay'"
+                          "Value": "'Airport fee'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phí vùng CBD (từ 01/2025)'"
+                          "Value": "'CBD congestion fee (from 01/2025)'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Chênh lệch khác'"
+                          "Value": "'Other difference'"
                         }
                       }
                     ]

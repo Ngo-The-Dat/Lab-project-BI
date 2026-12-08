@@ -4,12 +4,12 @@
 rebuild_dds.py dựng lại), rồi ghi ra warehouse/olap/:
 
   Cuboid (bảng tổng hợp, mỗi bảng là một grouping set của Fact_TaxiTrip):
-    Agg_Ngay     ngày đón × zone đón × hãng × thanh toán × loại giá × hồ sơ chuyến × 2 cờ
-    Agg_Don_Gio  ngày đón × giờ đón × zone đón × hãng
-    Agg_Tra_Gio  ngày trả × giờ trả × zone trả
-    Agg_Tuyen    tháng đón × zone đón × zone trả × hãng
+    Agg_Daily     ngày đón × zone đón × hãng × thanh toán × loại giá × hồ sơ chuyến × 2 cờ
+    Agg_Pickup_Hour  ngày đón × giờ đón × zone đón × hãng
+    Agg_Dropoff_Hour  ngày trả × giờ trả × zone trả
+    Agg_Route_Month    tháng đón × zone đón × zone trả × hãng
   Dimension: các Dim của DDS (giữ nguyên cột) cộng thuộc tính hiển thị tiếng Việt,
-    Dim_Location có thêm diện tích (km²), Dim_Tuyen là chiều tuyến suy ra từ Agg_Tuyen.
+    Dim_Location có thêm diện tích (km²), Dim_Route là chiều tuyến suy ra từ Agg_Route_Month.
   taxi_zones.topojson: bản đồ cho Shape Map (khóa = LocationID dạng chuỗi).
   _dap_an.json: số liệu tính thẳng trên Fact để đối chiếu với measure DAX.
 
@@ -41,7 +41,7 @@ def money(expr, alias):
 
 
 CUBOIDS = {
-    "Agg_Ngay": f"""
+    "Agg_Daily": f"""
         SELECT Pickup_Date_Key, PU_Location_Key, Vendor_Key, Payment_Type_Key,
                RateCode_Key, Trip_Profile_Key, is_outlier_trip, is_negative_amount,
                CAST(sum(trip_count) AS BIGINT)        AS trip_count,
@@ -50,23 +50,23 @@ CUBOIDS = {
                CAST(sum(trip_duration_sec) AS BIGINT) AS trip_duration_sec,
                {', '.join(money(c, c) for c in MONEY)}
         FROM fact GROUP BY ALL""",
-    "Agg_Don_Gio": f"""
+    "Agg_Pickup_Hour": f"""
         SELECT Pickup_Date_Key, Pickup_Time_Key, PU_Location_Key, Vendor_Key,
                CAST(sum(trip_count) AS BIGINT)      AS trip_count,
                CAST(sum(passenger_count) AS BIGINT) AS passenger_count,
                {money('total_amount', 'total_amount')},
-               CAST(count(*) FILTER (hl) AS BIGINT) AS trip_count_hl,
-               {money('total_amount) FILTER (hl', 'total_amount_hl')},
-               CAST(count(*) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_count_no,
-               CAST(round(sum(trip_distance) FILTER (NOT is_outlier_trip), 2) AS DECIMAL(18,2)) AS trip_distance_no,
-               CAST(sum(trip_duration_sec) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_duration_no
+               CAST(count(*) FILTER (hl) AS BIGINT) AS trip_count_valid,
+               {money('total_amount) FILTER (hl', 'total_amount_valid')},
+               CAST(count(*) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_count_nonoutlier,
+               CAST(round(sum(trip_distance) FILTER (NOT is_outlier_trip), 2) AS DECIMAL(18,2)) AS trip_distance_nonoutlier,
+               CAST(sum(trip_duration_sec) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_duration_nonoutlier
         FROM fact GROUP BY ALL""",
-    "Agg_Tra_Gio": """
+    "Agg_Dropoff_Hour": """
         SELECT Dropoff_Date_Key, Dropoff_Time_Key, DO_Location_Key,
                CAST(sum(trip_count) AS BIGINT)      AS trip_count,
                CAST(sum(passenger_count) AS BIGINT) AS passenger_count
         FROM fact GROUP BY ALL""",
-    "Agg_Tuyen": f"""
+    "Agg_Route_Month": f"""
         SELECT CASE WHEN Pickup_Date_Key = -1 THEN -1
                     ELSE Pickup_Date_Key // 100 * 100 + 1 END AS Pickup_Month_Key,
                PU_Location_Key, DO_Location_Key,
@@ -74,39 +74,32 @@ CUBOIDS = {
                Vendor_Key,
                CAST(sum(trip_count) AS BIGINT) AS trip_count,
                {money('total_amount', 'total_amount')},
-               CAST(count(*) FILTER (hl) AS BIGINT) AS trip_count_hl,
-               {money('total_amount) FILTER (hl', 'total_amount_hl')},
-               CAST(count(*) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_count_no,
-               CAST(round(sum(trip_distance) FILTER (NOT is_outlier_trip), 2) AS DECIMAL(18,2)) AS trip_distance_no,
-               CAST(sum(trip_duration_sec) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_duration_no
+               CAST(count(*) FILTER (hl) AS BIGINT) AS trip_count_valid,
+               {money('total_amount) FILTER (hl', 'total_amount_valid')},
+               CAST(count(*) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_count_nonoutlier,
+               CAST(round(sum(trip_distance) FILTER (NOT is_outlier_trip), 2) AS DECIMAL(18,2)) AS trip_distance_nonoutlier,
+               CAST(sum(trip_duration_sec) FILTER (NOT is_outlier_trip) AS BIGINT) AS trip_duration_nonoutlier
         FROM fact GROUP BY ALL""",
 }
 
 DIM_SQL = {
     "Dim_Date": """
         SELECT *,
-            'T' || Month_Num                                   AS "Tháng",
-            'Quý ' || Quarter_Num                              AS "Quý",
-            ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'][Day_Of_Week_Num] AS "Thứ",
-            CASE Is_Weekend WHEN 'Weekend' THEN 'Cuối tuần' ELSE 'Ngày thường' END AS "Loại ngày",
-            CASE WHEN Is_Weekend = 'Weekend' THEN 2 ELSE 1 END AS Loai_Ngay_Sort,
-            strftime(Full_Date, '%Y-%m')                       AS "Năm-Tháng",
+            CASE WHEN Is_Weekend = 'Weekend' THEN 2 ELSE 1 END AS Is_Weekend_Sort,
+            strftime(Full_Date, '%Y-%m')                       AS Year_Month,
             Year * 100 + Month_Num                             AS YearMonth,
             Date_Key // 100 * 100 + 1                          AS Month_Start_Key
         FROM read_parquet('{dds}/Dim_Date.parquet')
         WHERE Date_Key <> -1""",
     "Dim_Time": """
         SELECT *,
-            CASE Time_Of_Day_Bucket WHEN 'Morning' THEN 'Sáng (6–11h)'
-                 WHEN 'Afternoon' THEN 'Chiều (12–17h)' WHEN 'Evening' THEN 'Tối (18–21h)'
-                 WHEN 'Night' THEN 'Đêm (22–5h)' ELSE 'Không xác định' END AS "Buổi",
-            CASE WHEN Hour_24 IS NULL THEN 'Không xác định'
-                 ELSE lpad(CAST(Hour_24 AS VARCHAR), 2, '0') || 'h' END AS "Giờ"
+            CASE Time_Of_Day_Bucket WHEN 'Morning' THEN 1 WHEN 'Afternoon' THEN 2
+                 WHEN 'Evening' THEN 3 WHEN 'Night' THEN 4 ELSE 5 END AS Time_Of_Day_Sort
         FROM read_parquet('{dds}/Dim_Time.parquet')
         WHERE Time_Key <> -1""",
     "Dim_Location": """
         WITH l AS (SELECT * EXCLUDE (Geometry_Polygon),
-                          Geometry_Polygon IS NOT NULL AS Co_Ranh_Gioi,
+                          Geometry_Polygon IS NOT NULL AS Has_Polygon,
                           CASE WHEN Geometry_Polygon IS NULL THEN NULL ELSE
                                round(ST_Area(ST_Transform(ST_GeomFromText(Geometry_Polygon),
                                      'EPSG:4326', 'EPSG:2263', always_xy := true)) * 0.09290304 / 1e6, 4)
@@ -114,35 +107,50 @@ DIM_SQL = {
                    FROM read_parquet('{dds}/Dim_Location.parquet'))
         SELECT *,
             CASE WHEN count(*) OVER (PARTITION BY Zone_Name) > 1
-                 THEN Zone_Name || ' (' || LocationID || ')' ELSE Zone_Name END AS "Tên zone",
-            CAST(LocationID AS VARCHAR)                                      AS "Mã bản đồ"
+                 THEN Zone_Name || ' (' || LocationID || ')' ELSE Zone_Name END AS Zone_Label,
+            CAST(LocationID AS VARCHAR)                                      AS Map_ID
         FROM l""",
     "Dim_Vendor": """
         SELECT *,
-            CASE WHEN VendorID IS NULL THEN 'Không xác định' WHEN VendorID = 1 THEN 'CMT'
-                 WHEN VendorID = 2 THEN 'Curb (VTS)' ELSE 'Khác' END AS "Hãng",
-            CASE VendorID WHEN 1 THEN 1 WHEN 2 THEN 2 ELSE 3 END AS Hang_Sort
+            CASE WHEN VendorID IS NULL THEN 'Unknown' WHEN VendorID IN (1, 2) THEN Vendor_Name
+                 ELSE 'Other' END                               AS Vendor_Group,
+            CASE VendorID WHEN 1 THEN 1 WHEN 2 THEN 2 ELSE 3 END AS Vendor_Group_Sort
         FROM read_parquet('{dds}/Dim_Vendor.parquet')""",
-    "Dim_RateCode": "SELECT * FROM read_parquet('{dds}/Dim_RateCode.parquet')",
+    # Giá trị DDS là tiếng Việt: dịch sang tiếng Anh theo mã (không đổi DDS của nhóm).
+    "Dim_RateCode": """
+        SELECT * REPLACE (CASE RatecodeID WHEN 1 THEN 'Standard rate' WHEN 2 THEN 'JFK'
+                 WHEN 3 THEN 'Newark' WHEN 4 THEN 'Nassau or Westchester'
+                 WHEN 5 THEN 'Negotiated fare' WHEN 6 THEN 'Group ride'
+                 WHEN 99 THEN 'Null/unknown' ELSE 'Invalid code' END AS RateCode_Name)
+        FROM read_parquet('{dds}/Dim_RateCode.parquet')""",
     "Dim_PaymentType": """
-        SELECT *,
-            CASE WHEN payment_type IS NULL THEN 'Không xác định' WHEN payment_type = 1 THEN 'Thẻ tín dụng'
-                 WHEN payment_type = 2 THEN 'Tiền mặt' WHEN payment_type = 0 THEN 'Flex Fare'
-                 ELSE 'Khác' END                                 AS "Nhóm thanh toán",
-            CASE payment_type WHEN 1 THEN 1 WHEN 2 THEN 2 WHEN 0 THEN 3 ELSE 4 END AS Nhom_TT_Sort
+        SELECT * REPLACE (CASE payment_type WHEN 0 THEN 'Flex Fare' WHEN 1 THEN 'Credit card'
+                 WHEN 2 THEN 'Cash' WHEN 3 THEN 'No charge' WHEN 4 THEN 'Dispute'
+                 WHEN 5 THEN 'Unknown' WHEN 6 THEN 'Voided trip' ELSE 'Missing' END
+                 AS Payment_Type_Name),
+            CASE WHEN payment_type IS NULL THEN 'Unknown' WHEN payment_type = 1 THEN 'Credit card'
+                 WHEN payment_type = 2 THEN 'Cash' WHEN payment_type = 0 THEN 'Flex Fare'
+                 ELSE 'Other' END                                AS Payment_Group,
+            CASE payment_type WHEN 1 THEN 1 WHEN 2 THEN 2 WHEN 0 THEN 3 ELSE 4 END AS Payment_Group_Sort
         FROM read_parquet('{dds}/Dim_PaymentType.parquet')""",
-    "Dim_TripProfile": "SELECT * FROM read_parquet('{dds}/Dim_TripProfile.parquet')",
+    "Dim_TripProfile": """
+        SELECT * REPLACE (
+            CASE Passenger_Group_Code WHEN 1 THEN 'Solo (1)' WHEN 2 THEN '2–4'
+                 WHEN 3 THEN '5+' ELSE 'Unknown (0)' END AS Passenger_Group,
+            CASE Distance_Band_Code WHEN 1 THEN 'Under 2 mi' WHEN 2 THEN '2–5 mi'
+                 WHEN 3 THEN '5–10 mi' WHEN 4 THEN 'Over 10 mi' ELSE '0 mi' END AS Distance_Band)
+        FROM read_parquet('{dds}/Dim_TripProfile.parquet')""",
 }
 
-DIM_TUYEN_SQL = """
+DIM_ROUTE_SQL = """
     SELECT DISTINCT t.Route_Key, t.PU_Location_Key, t.DO_Location_Key,
-        pu."Tên zone" || ' → ' || dl."Tên zone"  AS "Tuyến",
-        pu."Tên zone" AS "Zone đón", dl."Tên zone" AS "Zone trả",
-        pu.Borough_Name AS "Quận đón", dl.Borough_Name AS "Quận trả",
-        CASE WHEN t.PU_Location_Key = t.DO_Location_Key THEN 'Trong cùng zone'
-             WHEN pu.Borough_Name = dl.Borough_Name THEN 'Trong cùng quận'
-             ELSE 'Liên quận' END AS "Loại tuyến"
-    FROM read_parquet('{out}/Agg_Tuyen.parquet') t
+        pu.Zone_Label || ' → ' || dl.Zone_Label  AS Route,
+        pu.Zone_Label AS PU_Zone, dl.Zone_Label AS DO_Zone,
+        pu.Borough_Name AS PU_Borough, dl.Borough_Name AS DO_Borough,
+        CASE WHEN t.PU_Location_Key = t.DO_Location_Key THEN 'Same zone'
+             WHEN pu.Borough_Name = dl.Borough_Name THEN 'Same borough'
+             ELSE 'Cross-borough' END AS Route_Type
+    FROM read_parquet('{out}/Agg_Route_Month.parquet') t
     JOIN read_parquet('{out}/Dim_Location.parquet') pu ON pu.Location_Key = t.PU_Location_Key
     JOIN read_parquet('{out}/Dim_Location.parquet') dl ON dl.Location_Key = t.DO_Location_Key
 """
@@ -154,7 +162,7 @@ def copy(con, sql, target):
 
 
 def write_topojson(src, target):
-    """Thêm id = LocationID dạng chuỗi để Shape Map khớp với cột 'Mã bản đồ'."""
+    """Thêm id = LocationID dạng chuỗi để Shape Map khớp với cột Map_ID."""
     topo = json.loads(src.read_text(encoding="utf-8"))
     for geom in topo["objects"]["taxi_zones"]["geometries"]:
         key = str(geom["properties"]["LocationID"])
@@ -230,7 +238,7 @@ def main():
         t1 = time.time()
         rows[table] = copy(con, sql, out / f"{table}.parquet")
         print(f"  {table}: {rows[table]:,} dòng ({time.time() - t1:.0f}s)", flush=True)
-    rows["Dim_Tuyen"] = copy(con, DIM_TUYEN_SQL.format(out=out.as_posix()), out / "Dim_Tuyen.parquet")
+    rows["Dim_Route"] = copy(con, DIM_ROUTE_SQL.format(out=out.as_posix()), out / "Dim_Route.parquet")
     rows["taxi_zones.topojson"] = write_topojson(dds / "taxi_zones.topojson", out / "taxi_zones.topojson")
 
     # Đối soát: mọi cuboid cộng lại phải bằng Fact
@@ -240,7 +248,7 @@ def main():
     print(f"\nFact: {fact_trips:,} chuyến, doanh thu {fact_rev:,.2f}  "
           f"({'PASS' if ok else 'FAIL'} so với {TOTAL_TRIPS:,})")
     for table in CUBOIDS:
-        rev_col = "sum(total_amount)" if table != "Agg_Tra_Gio" else "NULL"
+        rev_col = "sum(total_amount)" if table != "Agg_Dropoff_Hour" else "NULL"
         trips, rev = con.execute(f"SELECT sum(trip_count), {rev_col} "
                                  f"FROM read_parquet('{(out / f'{table}.parquet').as_posix()}')").fetchone()
         good = trips == fact_trips and (rev is None or abs(float(rev) - float(fact_rev)) < 1)

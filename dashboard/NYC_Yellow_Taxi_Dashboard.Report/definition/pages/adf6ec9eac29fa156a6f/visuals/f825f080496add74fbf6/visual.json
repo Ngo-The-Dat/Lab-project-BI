@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt đón TB cùng thứ"
+                  "Property": "Avg Pickups Same Weekday"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt đón TB cùng thứ",
-              "nativeQueryRef": "Lượt đón TB cùng thứ"
+              "queryRef": "_Measures.Avg Pickups Same Weekday",
+              "nativeQueryRef": "Avg Pickups Same Weekday"
             }
           ]
         }
@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bình quân các ngày cùng thứ trong năm'"
+                  "Value": "'Average of the same weekday in the year'"
                 }
               }
             }
@@ -112,7 +112,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bình quân các ngày cùng thứ trong năm'"
+                  "Value": "'Average of the same weekday in the year'"
                 }
               }
             }

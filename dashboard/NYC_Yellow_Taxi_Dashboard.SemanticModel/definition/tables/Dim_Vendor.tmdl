@@ -1,41 +1,49 @@
 table Dim_Vendor
+	lineageTag: 70dbbf0b-1c18-4965-af6b-c8f526721011
 
 	column Vendor_Key
 		dataType: int64
 		isHidden
+		lineageTag: 7b8a965c-d45e-4d7b-8b48-e283c1afb63b
 		summarizeBy: none
 		sourceColumn: Vendor_Key
 
 	column VendorID
 		dataType: int64
 		isHidden
+		lineageTag: c1fba439-0d01-4ad2-be43-f97f514d64cd
 		summarizeBy: none
 		sourceColumn: VendorID
 
-	column 'Tên hãng'
+	column Vendor_Name
 		dataType: string
+		lineageTag: 0ee3c0ae-65bc-44fc-ac55-e82f59d263d3
 		summarizeBy: none
 		sourceColumn: Vendor_Name
 
-	column 'Hãng'
+	/// Vendor_Name for VendorID 1 and 2; VendorID 6 and 7 grouped as Other (dashboard helper).
+	column Vendor_Group
 		dataType: string
+		lineageTag: 5e8cfadf-44a5-4a28-985f-ff024c1bc1dc
 		summarizeBy: none
-		sourceColumn: Hãng
-		sortByColumn: Hang_Sort
+		sourceColumn: Vendor_Group
+		sortByColumn: Vendor_Group_Sort
 
-	column Hang_Sort
+	column Vendor_Group_Sort
 		dataType: int64
 		isHidden
+		lineageTag: 3ccbbf28-c4fe-485f-9f07-f87baca275e3
 		summarizeBy: none
-		sourceColumn: Hang_Sort
+		sourceColumn: Vendor_Group_Sort
 
 	partition Dim_Vendor = m
 		mode: import
 		source =
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Vendor.parquet")),
-				    Typed = Table.TransformColumnTypes(Source, {{"Vendor_Key", Int64.Type}, {"VendorID", Int64.Type}, {"Vendor_Name", type text}, {"Hãng", type text}, {"Hang_Sort", Int64.Type}})
+				    Typed = Table.TransformColumnTypes(Source, {{"Vendor_Key", Int64.Type}, {"VendorID", Int64.Type}, {"Vendor_Name", type text}, {"Vendor_Group", type text}, {"Vendor_Group_Sort", Int64.Type}})
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

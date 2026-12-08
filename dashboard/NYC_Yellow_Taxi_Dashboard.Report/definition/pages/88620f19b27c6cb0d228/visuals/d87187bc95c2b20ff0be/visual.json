@@ -13,38 +13,6 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_RateCode"
-                    }
-                  },
-                  "Property": "Loại giá"
-                }
-              },
-              "queryRef": "Dim_RateCode.Loại giá",
-              "nativeQueryRef": "Loại giá"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_TripProfile"
-                    }
-                  },
-                  "Property": "Dải quãng đường"
-                }
-              },
-              "queryRef": "Dim_TripProfile.Dải quãng đường",
-              "nativeQueryRef": "Dải quãng đường"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -55,11 +23,46 @@
                       "Entity": "Dim_TripProfile"
                     }
                   },
-                  "Property": "Nhóm khách"
+                  "Property": "Passenger_Group"
                 }
               },
-              "queryRef": "Dim_TripProfile.Nhóm khách",
-              "nativeQueryRef": "Nhóm khách"
+              "queryRef": "Dim_TripProfile.Passenger_Group",
+              "nativeQueryRef": "Passenger_Group",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_RateCode"
+                    }
+                  },
+                  "Property": "RateCode_Name"
+                }
+              },
+              "queryRef": "Dim_RateCode.RateCode_Name",
+              "nativeQueryRef": "RateCode_Name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_TripProfile"
+                    }
+                  },
+                  "Property": "Distance_Band"
+                }
+              },
+              "queryRef": "Dim_TripProfile.Distance_Band",
+              "nativeQueryRef": "Distance_Band",
+              "active": false
             }
           ]
         },
@@ -70,14 +73,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số chuyến"
+                  "Property": "Trip Count"
                 }
               },
-              "queryRef": "_Chỉ số.Số chuyến",
-              "nativeQueryRef": "Số chuyến"
+              "queryRef": "_Measures.Trip Count",
+              "nativeQueryRef": "Trip Count"
             }
           ]
         }
@@ -92,13 +95,12 @@
                     "Entity": "Dim_RateCode"
                   }
                 },
-                "Property": "Loại giá"
+                "Property": "RateCode_Name"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "expansionStates": [
@@ -106,11 +108,10 @@
         "roles": [
           "Rows"
         ],
-        "root": {},
         "levels": [
           {
             "queryRefs": [
-              "Dim_RateCode.Loại giá"
+              "Dim_RateCode.RateCode_Name"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -121,7 +122,7 @@
                       "Entity": "Dim_RateCode"
                     }
                   },
-                  "Property": "Loại giá"
+                  "Property": "RateCode_Name"
                 }
               }
             ],
@@ -129,12 +130,13 @@
           },
           {
             "queryRefs": [
-              "Dim_TripProfile.Dải quãng đường"
+              "Dim_TripProfile.Distance_Band"
             ],
             "isCollapsed": true,
             "isPinned": true
           }
-        ]
+        ],
+        "root": {}
       }
     ],
     "objects": {
@@ -161,10 +163,10 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "_Chỉ số"
+                              "Entity": "_Measures"
                             }
                           },
-                          "Property": "% trong loại giá"
+                          "Property": "% within RateCode"
                         }
                       },
                       "FillRule": {
@@ -228,7 +230,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Số chuyến"
+            "metadata": "_Measures.Trip Count"
           }
         }
       ],
@@ -305,7 +307,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Số chuyến"
+            "metadata": "_Measures.Trip Count"
           }
         },
         {
@@ -329,7 +331,7 @@
                           "Entity": "Dim_TripProfile"
                         }
                       },
-                      "Property": "Dải quãng đường"
+                      "Property": "Distance_Band"
                     }
                   }
                 ]
@@ -348,7 +350,7 @@
             }
           },
           "selector": {
-            "metadata": "Dim_RateCode.Loại giá"
+            "metadata": "Dim_RateCode.RateCode_Name"
           }
         }
       ],
@@ -393,7 +395,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến: loại giá → dải quãng đường × nhóm khách'"
+                  "Value": "'Trips: rate code → distance band × passenger group'"
                 }
               }
             }
@@ -413,7 +415,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nền = tỷ trọng trong loại giá · bấm + ở loại giá để xem dải quãng đường'"
+                  "Value": "'Background = share within rate code · click + on a rate code to see distance bands'"
                 }
               }
             }
@@ -426,7 +428,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến: loại giá → dải quãng đường × nhóm khách Nền = tỷ trọng trong loại giá · bấm + ở loại giá để xem dải quãng đường'"
+                  "Value": "'Trips: rate code → distance band × passenger group Background = share within rate code · click + on a rate code to see distance bands'"
                 }
               }
             }

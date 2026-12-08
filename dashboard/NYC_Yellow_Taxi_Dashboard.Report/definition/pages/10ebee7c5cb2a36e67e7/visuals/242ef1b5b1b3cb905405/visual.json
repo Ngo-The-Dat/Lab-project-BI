@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Tăng trưởng doanh thu và số chuyến",
+                    "value": "Revenue and trip growth",
                     "textStyle": {
                       "fontSize": "16pt",
                       "color": "#252423",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "So với tháng trước (MoM) và cùng kỳ năm trước (YoY)",
+                    "value": "Month over month (MoM) and same month last year (YoY)",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#595959"
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tăng trưởng doanh thu và số chuyến'"
+                  "Value": "'Revenue and trip growth'"
                 }
               }
             }

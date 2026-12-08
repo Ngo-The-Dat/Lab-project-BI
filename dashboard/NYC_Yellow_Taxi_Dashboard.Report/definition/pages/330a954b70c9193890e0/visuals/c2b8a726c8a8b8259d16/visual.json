@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ% DT mỗi chuyến hai kỳ"
+                  "Property": "Revenue per Trip Δ% (2 periods)"
                 }
               },
-              "queryRef": "_Chỉ số.Δ% DT mỗi chuyến hai kỳ",
-              "nativeQueryRef": "Δ% DT mỗi chuyến hai kỳ"
+              "queryRef": "_Measures.Revenue per Trip Δ% (2 periods)",
+              "nativeQueryRef": "Revenue per Trip Δ% (2 periods)"
             }
           ]
         }
@@ -44,10 +44,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ% DT mỗi chuyến hai kỳ"
+                      "Property": "Color Revenue per Trip Δ% 2 periods"
                     }
                   }
                 }
@@ -91,7 +91,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Δ% doanh thu mỗi chuyến'"
+                  "Value": "'Revenue per Trip Δ%'"
                 }
               }
             }
@@ -111,7 +111,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Thay đổi giá trị một chuyến'"
+                  "Value": "'Value per trip change'"
                 }
               }
             }
@@ -124,7 +124,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Δ% doanh thu mỗi chuyến'"
+                  "Value": "'Revenue per Trip Δ%'"
                 }
               }
             }

@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Tiêu đề zone"
+                  "Property": "Zone Title"
                 }
               },
-              "queryRef": "_Chỉ số.Tiêu đề zone",
-              "nativeQueryRef": "Tiêu đề zone"
+              "queryRef": "_Measures.Zone Title",
+              "nativeQueryRef": "Zone Title"
             }
           ]
         }
@@ -105,7 +105,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tên zone đang xem chi tiết'"
+                  "Value": "'Drillthrough Zone'"
                 }
               }
             }

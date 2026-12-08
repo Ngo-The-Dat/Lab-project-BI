@@ -23,11 +23,12 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Tháng"
+                  "Property": "Month_Name"
                 }
               },
-              "queryRef": "Dim_Date.Tháng",
-              "nativeQueryRef": "Tháng"
+              "queryRef": "Dim_Date.Month_Name",
+              "nativeQueryRef": "Month_Name",
+              "active": true
             }
           ]
         },
@@ -38,28 +39,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt đón"
+                  "Property": "Pickups"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt đón",
-              "nativeQueryRef": "Lượt đón"
+              "queryRef": "_Measures.Pickups",
+              "nativeQueryRef": "Pickups"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt trả"
+                  "Property": "Dropoffs"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt trả",
-              "nativeQueryRef": "Lượt trả"
+              "queryRef": "_Measures.Dropoffs",
+              "nativeQueryRef": "Dropoffs"
             }
           ]
         }
@@ -156,7 +157,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt đón"
+            "metadata": "_Measures.Pickups"
           }
         },
         {
@@ -174,7 +175,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt trả"
+            "metadata": "_Measures.Dropoffs"
           }
         }
       ],
@@ -201,7 +202,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt trả"
+            "metadata": "_Measures.Dropoffs"
           }
         }
       ]
@@ -220,7 +221,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón và lượt trả theo tháng trong năm'"
+                  "Value": "'Pickups and dropoffs by month of year'"
                 }
               }
             }
@@ -240,7 +241,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cộng các năm đang chọn · chọn Năm ở thanh lọc để xem riêng'"
+                  "Value": "'Sum of selected years · pick a Year in the filter bar to see one year'"
                 }
               }
             }
@@ -253,7 +254,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón và lượt trả theo tháng trong năm Cộng các năm đang chọn · chọn Năm ở thanh lọc để xem riêng'"
+                  "Value": "'Pickups and dropoffs by month of year Sum of selected years · pick a Year in the filter bar to see one year'"
                 }
               }
             }

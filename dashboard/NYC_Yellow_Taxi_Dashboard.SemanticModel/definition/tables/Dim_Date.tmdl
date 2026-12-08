@@ -1,54 +1,68 @@
-/// Chiều ngày (đóng vai ngày đón / ngày trả tuỳ cuboid). Đã bỏ dòng -1 để đánh dấu Date table.
+/// Date dimension (pickup or dropoff date, depending on the cuboid). Row -1 removed so it can be marked as Date table.
 table Dim_Date
+	lineageTag: 51c50499-ab30-4673-890e-0a1727a485c1
 	dataCategory: Time
 
 	column Date_Key
 		dataType: int64
 		isHidden
+		lineageTag: 019bed53-3e5e-4870-8ec5-917d961c693f
 		summarizeBy: none
 		sourceColumn: Date_Key
 
-	column 'Ngày'
+	column Full_Date
 		dataType: dateTime
 		isKey
 		formatString: dd/MM/yyyy
+		lineageTag: a2cdaf72-08d4-468f-8b94-41eb6e2ec33b
 		summarizeBy: none
 		sourceColumn: Full_Date
 
 	column Day_Of_Month
 		dataType: int64
 		isHidden
+		lineageTag: a2125808-b8f7-426c-8c72-e3cf0127e6f0
 		summarizeBy: none
 		sourceColumn: Day_Of_Month
 
 	column Day_Of_Week_Num
 		dataType: int64
 		isHidden
+		lineageTag: f3cfe9f1-6a02-436c-8282-d6d9eaf04657
 		summarizeBy: none
 		sourceColumn: Day_Of_Week_Num
 
 	column Day_Of_Week_Name
 		dataType: string
-		isHidden
+		lineageTag: ff512bd1-d3bf-4362-b05b-96994b950658
 		summarizeBy: none
 		sourceColumn: Day_Of_Week_Name
 		sortByColumn: Day_Of_Week_Num
 
 	column Is_Weekend
 		dataType: string
-		isHidden
+		lineageTag: e4bc3041-ba76-424d-a28d-3e4eb532f5f4
 		summarizeBy: none
 		sourceColumn: Is_Weekend
+		sortByColumn: Is_Weekend_Sort
+
+	column Is_Weekend_Sort
+		dataType: int64
+		isHidden
+		lineageTag: dac5a422-fda6-4d04-be98-bf9c1168c7c8
+		summarizeBy: none
+		sourceColumn: Is_Weekend_Sort
 
 	column Month_Num
 		dataType: int64
 		isHidden
+		lineageTag: 31972497-2c8d-4481-9aca-497e7185fe92
 		summarizeBy: none
 		sourceColumn: Month_Num
 
 	column Month_Name
 		dataType: string
-		isHidden
+		lineageTag: 432b2b6f-eabf-4264-a108-bf346154b602
 		summarizeBy: none
 		sourceColumn: Month_Name
 		sortByColumn: Month_Num
@@ -56,108 +70,95 @@ table Dim_Date
 	column Quarter_Num
 		dataType: int64
 		isHidden
+		lineageTag: 3cd317f5-175d-4e3c-83a9-bb907f7288a7
 		summarizeBy: none
 		sourceColumn: Quarter_Num
 
 	column Quarter_Name
 		dataType: string
-		isHidden
+		lineageTag: 63cf3bbb-7d9c-4f9d-a43c-0e6f1e1728c3
 		summarizeBy: none
 		sourceColumn: Quarter_Name
 		sortByColumn: Quarter_Num
 
-	column 'Năm'
+	column Year
 		dataType: int64
 		formatString: 0
+		lineageTag: c15db53c-b008-409e-a3dc-f9c3666f9cca
 		summarizeBy: none
 		sourceColumn: Year
 
-	column 'Tháng'
+	/// Year-month label yyyy-MM (dashboard helper).
+	column Year_Month
 		dataType: string
+		lineageTag: c9f5ca0c-27b3-4d1c-930b-bf38cb53af17
 		summarizeBy: none
-		sourceColumn: Tháng
-		sortByColumn: Month_Num
-
-	column 'Quý'
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Quý
-		sortByColumn: Quarter_Num
-
-	column 'Thứ'
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Thứ
-		sortByColumn: Day_Of_Week_Num
-
-	column 'Loại ngày'
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Loại ngày
-		sortByColumn: Loai_Ngay_Sort
-
-	column Loai_Ngay_Sort
-		dataType: int64
-		isHidden
-		summarizeBy: none
-		sourceColumn: Loai_Ngay_Sort
-
-	column 'Năm-Tháng'
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Năm-Tháng
+		sourceColumn: Year_Month
 		sortByColumn: YearMonth
 
 	column YearMonth
 		dataType: int64
 		isHidden
+		lineageTag: 4e87f337-0461-409b-a9b6-3e555d116aa5
 		summarizeBy: none
 		sourceColumn: YearMonth
 
 	column Month_Start_Key
 		dataType: int64
 		isHidden
+		lineageTag: 713bc26d-96b0-4404-9354-98b3d6a983c4
 		summarizeBy: none
 		sourceColumn: Month_Start_Key
 
-	column 'Đầu tháng' = DATE ( 'Dim_Date'[Năm], 'Dim_Date'[Month_Num], 1 )
+	column Month_Start = DATE ( 'Dim_Date'[Year], 'Dim_Date'[Month_Num], 1 )
 		dataType: dateTime
 		isHidden
 		formatString: MM/yyyy
+		lineageTag: 7b569d57-3662-4ded-936c-b338098caae1
 		summarizeBy: none
 
-	hierarchy 'Phân cấp lịch'
+	hierarchy Calendar
+		lineageTag: 2e23f5a4-4a05-4953-9cb1-b39586655587
 
-		level 'Năm'
-			column: 'Năm'
+		level Year
+			lineageTag: d9d5ac10-b0ab-42a4-afc2-1e29e9384457
+			column: Year
 
-		level 'Quý'
-			column: 'Quý'
+		level Quarter_Name
+			lineageTag: c10d4c1f-ace9-467b-8119-fde6824c2513
+			column: Quarter_Name
 
-		level 'Tháng'
-			column: 'Tháng'
+		level Month_Name
+			lineageTag: 1f623977-aa98-4fd9-b1e7-f5371c7da8cb
+			column: Month_Name
 
-		level 'Ngày'
-			column: 'Ngày'
+		level Full_Date
+			lineageTag: 6705fdfe-d3e4-408d-949d-40fb3c98c9c8
+			column: Full_Date
 
-	hierarchy 'Phân cấp tuần'
+	hierarchy Week
+		lineageTag: 9ebd490d-5653-4cc4-8308-fe391722a2be
 
-		level 'Năm'
-			column: 'Năm'
+		level Year
+			lineageTag: a48e917e-8d33-49cb-9603-96f21778e7e6
+			column: Year
 
-		level 'Loại ngày'
-			column: 'Loại ngày'
+		level Is_Weekend
+			lineageTag: 0ff3c091-4566-48a8-bf84-a772599eaaea
+			column: Is_Weekend
 
-		level 'Thứ'
-			column: 'Thứ'
+		level Day_Of_Week_Name
+			lineageTag: 2234e273-e693-40d3-a060-3d6e1d0e8d03
+			column: Day_Of_Week_Name
 
 	partition Dim_Date = m
 		mode: import
 		source =
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Date.parquet")),
-				    Typed = Table.TransformColumnTypes(Source, {{"Date_Key", Int64.Type}, {"Full_Date", type date}, {"Day_Of_Month", Int64.Type}, {"Day_Of_Week_Num", Int64.Type}, {"Day_Of_Week_Name", type text}, {"Is_Weekend", type text}, {"Month_Num", Int64.Type}, {"Month_Name", type text}, {"Quarter_Num", Int64.Type}, {"Quarter_Name", type text}, {"Year", Int64.Type}, {"Tháng", type text}, {"Quý", type text}, {"Thứ", type text}, {"Loại ngày", type text}, {"Loai_Ngay_Sort", Int64.Type}, {"Năm-Tháng", type text}, {"YearMonth", Int64.Type}, {"Month_Start_Key", Int64.Type}})
+				    Typed = Table.TransformColumnTypes(Source, {{"Date_Key", Int64.Type}, {"Full_Date", type date}, {"Day_Of_Month", Int64.Type}, {"Day_Of_Week_Num", Int64.Type}, {"Day_Of_Week_Name", type text}, {"Is_Weekend", type text}, {"Is_Weekend_Sort", Int64.Type}, {"Month_Num", Int64.Type}, {"Month_Name", type text}, {"Quarter_Num", Int64.Type}, {"Quarter_Name", type text}, {"Year", Int64.Type}, {"Year_Month", type text}, {"YearMonth", Int64.Type}, {"Month_Start_Key", Int64.Type}})
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

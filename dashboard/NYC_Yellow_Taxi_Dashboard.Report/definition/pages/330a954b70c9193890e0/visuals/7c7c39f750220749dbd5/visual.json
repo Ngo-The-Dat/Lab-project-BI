@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Cầu doanh thu"
+                      "Entity": "Revenue Bridge"
                     }
                   },
-                  "Property": "Bước"
+                  "Property": "Bridge_Step"
                 }
               },
-              "queryRef": "Cầu doanh thu.Bước",
-              "nativeQueryRef": "Bước"
+              "queryRef": "Revenue Bridge.Bridge_Step",
+              "nativeQueryRef": "Bridge_Step",
+              "active": true
             }
           ]
         },
@@ -38,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cầu doanh thu"
+                  "Property": "Revenue Bridge"
                 }
               },
-              "queryRef": "_Chỉ số.Cầu doanh thu",
-              "nativeQueryRef": "Cầu doanh thu"
+              "queryRef": "_Measures.Revenue Bridge",
+              "nativeQueryRef": "Revenue Bridge"
             }
           ]
         }
@@ -57,16 +58,15 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Cầu doanh thu"
+                    "Entity": "Revenue Bridge"
                   }
                 },
-                "Property": "Bước"
+                "Property": "Bridge_Step"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -241,10 +241,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Kết luận hai kỳ"
+                  "Property": "Two-Period Summary"
                 }
               }
             }
@@ -264,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Các hiệu ứng cộng lại = chênh lệch doanh thu (cột Total) · xanh tăng, đỏ giảm'"
+                  "Value": "'Effects add up to the revenue difference (Total bar) · blue up, red down'"
                 }
               }
             }
@@ -277,7 +277,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Waterfall cầu doanh thu theo hiệu ứng số chuyến, cơ cấu, giá mỗi chuyến'"
+                  "Value": "'Revenue bridge waterfall: trip volume, mix, price per trip'"
                 }
               }
             }
@@ -295,10 +295,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Cầu doanh thu"
+                "Entity": "Revenue Bridge"
               }
             },
-            "Property": "Bước"
+            "Property": "Bridge_Step"
           }
         },
         "type": "Categorical",
@@ -307,7 +307,7 @@
           "From": [
             {
               "Name": "x",
-              "Entity": "Cầu doanh thu",
+              "Entity": "Revenue Bridge",
               "Type": 0
             }
           ],
@@ -323,7 +323,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Bước"
+                        "Property": "Bridge_Step"
                       }
                     }
                   ],
@@ -331,28 +331,28 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Hiệu ứng số chuyến'"
+                          "Value": "'Trip volume effect'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Hiệu ứng cơ cấu chuyến'"
+                          "Value": "'Trip mix effect'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Hiệu ứng giá mỗi chuyến'"
+                          "Value": "'Price per trip effect'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Chuyến bất thường (âm/outlier)'"
+                          "Value": "'Abnormal trips (negative/outlier)'"
                         }
                       }
                     ]

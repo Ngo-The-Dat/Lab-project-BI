@@ -1,0 +1,45 @@
+/// Field parameter: Time page heatmap shows average pickups or dropoffs per day.
+table 'Pickup or Dropoff'
+	lineageTag: 8e525b37-c61f-4d03-8188-fb01dfb09f32
+
+	column 'Pickup or Dropoff'
+		dataType: string
+		lineageTag: 8cf0a3ad-628c-4602-9edc-c51cef373115
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Pickup or Dropoff Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Pickup or Dropoff Fields'
+
+	column 'Pickup or Dropoff Fields'
+		dataType: string
+		isHidden
+		lineageTag: 1eac9d74-23bc-4866-8e5d-e234041772c6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Pickup or Dropoff Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Pickup or Dropoff Order'
+		dataType: int64
+		isHidden
+		lineageTag: c39fac71-3807-4593-8c16-570627cbc7ee
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Pickup or Dropoff' = calculated
+		mode: import
+		source =
+				{
+				    ( "Pickups", NAMEOF ( '_Measures'[Avg Pickups per Day] ), 0 ),
+				    ( "Dropoffs", NAMEOF ( '_Measures'[Avg Dropoffs per Day] ), 1 )
+				}
+
+	annotation PBI_Id = a1589a3ed9085934b098aad758c8bb19
+

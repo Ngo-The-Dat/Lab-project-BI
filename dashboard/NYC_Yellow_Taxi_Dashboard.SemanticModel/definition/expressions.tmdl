@@ -1,3 +1,5 @@
 expression DataFolder = "D:\DuLieu\Desktop\BI\Lab Project\Lab-project-BI\warehouse\olap\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 90b13c4b-78be-41da-af6c-862f925e2081
+
 	annotation PBI_ResultType = Text
 

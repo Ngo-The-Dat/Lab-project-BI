@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Thời gian đón và trả khách",
+                    "value": "Pickup and dropoff timing",
                     "textStyle": {
                       "fontSize": "16pt",
                       "color": "#252423",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Đón theo ngày/giờ đón, trả theo ngày/giờ trả (role-playing dimension)",
+                    "value": "Pickups by pickup date/hour, dropoffs by dropoff date/hour (role-playing dimension)",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#595959"
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Thời gian đón và trả khách'"
+                  "Value": "'Pickup and dropoff timing'"
                 }
               }
             }

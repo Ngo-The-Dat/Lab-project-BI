@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt trả"
+                  "Property": "Dropoffs"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt trả",
-              "nativeQueryRef": "Lượt trả"
+              "queryRef": "_Measures.Dropoffs",
+              "nativeQueryRef": "Dropoffs"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt trả'"
+                  "Value": "'Dropoffs'"
                 }
               }
             }
@@ -119,7 +119,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt trả'"
+                  "Value": "'Dropoffs'"
                 }
               }
             }

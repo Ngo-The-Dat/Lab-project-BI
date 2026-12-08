@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Thanh toán và hồ sơ chuyến",
+                    "value": "Payment and trip profile",
                     "textStyle": {
                       "fontSize": "16pt",
                       "color": "#252423",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Thanh toán × quận × tháng; khách × loại giá × quãng đường",
+                    "value": "Payment × borough × month; passengers × rate code × distance",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#595959"
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Thanh toán và hồ sơ chuyến'"
+                  "Value": "'Payment and trip profile'"
                 }
               }
             }

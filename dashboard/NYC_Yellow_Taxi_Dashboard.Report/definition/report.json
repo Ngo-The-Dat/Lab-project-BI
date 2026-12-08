@@ -31,7 +31,7 @@
                 "Entity": "Dim_Date"
               }
             },
-            "Property": "Năm"
+            "Property": "Year"
           }
         },
         "type": "Categorical",
@@ -56,7 +56,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Năm"
+                        "Property": "Year"
                       }
                     }
                   ],

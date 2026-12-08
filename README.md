@@ -184,17 +184,15 @@ Có vấn đề về dữ liệu thì báo người phụ trách ETL, kèm tên 
 
 ## Dashboard Power BI
 
-Dashboard nằm trong `dashboard/`. Hướng dẫn đầy đủ ở [dashboard/README.md](dashboard/README.md), thiết kế ở [dashboard/THIET_KE_DASHBOARD.md](dashboard/THIET_KE_DASHBOARD.md).
+Dashboard nằm trong `dashboard/` (dạng PBIP, không chứa dữ liệu). Muốn xem ngay: tải `NYC_Yellow_Taxi_Dashboard.pbix` ở mục **Releases** và mở bằng Power BI Desktop. Hướng dẫn đầy đủ ở [dashboard/README.md](dashboard/README.md), thiết kế ở [dashboard/THIET_KE_DASHBOARD.md](dashboard/THIET_KE_DASHBOARD.md).
 
-Build lại từ đầu (chạy ở thư mục gốc repo, cần Python 3.11 + `duckdb`, Power BI Desktop):
+Dựng lại dữ liệu từ đầu (chạy ở thư mục gốc repo, cần Python 3.11 + `duckdb`, Power BI Desktop):
 
 ```bash
 python dashboard/olap/rebuild_dds.py                                          # DDS -> warehouse/dds_local (~10 phút)
 python dashboard/olap/build_olap.py --dds warehouse/dds_local --out warehouse/olap   # 4 cuboid (~1-2 phút)
-python dashboard/tools/gen_model.py --data-folder warehouse/olap              # semantic model (TMDL)
-python dashboard/tools/gen_report.py                                          # report (PBIR)
 ```
 
-Sau đó mở `dashboard/NYC_Yellow_Taxi_Dashboard.pbip` bằng Power BI Desktop, bấm Refresh, rồi File → Save as → *Power BI file (\*.pbix)* để có file nộp. Nếu đã có `warehouse/dds_export/` từ pipeline `validate_export` thì bỏ bước đầu và dùng `--dds warehouse/dds_export`.
+Sau đó mở `dashboard/NYC_Yellow_Taxi_Dashboard.pbip` bằng Power BI Desktop, sửa tham số `DataFolder` (Transform data → Edit parameters) thành đường dẫn `warehouse\olap\` trên máy, bấm Refresh, rồi File → Save as → *Power BI file (\*.pbix)* để có file nộp. Nếu đã có `warehouse/dds_export/` từ pipeline `validate_export` thì bỏ bước đầu và dùng `--dds warehouse/dds_export`.
 
-File `.pbix` (~183 MB) không được commit vì vượt giới hạn 100 MB/file của GitHub.
+File `.pbix` (~183 MB) không được commit vì vượt giới hạn 100 MB/file của GitHub; bản xuất sẵn nằm ở Releases.

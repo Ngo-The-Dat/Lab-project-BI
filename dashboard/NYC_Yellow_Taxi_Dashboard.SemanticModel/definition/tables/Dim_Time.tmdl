@@ -1,21 +1,25 @@
-/// Chiều giờ 0–23 (giờ đón / giờ trả tuỳ cuboid).
+/// Hour dimension 0-23 (pickup or dropoff hour, depending on the cuboid).
 table Dim_Time
+	lineageTag: f0809727-cc2e-4ac9-b218-da845f518526
 
 	column Time_Key
 		dataType: int64
 		isHidden
+		lineageTag: 48f60867-b951-475a-9db0-1ce6a66e45be
 		summarizeBy: none
 		sourceColumn: Time_Key
 
 	column Hour_24
 		dataType: int64
-		isHidden
+		formatString: 0
+		lineageTag: 84fc5b99-6b0e-4896-9924-57d10a651fc0
 		summarizeBy: none
 		sourceColumn: Hour_24
 
+	/// Morning 6-11, Afternoon 12-17, Evening 18-21, Night 22-5 (DDS).
 	column Time_Of_Day_Bucket
 		dataType: string
-		isHidden
+		lineageTag: d909ad46-879d-4fd6-9756-ac8be201f6bf
 		summarizeBy: none
 		sourceColumn: Time_Of_Day_Bucket
 		sortByColumn: Time_Of_Day_Sort
@@ -23,36 +27,29 @@ table Dim_Time
 	column Time_Of_Day_Sort
 		dataType: int64
 		isHidden
+		lineageTag: b1451eac-346f-4de5-82d9-3b8c766ab9d5
 		summarizeBy: none
 		sourceColumn: Time_Of_Day_Sort
 
-	column 'Buổi'
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Buổi
-		sortByColumn: Time_Of_Day_Sort
+	hierarchy 'Day Part'
+		lineageTag: 10aeb993-1792-48a3-b1e5-ee45b90fa979
 
-	column 'Giờ'
-		dataType: string
-		summarizeBy: none
-		sourceColumn: Giờ
-		sortByColumn: Hour_24
+		level Time_Of_Day_Bucket
+			lineageTag: 7ff0ffa1-1fdc-40eb-9fe0-904d7dd71be3
+			column: Time_Of_Day_Bucket
 
-	hierarchy 'Phân cấp khung giờ'
-
-		level 'Buổi'
-			column: 'Buổi'
-
-		level 'Giờ'
-			column: 'Giờ'
+		level Hour_24
+			lineageTag: 7577dac4-e86e-4019-81bb-4bd49beb5aeb
+			column: Hour_24
 
 	partition Dim_Time = m
 		mode: import
 		source =
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Time.parquet")),
-				    Typed = Table.TransformColumnTypes(Source, {{"Time_Key", Int64.Type}, {"Hour_24", Int64.Type}, {"Time_Of_Day_Bucket", type text}, {"Time_Of_Day_Sort", Int64.Type}, {"Buổi", type text}, {"Giờ", type text}})
+				    Typed = Table.TransformColumnTypes(Source, {{"Time_Key", Int64.Type}, {"Hour_24", Int64.Type}, {"Time_Of_Day_Bucket", type text}, {"Time_Of_Day_Sort", Int64.Type}})
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

@@ -23,11 +23,12 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Tháng"
+                  "Property": "Month_Name"
                 }
               },
-              "queryRef": "Dim_Date.Tháng",
-              "nativeQueryRef": "Tháng"
+              "queryRef": "Dim_Date.Month_Name",
+              "nativeQueryRef": "Month_Name",
+              "active": true
             }
           ]
         },
@@ -38,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ% Doanh thu YoY"
+                  "Property": "Total Revenue YoY %"
                 }
               },
-              "queryRef": "_Chỉ số.Δ% Doanh thu YoY",
-              "nativeQueryRef": "Δ% Doanh thu YoY"
+              "queryRef": "_Measures.Total Revenue YoY %",
+              "nativeQueryRef": "Total Revenue YoY %"
             }
           ]
         }
@@ -136,10 +137,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ% DT YoY"
+                      "Property": "Color Revenue YoY %"
                     }
                   }
                 }
@@ -172,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Δ% doanh thu so với cùng kỳ năm trước (YoY)'"
+                  "Value": "'Revenue Δ% vs same month last year (YoY)'"
                 }
               }
             }
@@ -192,7 +193,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Các tháng 2025 so với 2024'"
+                  "Value": "'2025 months vs 2024'"
                 }
               }
             }
@@ -205,7 +206,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Δ% doanh thu so với cùng kỳ năm trước (YoY) Các tháng 2025 so với 2024'"
+                  "Value": "'Revenue Δ% vs same month last year (YoY) 2025 months vs 2024'"
                 }
               }
             }
@@ -226,7 +227,7 @@
                 "Entity": "Dim_Date"
               }
             },
-            "Property": "Năm"
+            "Property": "Year"
           }
         },
         "type": "Categorical",
@@ -251,7 +252,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Năm"
+                        "Property": "Year"
                       }
                     }
                   ],

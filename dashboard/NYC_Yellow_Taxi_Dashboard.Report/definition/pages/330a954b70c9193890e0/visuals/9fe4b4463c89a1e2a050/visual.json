@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ% chuyến hai kỳ"
+                  "Property": "Trips Δ% (2 periods)"
                 }
               },
-              "queryRef": "_Chỉ số.Δ% chuyến hai kỳ",
-              "nativeQueryRef": "Δ% chuyến hai kỳ"
+              "queryRef": "_Measures.Trips Δ% (2 periods)",
+              "nativeQueryRef": "Trips Δ% (2 periods)"
             }
           ]
         }
@@ -44,10 +44,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ% chuyến hai kỳ"
+                      "Property": "Color Trips Δ% 2 periods"
                     }
                   }
                 }
@@ -91,7 +91,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Δ% số chuyến'"
+                  "Value": "'Trips Δ%'"
                 }
               }
             }
@@ -111,7 +111,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Thay đổi khối lượng'"
+                  "Value": "'Volume change'"
                 }
               }
             }
@@ -124,7 +124,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Δ% số chuyến'"
+                  "Value": "'Trips Δ%'"
                 }
               }
             }

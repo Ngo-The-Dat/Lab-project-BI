@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Kỳ so sánh"
+                      "Entity": "Compare_Period"
                     }
                   },
-                  "Property": "Kỳ so sánh"
+                  "Property": "Compare_Period"
                 }
               },
-              "queryRef": "Kỳ so sánh.Kỳ so sánh",
-              "nativeQueryRef": "Kỳ so sánh",
-              "displayName": "Kỳ so sánh",
+              "queryRef": "Compare_Period.Compare_Period",
+              "nativeQueryRef": "Compare_Period",
+              "displayName": "Compare_Period",
               "active": true
             }
           ]
@@ -133,7 +133,7 @@
                 "From": [
                   {
                     "Name": "x",
-                    "Entity": "Kỳ so sánh",
+                    "Entity": "Compare_Period",
                     "Type": 0
                   }
                 ],
@@ -149,7 +149,7 @@
                                   "Source": "x"
                                 }
                               },
-                              "Property": "Kỳ so sánh"
+                              "Property": "Compare_Period"
                             }
                           }
                         ],
@@ -205,7 +205,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Kỳ so sánh'"
+                  "Value": "'Filter Compare_Period'"
                 }
               }
             }

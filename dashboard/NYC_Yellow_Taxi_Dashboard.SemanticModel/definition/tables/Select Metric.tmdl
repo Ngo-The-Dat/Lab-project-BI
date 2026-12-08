@@ -1,0 +1,48 @@
+/// Field parameter: switches the metric of the hourly trend chart.
+table 'Select Metric'
+	lineageTag: e105763e-f75b-40b1-b93a-841db20a543f
+
+	column 'Select Metric'
+		dataType: string
+		lineageTag: 9e23481e-d4fe-4acf-bb6a-10b1487dc770
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Select Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Select Metric Fields'
+
+	column 'Select Metric Fields'
+		dataType: string
+		isHidden
+		lineageTag: d41b6f78-cd5c-4768-a3c9-1d30e3501f56
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Select Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Select Metric Order'
+		dataType: int64
+		isHidden
+		lineageTag: eba5d229-a2b8-4b23-90f2-3361ba59e017
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Select Metric' = calculated
+		mode: import
+		source =
+				{
+				    ( "Share of Day", NAMEOF ( '_Measures'[% of Day's Trips] ), 0 ),
+				    ( "Pickups", NAMEOF ( '_Measures'[Pickups] ), 1 ),
+				    ( "Total Revenue", NAMEOF ( '_Measures'[Total Revenue] ), 2 ),
+				    ( "Revenue per Trip", NAMEOF ( '_Measures'[Revenue per Trip] ), 3 ),
+				    ( "Avg Speed (mph)", NAMEOF ( '_Measures'[Avg Speed (mph)] ), 4 )
+				}
+
+	annotation PBI_Id = 56ec948c94e55543908fec74e5c2425b
+

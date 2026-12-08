@@ -23,12 +23,12 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Ngày"
+                  "Property": "Full_Date"
                 }
               },
-              "queryRef": "Dim_Date.Ngày",
-              "nativeQueryRef": "Ngày",
-              "displayName": "Ngày",
+              "queryRef": "Dim_Date.Full_Date",
+              "nativeQueryRef": "Full_Date",
+              "displayName": "Full_Date",
               "active": true
             }
           ]
@@ -138,7 +138,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Ngày'"
+                  "Value": "'Filter Full_Date'"
                 }
               }
             }

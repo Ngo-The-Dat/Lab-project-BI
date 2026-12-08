@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Tuyen"
+                      "Entity": "Dim_Route"
                     }
                   },
-                  "Property": "Tuyến"
+                  "Property": "Route"
                 }
               },
-              "queryRef": "Dim_Tuyen.Tuyến",
-              "nativeQueryRef": "Tuyến"
+              "queryRef": "Dim_Route.Route",
+              "nativeQueryRef": "Route",
+              "active": true
             }
           ]
         },
@@ -38,32 +39,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Tuyen"
+                      "Entity": "Dim_Route"
                     }
                   },
-                  "Property": "Loại tuyến"
+                  "Property": "Route_Type"
                 }
               },
-              "queryRef": "Dim_Tuyen.Loại tuyến",
-              "nativeQueryRef": "Loại tuyến"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Chỉ số"
-                    }
-                  },
-                  "Property": "Số chuyến"
-                }
-              },
-              "queryRef": "_Chỉ số.Số chuyến",
-              "nativeQueryRef": "Số chuyến"
+              "queryRef": "Dim_Route.Route_Type",
+              "nativeQueryRef": "Route_Type"
             }
           ]
         },
@@ -74,42 +57,60 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "DT mỗi chuyến"
+                  "Property": "Revenue per Trip"
                 }
               },
-              "queryRef": "_Chỉ số.DT mỗi chuyến",
-              "nativeQueryRef": "DT mỗi chuyến"
+              "queryRef": "_Measures.Revenue per Trip",
+              "nativeQueryRef": "Revenue per Trip"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Quãng đường TB"
+                  "Property": "Avg Distance (mi)"
                 }
               },
-              "queryRef": "_Chỉ số.Quãng đường TB",
-              "nativeQueryRef": "Quãng đường TB"
+              "queryRef": "_Measures.Avg Distance (mi)",
+              "nativeQueryRef": "Avg Distance (mi)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Trip Count"
+                }
+              },
+              "queryRef": "_Measures.Trip Count",
+              "nativeQueryRef": "Trip Count"
             }
           ]
         }
@@ -121,16 +122,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Số chuyến"
+                "Property": "Trip Count"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -257,7 +257,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 tuyến đông nhất (zone đón → zone trả)'"
+                  "Value": "'Top 10 busiest routes (pickup zone → dropoff zone)'"
                 }
               }
             }
@@ -277,7 +277,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Màu = loại tuyến · cuboid theo tháng: bộ lọc ngày và giờ không áp dụng'"
+                  "Value": "'Colour = route type · monthly cuboid: date and hour filters do not apply'"
                 }
               }
             }
@@ -290,7 +290,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 tuyến đông nhất (zone đón → zone trả) Màu = loại tuyến · cuboid theo tháng: bộ lọc ngày và giờ không áp dụng'"
+                  "Value": "'Top 10 busiest routes (pickup zone → dropoff zone) Colour = route type · monthly cuboid: date and hour filters do not apply'"
                 }
               }
             }
@@ -308,10 +308,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Dim_Tuyen"
+                "Entity": "Dim_Route"
               }
             },
-            "Property": "Tuyến"
+            "Property": "Route"
           }
         },
         "type": "TopN",
@@ -327,12 +327,12 @@
                     "From": [
                       {
                         "Name": "x",
-                        "Entity": "Dim_Tuyen",
+                        "Entity": "Dim_Route",
                         "Type": 0
                       },
                       {
                         "Name": "m",
-                        "Entity": "_Chỉ số",
+                        "Entity": "_Measures",
                         "Type": 0
                       }
                     ],
@@ -344,7 +344,7 @@
                               "Source": "x"
                             }
                           },
-                          "Property": "Tuyến"
+                          "Property": "Route"
                         },
                         "Name": "field"
                       }
@@ -359,7 +359,7 @@
                                 "Source": "m"
                               }
                             },
-                            "Property": "Số chuyến"
+                            "Property": "Trip Count"
                           }
                         }
                       }
@@ -372,7 +372,7 @@
             },
             {
               "Name": "x",
-              "Entity": "Dim_Tuyen",
+              "Entity": "Dim_Route",
               "Type": 0
             }
           ],
@@ -388,7 +388,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Tuyến"
+                        "Property": "Route"
                       }
                     }
                   ],

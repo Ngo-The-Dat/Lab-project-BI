@@ -1,0 +1,54 @@
+/// Field parameter: switches the analysis dimension (pivot).
+table 'Analyze By'
+	lineageTag: dc22a413-a203-4d75-bf1a-6e90ca3501ee
+
+	column 'Analyze By'
+		dataType: string
+		lineageTag: ea0479e0-ea56-4c3d-ab4c-ff5f299bf4c8
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Analyze By Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Analyze By Fields'
+
+	column 'Analyze By Fields'
+		dataType: string
+		isHidden
+		lineageTag: 6ff81f9f-bb37-482e-a2fa-229e670ecf7f
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Analyze By Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+	column 'Analyze By Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87433b1c-497a-4a7a-83ad-50b69a5d0215
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+	partition 'Analyze By' = calculated
+		mode: import
+		source =
+				{
+				    ("Borough_Name", NAMEOF('Dim_Location'[Borough_Name]), 0),
+				    ("Zone_Name", NAMEOF('Dim_Location'[Zone_Name]), 1),
+				    ("Service_Zone", NAMEOF('Dim_Location'[Service_Zone]), 2),
+				    ("Vendor_Name", NAMEOF('Dim_Vendor'[Vendor_Name]), 3),
+				    ("Vendor_Group", NAMEOF('Dim_Vendor'[Vendor_Group]), 4),
+				    ("Payment_Type_Name", NAMEOF('Dim_PaymentType'[Payment_Type_Name]), 5),
+				    ("Payment_Group", NAMEOF('Dim_PaymentType'[Payment_Group]), 6),
+				    ("RateCode_Name", NAMEOF('Dim_RateCode'[RateCode_Name]), 7),
+				    ("Distance_Band", NAMEOF('Dim_TripProfile'[Distance_Band]), 8),
+				    ("Passenger_Group", NAMEOF('Dim_TripProfile'[Passenger_Group]), 9)
+				}
+
+	annotation PBI_Id = feb57fc8d4ad57c79fba3bd93faeb6df
+

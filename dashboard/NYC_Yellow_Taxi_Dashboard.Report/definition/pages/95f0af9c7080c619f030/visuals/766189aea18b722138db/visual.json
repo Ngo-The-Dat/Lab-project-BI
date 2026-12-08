@@ -20,16 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Chọn chỉ số"
+                      "Entity": "Select Metric"
                     }
                   },
-                  "Property": "Chọn chỉ số"
+                  "Property": "Select Metric"
                 }
               },
-              "queryRef": "Chọn chỉ số.Chọn chỉ số",
-              "nativeQueryRef": "Chọn chỉ số",
-              "displayName": "Chỉ số",
-              "active": true
+              "queryRef": "Select Metric.Select Metric",
+              "nativeQueryRef": "Select Metric",
+              "active": true,
+              "displayName": "Metric"
             }
           ]
         }
@@ -133,7 +133,7 @@
                 "From": [
                   {
                     "Name": "x",
-                    "Entity": "Chọn chỉ số",
+                    "Entity": "Select Metric",
                     "Type": 0
                   }
                 ],
@@ -149,7 +149,7 @@
                                   "Source": "x"
                                 }
                               },
-                              "Property": "Chọn chỉ số trường"
+                              "Property": "Select Metric Fields"
                             }
                           }
                         ],
@@ -157,10 +157,60 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'''_Chỉ số''[% chuyến trong ngày]'"
+                                "Value": "'''_Measures''[% of Day''s Trips]'"
                               }
                             }
                           ]
+                        ]
+                      }
+                    },
+                    "Annotations": {
+                      "filterExpressionMetadata": {
+                        "expressions": [
+                          {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Select Metric"
+                                }
+                              },
+                              "Property": "Select Metric"
+                            }
+                          }
+                        ],
+                        "decomposedIdentities": {
+                          "values": [
+                            [
+                              {
+                                "0": [
+                                  {
+                                    "Literal": {
+                                      "Value": "'''_Measures''[% of Day''s Trips]'"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          ],
+                          "columns": [
+                            {
+                              "value": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Select Metric"
+                                    }
+                                  },
+                                  "Property": "Select Metric Fields"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "valueMap": [
+                          {
+                            "0": "Share of Day"
+                          }
                         ]
                       }
                     }
@@ -205,7 +255,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Chỉ số'"
+                  "Value": "'Filter Metric'"
                 }
               }
             }

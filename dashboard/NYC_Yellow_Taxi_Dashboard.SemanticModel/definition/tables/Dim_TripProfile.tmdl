@@ -1,32 +1,39 @@
 table Dim_TripProfile
+	lineageTag: b8c7c205-c981-4ee8-846d-2a35ed476fe7
 
 	column Trip_Profile_Key
 		dataType: int64
 		isHidden
+		lineageTag: fca8a9da-3e6d-4775-bdc6-e456143537ff
 		summarizeBy: none
 		sourceColumn: Trip_Profile_Key
 
 	column Passenger_Group_Code
 		dataType: int64
 		isHidden
+		lineageTag: 64fde5da-f22b-4d26-9bc4-28f698cdb689
 		summarizeBy: none
 		sourceColumn: Passenger_Group_Code
 
 	column Distance_Band_Code
 		dataType: int64
 		isHidden
+		lineageTag: 4d862130-28aa-49d2-95d7-71efd76cc8a3
 		summarizeBy: none
 		sourceColumn: Distance_Band_Code
 
-	column 'Nhóm khách'
+	/// DDS label translated to English by Passenger_Group_Code in build_olap.py.
+	column Passenger_Group
 		dataType: string
+		lineageTag: 1f479c24-a06b-4bc0-8137-21bf1384465a
 		summarizeBy: none
 		sourceColumn: Passenger_Group
 		sortByColumn: Passenger_Group_Code
 
-	/// Nhãn gốc của ETL là "0 dặm (Không hợp lệ)" cho trip_distance <= 0; model rút gọn thành "0 dặm" (đổi nhãn hiển thị, không đổi dữ liệu).
-	column 'Dải quãng đường'
+	/// DDS label translated by Distance_Band_Code; '0 mi' = trip_distance <= 0 (invalid).
+	column Distance_Band
 		dataType: string
+		lineageTag: b6e58f5e-342c-491d-923d-d135b578539e
 		summarizeBy: none
 		sourceColumn: Distance_Band
 		sortByColumn: Distance_Band_Code
@@ -36,9 +43,9 @@ table Dim_TripProfile
 		source =
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_TripProfile.parquet")),
-				    Typed = Table.TransformColumnTypes(Source, {{"Trip_Profile_Key", Int64.Type}, {"Passenger_Group_Code", Int64.Type}, {"Distance_Band_Code", Int64.Type}, {"Passenger_Group", type text}, {"Distance_Band", type text}}),
-				    Relabel1 = Table.ReplaceValue(Typed, "0 dặm (Không hợp lệ)", "0 dặm", Replacer.ReplaceValue, {"Distance_Band"})
+				    Typed = Table.TransformColumnTypes(Source, {{"Trip_Profile_Key", Int64.Type}, {"Passenger_Group_Code", Int64.Type}, {"Distance_Band_Code", Int64.Type}, {"Passenger_Group", type text}, {"Distance_Band", type text}})
 				in
-				    Relabel1
+				    Typed
 
 	annotation PBI_ResultType = Table
+

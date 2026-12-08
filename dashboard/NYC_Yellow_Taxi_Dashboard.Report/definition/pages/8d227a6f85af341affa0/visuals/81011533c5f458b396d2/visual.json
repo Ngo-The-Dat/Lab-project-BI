@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Mật độ đón"
+                  "Property": "Pickup Density"
                 }
               },
-              "queryRef": "_Chỉ số.Mật độ đón",
-              "nativeQueryRef": "Mật độ đón"
+              "queryRef": "_Measures.Pickup Density",
+              "nativeQueryRef": "Pickup Density"
             }
           ]
         }
@@ -86,7 +86,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mật độ đón (chuyến/km²/ngày)'"
+                  "Value": "'Pickup density (trips/km²/day)'"
                 }
               }
             }
@@ -112,7 +112,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mật độ đón (chuyến/km²/ngày)'"
+                  "Value": "'Pickup density (trips/km²/day)'"
                 }
               }
             }

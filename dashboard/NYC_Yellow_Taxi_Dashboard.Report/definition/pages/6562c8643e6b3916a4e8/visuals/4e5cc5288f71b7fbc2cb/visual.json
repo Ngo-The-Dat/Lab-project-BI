@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "% tip (thẻ)"
+                  "Property": "Tip % (card)"
                 }
               },
-              "queryRef": "_Chỉ số.% tip (thẻ)",
-              "nativeQueryRef": "% tip (thẻ)"
+              "queryRef": "_Measures.Tip % (card)",
+              "nativeQueryRef": "Tip % (card)"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% tip (chuyến trả thẻ)'"
+                  "Value": "'Tip % (card trips)'"
                 }
               }
             }
@@ -115,10 +115,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI % tip"
+                  "Property": "KPI Tip %"
                 }
               }
             },
@@ -129,10 +129,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu KPI % tip"
+                      "Property": "Color KPI Tip %"
                     }
                   }
                 }
@@ -147,7 +147,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'% tip (chuyến trả thẻ)'"
+                  "Value": "'Tip % (card trips)'"
                 }
               }
             }

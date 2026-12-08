@@ -136,13 +136,6 @@
                   }
                 }
               }
-            },
-            "roundEdge": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
-                }
-              }
             }
           }
         }
@@ -181,7 +174,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chuyển trang'"
+                  "Value": "'Navigate'"
                 }
               }
             }

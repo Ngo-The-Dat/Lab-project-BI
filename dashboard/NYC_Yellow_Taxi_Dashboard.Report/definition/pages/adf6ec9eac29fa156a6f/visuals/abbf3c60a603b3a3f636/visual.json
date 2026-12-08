@@ -23,11 +23,12 @@
                       "Entity": "Dim_Time"
                     }
                   },
-                  "Property": "Giờ"
+                  "Property": "Hour_24"
                 }
               },
-              "queryRef": "Dim_Time.Giờ",
-              "nativeQueryRef": "Giờ"
+              "queryRef": "Dim_Time.Hour_24",
+              "nativeQueryRef": "Hour_24",
+              "active": true
             }
           ]
         },
@@ -38,42 +39,42 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt đón"
+                  "Property": "Pickups"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt đón",
-              "nativeQueryRef": "Lượt đón"
+              "queryRef": "_Measures.Pickups",
+              "nativeQueryRef": "Pickups"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt đón TB cùng thứ"
+                  "Property": "Avg Pickups Same Weekday"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt đón TB cùng thứ",
-              "nativeQueryRef": "Lượt đón TB cùng thứ"
+              "queryRef": "_Measures.Avg Pickups Same Weekday",
+              "nativeQueryRef": "Avg Pickups Same Weekday"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt trả"
+                  "Property": "Dropoffs"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt trả",
-              "nativeQueryRef": "Lượt trả"
+              "queryRef": "_Measures.Dropoffs",
+              "nativeQueryRef": "Dropoffs"
             }
           ]
         }
@@ -170,7 +171,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt đón"
+            "metadata": "_Measures.Pickups"
           }
         },
         {
@@ -188,7 +189,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt đón TB cùng thứ"
+            "metadata": "_Measures.Avg Pickups Same Weekday"
           }
         },
         {
@@ -206,7 +207,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt trả"
+            "metadata": "_Measures.Dropoffs"
           }
         }
       ],
@@ -233,7 +234,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt đón TB cùng thứ"
+            "metadata": "_Measures.Avg Pickups Same Weekday"
           }
         },
         {
@@ -247,7 +248,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt trả"
+            "metadata": "_Measures.Dropoffs"
           }
         }
       ]
@@ -266,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón, lượt trả theo giờ so với ngày bình thường cùng thứ'"
+                  "Value": "'Hourly pickups and dropoffs vs a normal day of the same weekday'"
                 }
               }
             }
@@ -286,7 +287,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xám đứt nét = bình quân các ngày cùng thứ trong năm'"
+                  "Value": "'Grey dashed = average of the same weekday in the year'"
                 }
               }
             }
@@ -299,7 +300,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón, lượt trả theo giờ so với ngày bình thường cùng thứ Xám đứt nét = bình quân các ngày cùng thứ trong năm'"
+                  "Value": "'Hourly pickups and dropoffs vs a normal day of the same weekday Grey dashed = average of the same weekday in the year'"
                 }
               }
             }

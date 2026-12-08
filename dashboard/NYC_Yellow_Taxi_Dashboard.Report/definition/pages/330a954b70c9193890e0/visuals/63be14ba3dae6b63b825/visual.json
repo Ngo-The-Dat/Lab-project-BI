@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ DT hai kỳ"
+                  "Property": "Revenue Δ (2 periods)"
                 }
               },
-              "queryRef": "_Chỉ số.Δ DT hai kỳ",
-              "nativeQueryRef": "Δ DT hai kỳ"
+              "queryRef": "_Measures.Revenue Δ (2 periods)",
+              "nativeQueryRef": "Revenue Δ (2 periods)"
             }
           ]
         },
@@ -41,11 +41,11 @@
                       "Entity": "Dim_Location"
                     }
                   },
-                  "Property": "Quận"
+                  "Property": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Quận",
-              "nativeQueryRef": "Quận"
+              "queryRef": "Dim_Location.Borough_Name",
+              "nativeQueryRef": "Borough_Name"
             },
             {
               "field": {
@@ -55,11 +55,11 @@
                       "Entity": "Dim_Vendor"
                     }
                   },
-                  "Property": "Hãng"
+                  "Property": "Vendor_Group"
                 }
               },
-              "queryRef": "Dim_Vendor.Hãng",
-              "nativeQueryRef": "Hãng"
+              "queryRef": "Dim_Vendor.Vendor_Group",
+              "nativeQueryRef": "Vendor_Group"
             },
             {
               "field": {
@@ -69,11 +69,11 @@
                       "Entity": "Dim_PaymentType"
                     }
                   },
-                  "Property": "Nhóm thanh toán"
+                  "Property": "Payment_Group"
                 }
               },
-              "queryRef": "Dim_PaymentType.Nhóm thanh toán",
-              "nativeQueryRef": "Nhóm thanh toán"
+              "queryRef": "Dim_PaymentType.Payment_Group",
+              "nativeQueryRef": "Payment_Group"
             },
             {
               "field": {
@@ -83,11 +83,11 @@
                       "Entity": "Dim_RateCode"
                     }
                   },
-                  "Property": "Loại giá"
+                  "Property": "RateCode_Name"
                 }
               },
-              "queryRef": "Dim_RateCode.Loại giá",
-              "nativeQueryRef": "Loại giá"
+              "queryRef": "Dim_RateCode.RateCode_Name",
+              "nativeQueryRef": "RateCode_Name"
             },
             {
               "field": {
@@ -97,11 +97,11 @@
                       "Entity": "Dim_TripProfile"
                     }
                   },
-                  "Property": "Dải quãng đường"
+                  "Property": "Distance_Band"
                 }
               },
-              "queryRef": "Dim_TripProfile.Dải quãng đường",
-              "nativeQueryRef": "Dải quãng đường"
+              "queryRef": "Dim_TripProfile.Distance_Band",
+              "nativeQueryRef": "Distance_Band"
             }
           ]
         }
@@ -121,7 +121,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch doanh thu nằm ở đâu?'"
+                  "Value": "'Where is the revenue difference?'"
                 }
               }
             }
@@ -141,7 +141,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bấm + để tách theo quận, hãng, thanh toán, loại giá, dải quãng đường'"
+                  "Value": "'Click + to split by borough, vendor, payment, rate code, distance band'"
                 }
               }
             }
@@ -154,7 +154,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch doanh thu nằm ở đâu? Bấm + để tách theo quận, hãng, thanh toán, loại giá, dải quãng đường'"
+                  "Value": "'Where is the revenue difference? Click + to split by borough, vendor, payment, rate code, distance band'"
                 }
               }
             }

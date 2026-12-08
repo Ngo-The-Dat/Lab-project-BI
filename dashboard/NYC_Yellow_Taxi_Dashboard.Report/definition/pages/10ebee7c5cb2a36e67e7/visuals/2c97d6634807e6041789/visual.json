@@ -23,102 +23,102 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Năm-Tháng"
+                  "Property": "Year_Month"
                 }
               },
-              "queryRef": "Dim_Date.Năm-Tháng",
-              "nativeQueryRef": "Năm-Tháng",
-              "displayName": "Tháng"
+              "queryRef": "Dim_Date.Year_Month",
+              "nativeQueryRef": "Year_Month",
+              "displayName": "Month_Name"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu",
-              "displayName": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue",
+              "displayName": "Total Revenue"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ% Doanh thu MoM"
+                  "Property": "Total Revenue MoM %"
                 }
               },
-              "queryRef": "_Chỉ số.Δ% Doanh thu MoM",
-              "nativeQueryRef": "Δ% Doanh thu MoM",
-              "displayName": "Δ% DT MoM"
+              "queryRef": "_Measures.Total Revenue MoM %",
+              "nativeQueryRef": "Total Revenue MoM %",
+              "displayName": "Revenue MoM %"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ% Doanh thu YoY"
+                  "Property": "Total Revenue YoY %"
                 }
               },
-              "queryRef": "_Chỉ số.Δ% Doanh thu YoY",
-              "nativeQueryRef": "Δ% Doanh thu YoY",
-              "displayName": "Δ% DT YoY"
+              "queryRef": "_Measures.Total Revenue YoY %",
+              "nativeQueryRef": "Total Revenue YoY %",
+              "displayName": "Revenue YoY %"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ% Số chuyến MoM"
+                  "Property": "Trip Count MoM %"
                 }
               },
-              "queryRef": "_Chỉ số.Δ% Số chuyến MoM",
-              "nativeQueryRef": "Δ% Số chuyến MoM",
-              "displayName": "Δ% chuyến MoM"
+              "queryRef": "_Measures.Trip Count MoM %",
+              "nativeQueryRef": "Trip Count MoM %",
+              "displayName": "Trips MoM %"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ% Số chuyến YoY"
+                  "Property": "Trip Count YoY %"
                 }
               },
-              "queryRef": "_Chỉ số.Δ% Số chuyến YoY",
-              "nativeQueryRef": "Δ% Số chuyến YoY",
-              "displayName": "Δ% chuyến YoY"
+              "queryRef": "_Measures.Trip Count YoY %",
+              "nativeQueryRef": "Trip Count YoY %",
+              "displayName": "Trips YoY %"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cảnh báo tăng trưởng"
+                  "Property": "Growth Alert"
                 }
               },
-              "queryRef": "_Chỉ số.Cảnh báo tăng trưởng",
-              "nativeQueryRef": "Cảnh báo tăng trưởng",
-              "displayName": "Cảnh báo"
+              "queryRef": "_Measures.Growth Alert",
+              "nativeQueryRef": "Growth Alert",
+              "displayName": "Alert"
             }
           ]
         }
@@ -133,13 +133,12 @@
                     "Entity": "Dim_Date"
                   }
                 },
-                "Property": "Năm-Tháng"
+                "Property": "Year_Month"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -164,10 +163,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ% DT MoM"
+                      "Property": "Color Revenue MoM %"
                     }
                   }
                 }
@@ -182,7 +181,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Δ% Doanh thu MoM"
+            "metadata": "_Measures.Total Revenue MoM %"
           }
         },
         {
@@ -194,10 +193,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ% DT YoY"
+                      "Property": "Color Revenue YoY %"
                     }
                   }
                 }
@@ -212,7 +211,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Δ% Doanh thu YoY"
+            "metadata": "_Measures.Total Revenue YoY %"
           }
         },
         {
@@ -224,10 +223,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ% chuyến MoM"
+                      "Property": "Color Trips MoM %"
                     }
                   }
                 }
@@ -242,7 +241,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Δ% Số chuyến MoM"
+            "metadata": "_Measures.Trip Count MoM %"
           }
         },
         {
@@ -254,10 +253,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ% chuyến YoY"
+                      "Property": "Color Trips YoY %"
                     }
                   }
                 }
@@ -272,7 +271,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Δ% Số chuyến YoY"
+            "metadata": "_Measures.Trip Count YoY %"
           }
         },
         {
@@ -297,7 +296,7 @@
                 }
               }
             ],
-            "metadata": "_Chỉ số.Cảnh báo tăng trưởng"
+            "metadata": "_Measures.Growth Alert"
           }
         }
       ],
@@ -336,7 +335,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bảng tăng trưởng theo tháng'"
+                  "Value": "'Monthly growth table'"
                 }
               }
             }
@@ -356,7 +355,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cảnh báo khi doanh thu giảm hơn 10%'"
+                  "Value": "'Alert when revenue drops more than 10%'"
                 }
               }
             }
@@ -369,7 +368,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bảng tăng trưởng theo tháng Cảnh báo khi doanh thu giảm hơn 10%'"
+                  "Value": "'Monthly growth table Alert when revenue drops more than 10%'"
                 }
               }
             }

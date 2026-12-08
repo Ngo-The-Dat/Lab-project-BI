@@ -20,14 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Thành phần phí"
+                      "Entity": "Fee Components"
                     }
                   },
-                  "Property": "Thành phần"
+                  "Property": "Fee_Component"
                 }
               },
-              "queryRef": "Thành phần phí.Thành phần",
-              "nativeQueryRef": "Thành phần"
+              "queryRef": "Fee Components.Fee_Component",
+              "nativeQueryRef": "Fee_Component",
+              "active": true
             }
           ]
         },
@@ -38,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cầu theo thành phần phí"
+                  "Property": "Bridge by Fee Component"
                 }
               },
-              "queryRef": "_Chỉ số.Cầu theo thành phần phí",
-              "nativeQueryRef": "Cầu theo thành phần phí"
+              "queryRef": "_Measures.Bridge by Fee Component",
+              "nativeQueryRef": "Bridge by Fee Component"
             }
           ]
         }
@@ -57,16 +58,15 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Thành phần phí"
+                    "Entity": "Fee Components"
                   }
                 },
-                "Property": "Thành phần"
+                "Property": "Fee_Component"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -232,7 +232,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch doanh thu theo khoản phí'"
+                  "Value": "'Revenue difference by fee component'"
                 }
               }
             }
@@ -252,7 +252,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Δ từng khoản phí cộng lại = chênh lệch doanh thu (cột Total) · phí vùng CBD từ 01/2025'"
+                  "Value": "'Fee Δs add up to the revenue difference (Total bar) · CBD fee from 01/2025'"
                 }
               }
             }
@@ -265,7 +265,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch doanh thu theo khoản phí Δ từng khoản phí cộng lại = chênh lệch doanh thu (cột Total) · phí vùng CBD từ 01/2025'"
+                  "Value": "'Revenue difference by fee component Fee Δs add up to the revenue difference (Total bar) · CBD fee from 01/2025'"
                 }
               }
             }
@@ -275,7 +275,6 @@
     },
     "drillFilterOtherVisuals": true
   },
-  "isHidden": true,
   "filterConfig": {
     "filters": [
       {
@@ -284,10 +283,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Thành phần phí"
+                "Entity": "Fee Components"
               }
             },
-            "Property": "Thành phần"
+            "Property": "Fee_Component"
           }
         },
         "type": "Categorical",
@@ -296,7 +295,7 @@
           "From": [
             {
               "Name": "x",
-              "Entity": "Thành phần phí",
+              "Entity": "Fee Components",
               "Type": 0
             }
           ],
@@ -312,7 +311,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Thành phần"
+                        "Property": "Fee_Component"
                       }
                     }
                   ],
@@ -320,70 +319,70 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Cước (fare)'"
+                          "Value": "'Fare'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phụ phí giờ cao điểm/đêm'"
+                          "Value": "'Rush-hour/overnight surcharge'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Thuế MTA'"
+                          "Value": "'MTA tax'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Tiền tip'"
+                          "Value": "'Tip'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phí cầu đường'"
+                          "Value": "'Tolls'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phụ phí cải thiện'"
+                          "Value": "'Improvement surcharge'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phụ phí tắc nghẽn NY'"
+                          "Value": "'NY congestion surcharge'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phí sân bay'"
+                          "Value": "'Airport fee'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Phí vùng CBD (từ 01/2025)'"
+                          "Value": "'CBD congestion fee (from 01/2025)'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Chênh lệch khác'"
+                          "Value": "'Other difference'"
                         }
                       }
                     ]
@@ -395,5 +394,6 @@
         }
       }
     ]
-  }
+  },
+  "isHidden": true
 }

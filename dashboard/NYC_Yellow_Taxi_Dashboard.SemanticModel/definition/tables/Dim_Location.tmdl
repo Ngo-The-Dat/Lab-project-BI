@@ -1,83 +1,102 @@
-/// Chiều khu vực (zone đón hoặc zone trả tuỳ cuboid). Area_km2 tính từ ranh giới EPSG:2263.
+/// Taxi zone dimension (pickup or dropoff zone, depending on the cuboid). Area_km2 computed from the EPSG:2263 polygon.
 table Dim_Location
+	lineageTag: a2eab5fe-6f62-4c94-978e-43a1b896ec73
 
 	column Location_Key
 		dataType: int64
 		isHidden
+		lineageTag: e698cb35-1411-4306-8a82-d29ea6756979
 		summarizeBy: none
 		sourceColumn: Location_Key
 
 	column LocationID
 		dataType: int64
 		isHidden
+		lineageTag: cd0b28ec-58ec-4455-a6dc-989000bb8fa4
 		summarizeBy: none
 		sourceColumn: LocationID
 
 	column Zone_Name
 		dataType: string
-		isHidden
+		lineageTag: 2914f39d-7df9-45d8-bf54-c5b04adf5798
 		summarizeBy: none
 		sourceColumn: Zone_Name
 
-	column 'Quận'
+	column Borough_Name
 		dataType: string
+		lineageTag: b1641ffe-4588-40b2-91e1-4056487c524c
 		summarizeBy: none
 		sourceColumn: Borough_Name
 
-	column 'Vùng dịch vụ'
+	column Service_Zone
 		dataType: string
+		lineageTag: 255c7ad5-d17d-4131-a997-63ac15b4cb59
 		summarizeBy: none
 		sourceColumn: Service_Zone
 
-	column Co_Ranh_Gioi
+	column Has_Polygon
 		dataType: boolean
 		isHidden
+		lineageTag: 525b26ef-da9c-4763-8db7-7bc739156149
 		summarizeBy: none
-		sourceColumn: Co_Ranh_Gioi
+		sourceColumn: Has_Polygon
 
 	column Area_km2
 		dataType: double
 		isHidden
 		formatString: #,0.000
+		lineageTag: a3f5fef2-3c37-44d9-a9b4-13a98e79da09
 		summarizeBy: sum
 		sourceColumn: Area_km2
 
-	column 'Tên zone'
+	/// Zone_Name, with LocationID appended when two zones share a name (dashboard helper).
+	column Zone_Label
 		dataType: string
+		lineageTag: dddb7762-f88f-42a8-8b56-5230770ddcb3
 		summarizeBy: none
-		sourceColumn: Tên zone
+		sourceColumn: Zone_Label
 
-	column 'Mã bản đồ'
+	/// LocationID as text, key of the Shape Map topojson.
+	column Map_ID
 		dataType: string
+		lineageTag: e638bbdf-2dd4-462f-bfb6-5171c6de416e
 		summarizeBy: none
-		sourceColumn: Mã bản đồ
+		sourceColumn: Map_ID
 
-	hierarchy 'Phân cấp khu vực'
+	hierarchy Geography
+		lineageTag: 53282910-1d60-47d9-845d-295fafb3177c
 
-		level 'Quận'
-			column: 'Quận'
+		level Borough_Name
+			lineageTag: b5c0dae0-0fab-4fc0-9ae6-ea4a7523eeb4
+			column: Borough_Name
 
-		level 'Tên zone'
-			column: 'Tên zone'
+		level Zone_Label
+			lineageTag: ad5aa55d-69b6-4634-8d35-174e5c33828c
+			column: Zone_Label
 
-	hierarchy 'Phân cấp vùng dịch vụ'
+	hierarchy 'Service Area'
+		lineageTag: 1734f05e-e84d-496c-9acd-079a863979a9
 
-		level 'Vùng dịch vụ'
-			column: 'Vùng dịch vụ'
+		level Service_Zone
+			lineageTag: 92cee9ed-b0b7-4bef-a9b5-1b4e9fc0d3ec
+			column: Service_Zone
 
-		level 'Quận'
-			column: 'Quận'
+		level Borough_Name
+			lineageTag: e3f89470-dc26-47ba-a85b-04542b3c6ab9
+			column: Borough_Name
 
-		level 'Tên zone'
-			column: 'Tên zone'
+		level Zone_Label
+			lineageTag: dffa164f-85da-408b-91a2-4807e44c29ba
+			column: Zone_Label
 
 	partition Dim_Location = m
 		mode: import
 		source =
 				let
 				    Source = Parquet.Document(File.Contents(DataFolder & "Dim_Location.parquet")),
-				    Typed = Table.TransformColumnTypes(Source, {{"Location_Key", Int64.Type}, {"LocationID", Int64.Type}, {"Zone_Name", type text}, {"Borough_Name", type text}, {"Service_Zone", type text}, {"Co_Ranh_Gioi", type logical}, {"Area_km2", type number}, {"Tên zone", type text}, {"Mã bản đồ", type text}})
+				    Typed = Table.TransformColumnTypes(Source, {{"Location_Key", Int64.Type}, {"LocationID", Int64.Type}, {"Zone_Name", type text}, {"Borough_Name", type text}, {"Service_Zone", type text}, {"Has_Polygon", type logical}, {"Area_km2", type number}, {"Zone_Label", type text}, {"Map_ID", type text}})
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

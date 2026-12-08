@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Δ DT hai kỳ"
+                  "Property": "Revenue Δ (2 periods)"
                 }
               },
-              "queryRef": "_Chỉ số.Δ DT hai kỳ",
-              "nativeQueryRef": "Δ DT hai kỳ"
+              "queryRef": "_Measures.Revenue Δ (2 periods)",
+              "nativeQueryRef": "Revenue Δ (2 periods)"
             }
           ]
         }
@@ -44,10 +44,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu Δ hai kỳ"
+                      "Property": "Color Δ 2 periods"
                     }
                   }
                 }
@@ -98,7 +98,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch doanh thu'"
+                  "Value": "'Revenue difference'"
                 }
               }
             }
@@ -118,7 +118,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Kỳ so sánh − kỳ gốc'"
+                  "Value": "'Compare − base period'"
                 }
               }
             }
@@ -131,7 +131,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Chênh lệch doanh thu'"
+                  "Value": "'Revenue difference'"
                 }
               }
             }

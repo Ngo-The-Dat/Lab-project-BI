@@ -25,14 +25,14 @@
                           "Entity": "Dim_Time"
                         }
                       },
-                      "Hierarchy": "Phân cấp khung giờ"
+                      "Hierarchy": "Day Part"
                     }
                   },
-                  "Level": "Buổi"
+                  "Level": "Time_Of_Day_Bucket"
                 }
               },
-              "queryRef": "Dim_Time.Phân cấp khung giờ.Buổi",
-              "nativeQueryRef": "Phân cấp khung giờ Buổi",
+              "queryRef": "Dim_Time.Day Part.Time_Of_Day_Bucket",
+              "nativeQueryRef": "Day Part Time_Of_Day_Bucket",
               "active": true
             },
             {
@@ -45,14 +45,15 @@
                           "Entity": "Dim_Time"
                         }
                       },
-                      "Hierarchy": "Phân cấp khung giờ"
+                      "Hierarchy": "Day Part"
                     }
                   },
-                  "Level": "Giờ"
+                  "Level": "Hour_24"
                 }
               },
-              "queryRef": "Dim_Time.Phân cấp khung giờ.Giờ",
-              "nativeQueryRef": "Phân cấp khung giờ Giờ"
+              "queryRef": "Dim_Time.Day Part.Hour_24",
+              "nativeQueryRef": "Day Part Hour_24",
+              "active": false
             }
           ]
         },
@@ -63,28 +64,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt đón"
+                  "Property": "Pickups"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt đón",
-              "nativeQueryRef": "Lượt đón"
+              "queryRef": "_Measures.Pickups",
+              "nativeQueryRef": "Pickups"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Lượt trả"
+                  "Property": "Dropoffs"
                 }
               },
-              "queryRef": "_Chỉ số.Lượt trả",
-              "nativeQueryRef": "Lượt trả"
+              "queryRef": "_Measures.Dropoffs",
+              "nativeQueryRef": "Dropoffs"
             }
           ]
         }
@@ -181,7 +182,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt đón"
+            "metadata": "_Measures.Pickups"
           }
         },
         {
@@ -199,7 +200,7 @@
             }
           },
           "selector": {
-            "metadata": "_Chỉ số.Lượt trả"
+            "metadata": "_Measures.Dropoffs"
           }
         }
       ]
@@ -218,7 +219,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón và lượt trả theo khung giờ'"
+                  "Value": "'Pickups and dropoffs by time of day'"
                 }
               }
             }
@@ -238,7 +239,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Drill Buổi → Giờ'"
+                  "Value": "'Drill Time_Of_Day_Bucket → Hour_24'"
                 }
               }
             }
@@ -251,7 +252,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lượt đón và lượt trả theo khung giờ Drill Buổi → Giờ'"
+                  "Value": "'Pickups and dropoffs by time of day Drill Time_Of_Day_Bucket → Hour_24'"
                 }
               }
             }

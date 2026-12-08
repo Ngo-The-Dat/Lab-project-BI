@@ -1,0 +1,106 @@
+/// Cuboid: pickup month (first-day date key) × pickup zone × dropoff zone × vendor.
+table Agg_Route_Month
+	lineageTag: 7a9f24d6-f2a2-43f1-b08e-98d2f9f80a2d
+
+	column Pickup_Month_Key
+		dataType: int64
+		isHidden
+		lineageTag: b20f745c-410b-421a-bdb5-11cb530bb3a0
+		summarizeBy: none
+		sourceColumn: Pickup_Month_Key
+
+	column PU_Location_Key
+		dataType: int64
+		isHidden
+		lineageTag: d9935b08-0f5f-4895-a8ab-493615d10be5
+		summarizeBy: none
+		sourceColumn: PU_Location_Key
+
+	column DO_Location_Key
+		dataType: int64
+		isHidden
+		lineageTag: 77d519d5-e2f5-443f-9e25-9da9fcd359b5
+		summarizeBy: none
+		sourceColumn: DO_Location_Key
+
+	column Route_Key
+		dataType: int64
+		isHidden
+		lineageTag: f1b787c0-9aec-4696-a03c-8484aa688121
+		summarizeBy: none
+		sourceColumn: Route_Key
+
+	column Vendor_Key
+		dataType: int64
+		isHidden
+		lineageTag: 91bbbdc4-dfe4-470a-b4a8-59234ae75404
+		summarizeBy: none
+		sourceColumn: Vendor_Key
+
+	column trip_count
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a4b17a3a-6e01-4273-893f-5abe1aebbd12
+		summarizeBy: sum
+		sourceColumn: trip_count
+
+	column trip_count_valid
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a4961298-cb0c-4040-972d-620a23a832bb
+		summarizeBy: sum
+		sourceColumn: trip_count_valid
+
+	column trip_count_nonoutlier
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 2ca5f2ad-0bfa-414d-a8f5-6e021e0f22d8
+		summarizeBy: sum
+		sourceColumn: trip_count_nonoutlier
+
+	column trip_duration_nonoutlier
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a4435b5c-3e87-4f6a-b50f-a547becd42ec
+		summarizeBy: sum
+		sourceColumn: trip_duration_nonoutlier
+
+	column total_amount
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 9fccd857-c359-4cce-957b-e60301cf948d
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+	column total_amount_valid
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 9ee7e60b-31ae-45c9-9000-9eff9d842032
+		summarizeBy: sum
+		sourceColumn: total_amount_valid
+
+	column trip_distance_nonoutlier
+		dataType: decimal
+		isHidden
+		formatString: #,0.00
+		lineageTag: 36aa7dd1-d463-4225-b51a-35cb0f9974be
+		summarizeBy: sum
+		sourceColumn: trip_distance_nonoutlier
+
+	partition Agg_Route_Month = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Agg_Route_Month.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Pickup_Month_Key", Int64.Type}, {"PU_Location_Key", Int64.Type}, {"DO_Location_Key", Int64.Type}, {"Route_Key", Int64.Type}, {"Vendor_Key", Int64.Type}, {"trip_count", Int64.Type}, {"trip_count_valid", Int64.Type}, {"trip_count_nonoutlier", Int64.Type}, {"trip_duration_nonoutlier", Int64.Type}, {"total_amount", Currency.Type}, {"total_amount_valid", Currency.Type}, {"trip_distance_nonoutlier", Currency.Type}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

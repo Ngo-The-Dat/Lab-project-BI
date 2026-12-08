@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "6562c8643e6b3916a4e8",
-  "displayName": "Tổng quan",
+  "displayName": "Overview",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,

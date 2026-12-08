@@ -13,6 +13,25 @@
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Vendor"
+                    }
+                  },
+                  "Property": "Vendor_Group"
+                }
+              },
+              "queryRef": "Dim_Vendor.Vendor_Group",
+              "nativeQueryRef": "Vendor_Group",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -25,14 +44,14 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Quận"
+                  "Level": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Quận",
-              "nativeQueryRef": "Phân cấp khu vực Quận",
+              "queryRef": "Dim_Location.Geography.Borough_Name",
+              "nativeQueryRef": "Geography Borough_Name",
               "active": true
             },
             {
@@ -45,33 +64,15 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Tên zone"
+                  "Level": "Zone_Label"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Tên zone",
-              "nativeQueryRef": "Phân cấp khu vực Tên zone",
+              "queryRef": "Dim_Location.Geography.Zone_Label",
+              "nativeQueryRef": "Geography Zone_Label",
               "active": false
-            }
-          ]
-        },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Vendor"
-                    }
-                  },
-                  "Property": "Hãng"
-                }
-              },
-              "queryRef": "Dim_Vendor.Hãng",
-              "nativeQueryRef": "Hãng"
             }
           ]
         },
@@ -82,14 +83,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }
@@ -101,16 +102,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Doanh thu"
+                "Property": "Total Revenue"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "expansionStates": [
@@ -121,14 +121,14 @@
         "levels": [
           {
             "queryRefs": [
-              "Dim_Location.Phân cấp khu vực.Quận"
+              "Dim_Location.Geography.Borough_Name"
             ],
             "isCollapsed": true,
             "isPinned": true
           },
           {
             "queryRefs": [
-              "Dim_Location.Phân cấp khu vực.Tên zone"
+              "Dim_Location.Geography.Zone_Label"
             ],
             "isCollapsed": true
           }
@@ -179,7 +179,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo quận đón → zone, tách theo hãng'"
+                  "Value": "'Revenue by pickup borough → zone, split by vendor'"
                 }
               }
             }
@@ -199,7 +199,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bấm + ở quận để xem zone · Myle và Helix gộp vào nhóm Khác'"
+                  "Value": "'Click + on a borough to see zones · Myle and Helix grouped as Other'"
                 }
               }
             }
@@ -212,7 +212,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo quận đón → zone, tách theo hãng Bấm + ở quận để xem zone · Myle và Helix gộp vào nhóm Khác'"
+                  "Value": "'Revenue by pickup borough → zone, split by vendor Click + on a borough to see zones · Myle and Helix grouped as Other'"
                 }
               }
             }

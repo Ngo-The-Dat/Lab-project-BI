@@ -1,0 +1,31 @@
+/// Components of total_amount.
+table 'Fee Components'
+	lineageTag: 3ec7613c-37c6-4bf5-80c1-2d58ec57c0a5
+
+	column Fee_Component
+		dataType: string
+		lineageTag: 7959ba01-5a9f-44ac-8026-6258d8d7bc34
+		summarizeBy: none
+		sourceColumn: Fee_Component
+		sortByColumn: Component_Order
+
+	column Component_Order
+		dataType: int64
+		isHidden
+		lineageTag: 31307a8c-3ebd-4025-987e-8bf6f426017c
+		summarizeBy: none
+		sourceColumn: Component_Order
+
+	column Component_Code
+		dataType: string
+		isHidden
+		lineageTag: 5de8cc0f-356b-46c7-a2bc-220f2448d8ed
+		summarizeBy: none
+		sourceColumn: Component_Code
+
+	partition 'Fee Components' = m
+		mode: import
+		source = #table(type table [#"Fee_Component" = text, #"Component_Order" = Int64.Type, #"Component_Code" = text], {{"Base revenue", 0, "base"}, {"Fare", 1, "fare_amount"}, {"Rush-hour/overnight surcharge", 2, "extra"}, {"MTA tax", 3, "mta_tax"}, {"Tip", 4, "tip_amount"}, {"Tolls", 5, "tolls_amount"}, {"Improvement surcharge", 6, "improvement_surcharge"}, {"NY congestion surcharge", 7, "congestion_surcharge"}, {"Airport fee", 8, "airport_fee"}, {"CBD congestion fee (from 01/2025)", 9, "cbd_congestion_fee"}, {"Other difference", 10, "other"}})
+
+	annotation PBI_ResultType = Table
+

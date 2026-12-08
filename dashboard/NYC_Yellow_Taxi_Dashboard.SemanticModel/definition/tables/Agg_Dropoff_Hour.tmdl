@@ -1,21 +1,25 @@
-/// Cuboid: ngày trả × giờ trả × zone trả.
-table Agg_Tra_Gio
+/// Cuboid: dropoff date × dropoff hour × dropoff zone.
+table Agg_Dropoff_Hour
+	lineageTag: 94db03d0-19b1-4536-ada7-94cf441df5a3
 
 	column Dropoff_Date_Key
 		dataType: int64
 		isHidden
+		lineageTag: 5baf5f4c-959c-4351-a704-aa30b14d8546
 		summarizeBy: none
 		sourceColumn: Dropoff_Date_Key
 
 	column Dropoff_Time_Key
 		dataType: int64
 		isHidden
+		lineageTag: b4f72ec6-86f6-4561-bd97-fc4fb5ffe0cd
 		summarizeBy: none
 		sourceColumn: Dropoff_Time_Key
 
 	column DO_Location_Key
 		dataType: int64
 		isHidden
+		lineageTag: 67284373-6e25-4215-aa17-4b6e5774091f
 		summarizeBy: none
 		sourceColumn: DO_Location_Key
 
@@ -23,6 +27,7 @@ table Agg_Tra_Gio
 		dataType: int64
 		isHidden
 		formatString: #,0
+		lineageTag: 145bea26-82ef-4e9c-b837-74043863579e
 		summarizeBy: sum
 		sourceColumn: trip_count
 
@@ -30,16 +35,18 @@ table Agg_Tra_Gio
 		dataType: int64
 		isHidden
 		formatString: #,0
+		lineageTag: 7815b4c4-756b-478d-b14d-b5ebdbd97623
 		summarizeBy: sum
 		sourceColumn: passenger_count
 
-	partition Agg_Tra_Gio = m
+	partition Agg_Dropoff_Hour = m
 		mode: import
 		source =
 				let
-				    Source = Parquet.Document(File.Contents(DataFolder & "Agg_Tra_Gio.parquet")),
+				    Source = Parquet.Document(File.Contents(DataFolder & "Agg_Dropoff_Hour.parquet")),
 				    Typed = Table.TransformColumnTypes(Source, {{"Dropoff_Date_Key", Int64.Type}, {"Dropoff_Time_Key", Int64.Type}, {"DO_Location_Key", Int64.Type}, {"trip_count", Int64.Type}, {"passenger_count", Int64.Type}})
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hiệu suất theo khu vực và hãng",
+                    "value": "Performance by area and vendor",
                     "textStyle": {
                       "fontSize": "16pt",
                       "color": "#252423",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Doanh thu tại một thời điểm (năm, tháng, ngày, giờ); top tuyến; bảng hiệu suất",
+                    "value": "Revenue at a point in time (year, month, date, hour); top routes; performance table",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#595959"
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hiệu suất theo khu vực và hãng'"
+                  "Value": "'Performance by area and vendor'"
                 }
               }
             }

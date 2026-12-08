@@ -25,14 +25,14 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Quận"
+                  "Level": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Quận",
-              "nativeQueryRef": "Phân cấp khu vực Quận",
+              "queryRef": "Dim_Location.Geography.Borough_Name",
+              "nativeQueryRef": "Geography Borough_Name",
               "active": true
             },
             {
@@ -45,14 +45,15 @@
                           "Entity": "Dim_Location"
                         }
                       },
-                      "Hierarchy": "Phân cấp khu vực"
+                      "Hierarchy": "Geography"
                     }
                   },
-                  "Level": "Tên zone"
+                  "Level": "Zone_Label"
                 }
               },
-              "queryRef": "Dim_Location.Phân cấp khu vực.Tên zone",
-              "nativeQueryRef": "Phân cấp khu vực Tên zone"
+              "queryRef": "Dim_Location.Geography.Zone_Label",
+              "nativeQueryRef": "Geography Zone_Label",
+              "active": false
             }
           ]
         },
@@ -63,14 +64,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }
@@ -82,16 +83,15 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Chỉ số"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Doanh thu"
+                "Property": "Total Revenue"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -213,10 +213,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu quận"
+                      "Property": "Color Borough"
                     }
                   }
                 }
@@ -249,7 +249,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo quận đón → zone'"
+                  "Value": "'Revenue by pickup borough → zone'"
                 }
               }
             }
@@ -269,7 +269,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Màu cố định theo quận · drill xuống zone · chuột phải zone → Chi tiết zone'"
+                  "Value": "'Fixed colour per borough · drill to zone · right-click a zone → Zone Detail'"
                 }
               }
             }
@@ -282,7 +282,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo quận đón → zone Màu cố định theo quận · drill xuống zone · chuột phải zone → Chi tiết zone'"
+                  "Value": "'Revenue by pickup borough → zone Fixed colour per borough · drill to zone · right-click a zone → Zone Detail'"
                 }
               }
             }

@@ -1,0 +1,24 @@
+/// Steps of the revenue bridge (price-volume-mix).
+table 'Revenue Bridge'
+	lineageTag: 70a57271-5899-4467-804e-c15ede3aef35
+
+	column Bridge_Step
+		dataType: string
+		lineageTag: 2e0c09be-0b5a-4f58-996f-f0938ebf4d5b
+		summarizeBy: none
+		sourceColumn: Bridge_Step
+		sortByColumn: Step_Order
+
+	column Step_Order
+		dataType: int64
+		isHidden
+		lineageTag: d679ad34-5e03-4d00-880a-98d63f2bbee9
+		summarizeBy: none
+		sourceColumn: Step_Order
+
+	partition 'Revenue Bridge' = m
+		mode: import
+		source = #table(type table [#"Bridge_Step" = text, #"Step_Order" = Int64.Type], {{"Base revenue", 1}, {"Trip volume effect", 2}, {"Trip mix effect", 3}, {"Price per trip effect", 4}, {"Abnormal trips (negative/outlier)", 5}})
+
+	annotation PBI_ResultType = Table
+

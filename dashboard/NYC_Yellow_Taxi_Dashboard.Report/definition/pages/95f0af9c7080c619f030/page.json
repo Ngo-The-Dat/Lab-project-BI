@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "95f0af9c7080c619f030",
-  "displayName": "Bản đồ",
+  "displayName": "Map",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,

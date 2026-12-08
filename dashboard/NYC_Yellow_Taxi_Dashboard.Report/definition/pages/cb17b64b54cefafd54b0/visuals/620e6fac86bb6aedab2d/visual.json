@@ -23,12 +23,12 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Năm"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "Dim_Date.Năm",
-              "nativeQueryRef": "Năm",
-              "displayName": "Năm",
+              "queryRef": "Dim_Date.Year",
+              "nativeQueryRef": "Year",
+              "displayName": "Year",
               "active": true
             }
           ]
@@ -158,7 +158,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Năm'"
+                  "Value": "'Filter Year'"
                 }
               }
             }

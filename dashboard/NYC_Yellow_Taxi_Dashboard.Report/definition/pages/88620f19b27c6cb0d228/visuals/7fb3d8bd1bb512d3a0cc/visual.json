@@ -23,29 +23,12 @@
                       "Entity": "Dim_RateCode"
                     }
                   },
-                  "Property": "Loại giá"
+                  "Property": "RateCode_Name"
                 }
               },
-              "queryRef": "Dim_RateCode.Loại giá",
-              "nativeQueryRef": "Loại giá"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Chỉ số"
-                    }
-                  },
-                  "Property": "% tip (thẻ)"
-                }
-              },
-              "queryRef": "_Chỉ số.% tip (thẻ)",
-              "nativeQueryRef": "% tip (thẻ)"
+              "queryRef": "Dim_RateCode.RateCode_Name",
+              "nativeQueryRef": "RateCode_Name",
+              "active": true
             }
           ]
         },
@@ -56,14 +39,32 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số chuyến thẻ"
+                  "Property": "Card Trips"
                 }
               },
-              "queryRef": "_Chỉ số.Số chuyến thẻ",
-              "nativeQueryRef": "Số chuyến thẻ"
+              "queryRef": "_Measures.Card Trips",
+              "nativeQueryRef": "Card Trips"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Tip % (card)"
+                }
+              },
+              "queryRef": "_Measures.Tip % (card)",
+              "nativeQueryRef": "Tip % (card)"
             }
           ]
         }
@@ -78,13 +79,12 @@
                     "Entity": "Dim_RateCode"
                   }
                 },
-                "Property": "Loại giá"
+                "Property": "RateCode_Name"
               }
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -204,7 +204,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'% tip theo loại giá'"
+                  "Value": "'Tip % by rate code'"
                 }
               }
             }
@@ -230,7 +230,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'% tip theo loại giá'"
+                  "Value": "'Tip % by rate code'"
                 }
               }
             }
@@ -251,7 +251,7 @@
                 "Entity": "Dim_RateCode"
               }
             },
-            "Property": "Loại giá"
+            "Property": "RateCode_Name"
           }
         },
         "type": "Categorical",
@@ -276,7 +276,7 @@
                             "Source": "x"
                           }
                         },
-                        "Property": "Loại giá"
+                        "Property": "RateCode_Name"
                       }
                     }
                   ],
@@ -284,7 +284,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Giá tiêu chuẩn'"
+                          "Value": "'Standard rate'"
                         }
                       }
                     ],
@@ -305,14 +305,14 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Nassau hoặc Westchester'"
+                          "Value": "'Nassau or Westchester'"
                         }
                       }
                     ],
                     [
                       {
                         "Literal": {
-                          "Value": "'Giá thỏa thuận'"
+                          "Value": "'Negotiated fare'"
                         }
                       }
                     ]

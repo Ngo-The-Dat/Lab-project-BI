@@ -1,51 +1,60 @@
-/// Cuboid: ngày đón × zone đón × hãng × thanh toán × loại giá × hồ sơ chuyến × cờ chất lượng.
-table Agg_Ngay
+/// Cuboid: pickup date × pickup zone × vendor × payment type × rate code × trip profile × quality flags.
+table Agg_Daily
+	lineageTag: 1d3c4437-372c-416b-9fdb-15e0340235cf
 
 	column Pickup_Date_Key
 		dataType: int64
 		isHidden
+		lineageTag: 6687706f-ccd7-431a-8488-7eca9feed5e3
 		summarizeBy: none
 		sourceColumn: Pickup_Date_Key
 
 	column PU_Location_Key
 		dataType: int64
 		isHidden
+		lineageTag: 0cb94eac-5e8a-436b-b585-e973ca01b8cd
 		summarizeBy: none
 		sourceColumn: PU_Location_Key
 
 	column Vendor_Key
 		dataType: int64
 		isHidden
+		lineageTag: b2226a3a-fe65-444b-a622-5925284e5bf2
 		summarizeBy: none
 		sourceColumn: Vendor_Key
 
 	column Payment_Type_Key
 		dataType: int64
 		isHidden
+		lineageTag: fd9d45b2-2d72-43ff-b266-7e39b489ee26
 		summarizeBy: none
 		sourceColumn: Payment_Type_Key
 
 	column RateCode_Key
 		dataType: int64
 		isHidden
+		lineageTag: 44daefd6-755a-4e57-8a8d-a489013943c8
 		summarizeBy: none
 		sourceColumn: RateCode_Key
 
 	column Trip_Profile_Key
 		dataType: int64
 		isHidden
+		lineageTag: 36e04b6a-f888-4690-838a-0e1e048dd152
 		summarizeBy: none
 		sourceColumn: Trip_Profile_Key
 
 	column is_outlier_trip
 		dataType: boolean
 		isHidden
+		lineageTag: 8b93f809-5843-45b4-ad28-02e89b7955b4
 		summarizeBy: none
 		sourceColumn: is_outlier_trip
 
 	column is_negative_amount
 		dataType: boolean
 		isHidden
+		lineageTag: f93113e8-0b2e-481b-bb19-6375d6ed2cc3
 		summarizeBy: none
 		sourceColumn: is_negative_amount
 
@@ -53,6 +62,7 @@ table Agg_Ngay
 		dataType: int64
 		isHidden
 		formatString: #,0
+		lineageTag: 43a396cf-bff5-44a0-b009-b7b4383e7f95
 		summarizeBy: sum
 		sourceColumn: trip_count
 
@@ -60,6 +70,7 @@ table Agg_Ngay
 		dataType: int64
 		isHidden
 		formatString: #,0
+		lineageTag: a6108c28-89cf-4f9d-afc3-3d04e25923b3
 		summarizeBy: sum
 		sourceColumn: passenger_count
 
@@ -67,6 +78,7 @@ table Agg_Ngay
 		dataType: int64
 		isHidden
 		formatString: #,0
+		lineageTag: e2467421-3d54-48f6-8086-edbb23cd19ce
 		summarizeBy: sum
 		sourceColumn: trip_duration_sec
 
@@ -74,6 +86,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 930c41c8-bbf9-4d4d-8d9e-53991885daa9
 		summarizeBy: sum
 		sourceColumn: trip_distance
 
@@ -81,6 +94,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 07ad168a-85f0-4ee0-aa87-e17af8563b0b
 		summarizeBy: sum
 		sourceColumn: fare_amount
 
@@ -88,6 +102,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: d56e938f-61a5-4aa5-9868-ec2c125c9da0
 		summarizeBy: sum
 		sourceColumn: extra
 
@@ -95,6 +110,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: caa04e89-5aff-49e1-a014-73fffb2c908f
 		summarizeBy: sum
 		sourceColumn: mta_tax
 
@@ -102,6 +118,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 77f87c2b-34c4-4c05-ba0b-88c6db7cb47a
 		summarizeBy: sum
 		sourceColumn: tip_amount
 
@@ -109,6 +126,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 1b7ee88b-e94a-454d-ba2a-0556d4207d42
 		summarizeBy: sum
 		sourceColumn: tolls_amount
 
@@ -116,6 +134,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 65557399-22ea-467d-af0d-b7e3ad695861
 		summarizeBy: sum
 		sourceColumn: improvement_surcharge
 
@@ -123,6 +142,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 7a8fcdca-99a2-4c9d-a505-fbdb0260a57b
 		summarizeBy: sum
 		sourceColumn: congestion_surcharge
 
@@ -130,6 +150,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 92d1a400-3c17-4fac-b328-2a3b145bf3ce
 		summarizeBy: sum
 		sourceColumn: airport_fee
 
@@ -137,6 +158,7 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: 5c777d9f-60ba-4f18-a3f2-18700ba7e2ba
 		summarizeBy: sum
 		sourceColumn: cbd_congestion_fee
 
@@ -144,16 +166,18 @@ table Agg_Ngay
 		dataType: decimal
 		isHidden
 		formatString: #,0.00
+		lineageTag: e924a5c2-f5a4-43b4-acb4-27206c51b43d
 		summarizeBy: sum
 		sourceColumn: total_amount
 
-	partition Agg_Ngay = m
+	partition Agg_Daily = m
 		mode: import
 		source =
 				let
-				    Source = Parquet.Document(File.Contents(DataFolder & "Agg_Ngay.parquet")),
+				    Source = Parquet.Document(File.Contents(DataFolder & "Agg_Daily.parquet")),
 				    Typed = Table.TransformColumnTypes(Source, {{"Pickup_Date_Key", Int64.Type}, {"PU_Location_Key", Int64.Type}, {"Vendor_Key", Int64.Type}, {"Payment_Type_Key", Int64.Type}, {"RateCode_Key", Int64.Type}, {"Trip_Profile_Key", Int64.Type}, {"is_outlier_trip", type logical}, {"is_negative_amount", type logical}, {"trip_count", Int64.Type}, {"passenger_count", Int64.Type}, {"trip_duration_sec", Int64.Type}, {"trip_distance", Currency.Type}, {"fare_amount", Currency.Type}, {"extra", Currency.Type}, {"mta_tax", Currency.Type}, {"tip_amount", Currency.Type}, {"tolls_amount", Currency.Type}, {"improvement_surcharge", Currency.Type}, {"congestion_surcharge", Currency.Type}, {"airport_fee", Currency.Type}, {"cbd_congestion_fee", Currency.Type}, {"total_amount", Currency.Type}})
 				in
 				    Typed
 
 	annotation PBI_ResultType = Table
+

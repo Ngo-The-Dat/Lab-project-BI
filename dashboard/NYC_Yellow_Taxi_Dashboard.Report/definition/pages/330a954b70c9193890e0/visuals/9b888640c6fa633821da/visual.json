@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Nguyên nhân thay đổi doanh thu",
+                    "value": "Revenue Drivers",
                     "textStyle": {
                       "fontSize": "16pt",
                       "color": "#252423",
@@ -31,7 +31,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cầu doanh thu: số chuyến, cơ cấu chuyến, giá mỗi chuyến, chuyến bất thường",
+                    "value": "Revenue bridge: trip volume, trip mix, price per trip, abnormal trips",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#595959"
@@ -77,7 +77,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Nguyên nhân thay đổi doanh thu'"
+                  "Value": "'Revenue Drivers'"
                 }
               }
             }

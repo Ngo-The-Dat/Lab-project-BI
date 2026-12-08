@@ -1,13 +1,14 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "abc71313962899d58260",
-  "displayName": "Tooltip tháng",
+  "displayName": "Month Tooltip",
   "displayOption": "FitToPage",
   "height": 240,
   "width": 320,
   "pageBinding": {
     "name": "b3db486aa0c4b63a2373",
-    "type": "Tooltip"
+    "type": "Tooltip",
+    "parameters": []
   },
   "objects": {
     "background": [
@@ -59,6 +60,6 @@
       }
     ]
   },
-  "type": "Tooltip",
-  "visibility": "HiddenInViewMode"
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
 }

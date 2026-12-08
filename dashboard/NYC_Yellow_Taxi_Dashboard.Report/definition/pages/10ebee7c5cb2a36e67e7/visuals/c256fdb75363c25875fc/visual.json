@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Số chuyến"
+                  "Property": "Trip Count"
                 }
               },
-              "queryRef": "_Chỉ số.Số chuyến",
-              "nativeQueryRef": "Số chuyến"
+              "queryRef": "_Measures.Trip Count",
+              "nativeQueryRef": "Trip Count"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến'"
+                  "Value": "'Trip Count'"
                 }
               }
             }
@@ -115,10 +115,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "KPI Số chuyến"
+                  "Property": "KPI Trip Count"
                 }
               }
             },
@@ -129,10 +129,10 @@
                     "Measure": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "_Chỉ số"
+                          "Entity": "_Measures"
                         }
                       },
-                      "Property": "Màu KPI Số chuyến"
+                      "Property": "Color KPI Trip Count"
                     }
                   }
                 }
@@ -147,7 +147,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Số chuyến'"
+                  "Value": "'Trip Count'"
                 }
               }
             }

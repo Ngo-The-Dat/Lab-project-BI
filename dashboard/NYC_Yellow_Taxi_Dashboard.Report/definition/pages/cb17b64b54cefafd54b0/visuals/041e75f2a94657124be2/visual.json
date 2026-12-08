@@ -23,12 +23,12 @@
                       "Entity": "Dim_Time"
                     }
                   },
-                  "Property": "Giờ"
+                  "Property": "Hour_24"
                 }
               },
-              "queryRef": "Dim_Time.Giờ",
-              "nativeQueryRef": "Giờ",
-              "displayName": "Giờ",
+              "queryRef": "Dim_Time.Hour_24",
+              "nativeQueryRef": "Hour_24",
+              "displayName": "Hour_24",
               "active": true
             }
           ]
@@ -158,7 +158,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Giờ'"
+                  "Value": "'Filter Hour_24'"
                 }
               }
             }

@@ -23,12 +23,12 @@
                       "Entity": "Dim_Location"
                     }
                   },
-                  "Property": "Quận"
+                  "Property": "Borough_Name"
                 }
               },
-              "queryRef": "Dim_Location.Quận",
-              "nativeQueryRef": "Quận",
-              "displayName": "Quận",
+              "queryRef": "Dim_Location.Borough_Name",
+              "nativeQueryRef": "Borough_Name",
+              "displayName": "Borough_Name",
               "active": true
             }
           ]
@@ -158,7 +158,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bộ lọc Quận'"
+                  "Value": "'Filter Borough_Name'"
                 }
               }
             }

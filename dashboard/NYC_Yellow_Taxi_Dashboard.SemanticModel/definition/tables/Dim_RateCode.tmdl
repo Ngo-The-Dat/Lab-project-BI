@@ -1,19 +1,24 @@
 table Dim_RateCode
+	lineageTag: 58ca2d17-6d25-4940-beec-d4c4c03eb49f
 
 	column RateCode_Key
 		dataType: int64
 		isHidden
+		lineageTag: 5c438fc3-3509-4544-9976-e13db4867283
 		summarizeBy: none
 		sourceColumn: RateCode_Key
 
 	column RatecodeID
 		dataType: int64
 		isHidden
+		lineageTag: ffbfea2a-5597-4fdd-bf0a-68e6e15368ec
 		summarizeBy: none
 		sourceColumn: RatecodeID
 
-	column 'Loại giá'
+	/// DDS label translated to English by RatecodeID in build_olap.py.
+	column RateCode_Name
 		dataType: string
+		lineageTag: bb8e2676-22c8-4b29-9fbc-5ed655c2f4b7
 		summarizeBy: none
 		sourceColumn: RateCode_Name
 		sortByColumn: RateCode_Key
@@ -28,3 +33,4 @@ table Dim_RateCode
 				    Typed
 
 	annotation PBI_ResultType = Table
+

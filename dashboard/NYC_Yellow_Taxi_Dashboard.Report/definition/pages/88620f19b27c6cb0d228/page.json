@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "88620f19b27c6cb0d228",
-  "displayName": "Thanh toán",
+  "displayName": "Payment",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,

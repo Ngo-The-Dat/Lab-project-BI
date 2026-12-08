@@ -9,9 +9,11 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["DataFolder", "Dim_Date", "Dim_Time", "Dim_Location", "Dim_Vendor", "Dim_PaymentType", "Dim_RateCode", "Dim_TripProfile", "Dim_Tuyen", "Agg_Ngay", "Agg_Don_Gio", "Agg_Tra_Gio", "Agg_Tuyen", "Kỳ gốc", "Kỳ so sánh", "Cầu doanh thu", "Thành phần phí", "_Chỉ số"]
+annotation PBI_QueryOrder = ["DataFolder", "Dim_Date", "Dim_Time", "Dim_Location", "Dim_Vendor", "Dim_PaymentType", "Dim_RateCode", "Dim_TripProfile", "Dim_Route", "Agg_Daily", "Agg_Pickup_Hour", "Agg_Dropoff_Hour", "Agg_Route_Month", "Base_Period", "Compare_Period", "Revenue Bridge", "Fee Components", "_Measures"]
 
-ref table '_Chỉ số'
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
 ref table Dim_Date
 ref table Dim_Time
 ref table Dim_Location
@@ -19,15 +21,18 @@ ref table Dim_Vendor
 ref table Dim_PaymentType
 ref table Dim_RateCode
 ref table Dim_TripProfile
-ref table Dim_Tuyen
-ref table Agg_Ngay
-ref table Agg_Don_Gio
-ref table Agg_Tra_Gio
-ref table Agg_Tuyen
-ref table 'Kỳ gốc'
-ref table 'Kỳ so sánh'
-ref table 'Cầu doanh thu'
-ref table 'Thành phần phí'
-ref table 'Chọn chỉ số'
-ref table 'Phân tích theo'
-ref table 'Đón / Trả'
+ref table Dim_Route
+ref table Agg_Daily
+ref table Agg_Pickup_Hour
+ref table Agg_Dropoff_Hour
+ref table Agg_Route_Month
+ref table Base_Period
+ref table Compare_Period
+ref table 'Revenue Bridge'
+ref table 'Fee Components'
+ref table 'Select Metric'
+ref table 'Analyze By'
+ref table 'Pickup or Dropoff'
+
+ref cultureInfo en-US
+

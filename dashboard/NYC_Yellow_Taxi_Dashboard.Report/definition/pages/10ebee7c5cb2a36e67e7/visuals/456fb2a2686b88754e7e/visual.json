@@ -23,11 +23,12 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Tháng"
+                  "Property": "Month_Name"
                 }
               },
-              "queryRef": "Dim_Date.Tháng",
-              "nativeQueryRef": "Tháng"
+              "queryRef": "Dim_Date.Month_Name",
+              "nativeQueryRef": "Month_Name",
+              "active": true
             }
           ]
         },
@@ -41,11 +42,11 @@
                       "Entity": "Dim_Date"
                     }
                   },
-                  "Property": "Năm"
+                  "Property": "Year"
                 }
               },
-              "queryRef": "Dim_Date.Năm",
-              "nativeQueryRef": "Năm"
+              "queryRef": "Dim_Date.Year",
+              "nativeQueryRef": "Year"
             }
           ]
         },
@@ -56,14 +57,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Chỉ số"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Doanh thu"
+                  "Property": "Total Revenue"
                 }
               },
-              "queryRef": "_Chỉ số.Doanh thu",
-              "nativeQueryRef": "Doanh thu"
+              "queryRef": "_Measures.Total Revenue",
+              "nativeQueryRef": "Total Revenue"
             }
           ]
         }
@@ -172,7 +173,7 @@
                             "Entity": "Dim_Date"
                           }
                         },
-                        "Property": "Năm"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -213,7 +214,7 @@
                             "Entity": "Dim_Date"
                           }
                         },
-                        "Property": "Năm"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -263,7 +264,7 @@
                             "Entity": "Dim_Date"
                           }
                         },
-                        "Property": "Năm"
+                        "Property": "Year"
                       }
                     },
                     "Right": {
@@ -293,7 +294,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo tháng: 2025 so với 2024'"
+                  "Value": "'Monthly revenue: 2025 vs 2024'"
                 }
               }
             }
@@ -313,7 +314,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Xám = năm trước, xanh đậm = năm nay'"
+                  "Value": "'Grey = previous year, dark blue = current year'"
                 }
               }
             }
@@ -326,7 +327,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Doanh thu theo tháng: 2025 so với 2024 Xám = năm trước, xanh đậm = năm nay'"
+                  "Value": "'Monthly revenue: 2025 vs 2024 Grey = previous year, dark blue = current year'"
                 }
               }
             }
